@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-agent"
+version = "0.1.0"
+description = "국내 기업 공시 및 재무 데이터 수집·정제 도구"
+readme = "docs/OPENDART_DATA_PIPELINE.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.31,<3",
+  "python-dotenv>=1.0,<2",
+  "defusedxml>=0.7,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+dart-ingest = "dart_agent.ingestion.major_accounts:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

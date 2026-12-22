@@ -1,0 +1,12 @@
+{
+  "policy_version": "2026-12-22.v1",
+  "markets": ["KOSPI", "KOSDAQ"],
+  "preferred_security": "EXCLUDE_SECURITY_ONLY",
+  "spac": "HOLD_IF_CANDIDATE_EXCLUDE_IF_CONFIRMED",
+  "reit": "HOLD_IF_CANDIDATE_EXCLUDE_IF_CONFIRMED",
+  "etf_etn": "EXCLUDE_IF_CONFIRMED_HOLD_IF_CANDIDATE",
+  "name_mismatch": "HOLD",
+  "unknown_share_type": "PROVISIONAL",
+  "multiple_primary_candidates": "HOLD",
+  "allow_provisional_queue_by_default": false
+}
