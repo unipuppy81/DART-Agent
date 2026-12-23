@@ -1,4 +1,4 @@
-"""S4 KRX·수집 매니페스트·품질 상태·PostgreSQL 읽기 전용 실측."""
+"""재무 데이터 운영 KRX·수집 매니페스트·품질 상태·PostgreSQL 읽기 전용 실측."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from time import perf_counter
 
 from dotenv import load_dotenv
 
-from dart_agent.operations.s4_coverage import (
+from dart_agent.operations.financial_coverage import (
     CoverageError, DatabaseRecord, scan_coverage, write_reports,
 )
 
@@ -89,20 +89,20 @@ def query_snapshot(connection, as_of: str, year: int, report_code: str):
 
 
 def run(argv: list[str] | None = None) -> int:
-    """S4 커버리지 검사 CLI."""
+    """재무 데이터 운영 커버리지 검사 CLI."""
 
-    parser = argparse.ArgumentParser(description="S4 전수 수집/품질/게시 커버리지 점검 (DB 읽기 전용)")
+    parser = argparse.ArgumentParser(description="재무 데이터 운영 전수 수집/품질/게시 커버리지 점검 (DB 읽기 전용)")
     parser.add_argument("--as-of", required=True, help="시장 마스터 기준일 YYYYMMDD")
     parser.add_argument("--year", type=int, required=True, help="재무 사업연도")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--report-code", default="11011", choices=["11011"])
     parser.add_argument("--verify-hashes", action="store_true", help="원본·표준 CSV SHA-256 추가 검사")
-    parser.add_argument("--out-dir", type=Path, default=Path("data/reports/s4_coverage"))
+    parser.add_argument("--out-dir", type=Path, default=Path("data/reports/financial_coverage"))
     args = parser.parse_args(argv)
     load_dotenv(dotenv_path=Path.cwd() / ".env")
     dsn = os.getenv("DART_DATABASE_URL", "").strip()
     if not dsn:
-        print("S4 점검 중단: DART_DATABASE_URL 환경변수 없음", file=sys.stderr)
+        print("재무 데이터 운영 점검 중단: DART_DATABASE_URL 환경변수 없음", file=sys.stderr)
         return 1
     try:
         import psycopg
@@ -121,10 +121,10 @@ def run(argv: list[str] | None = None) -> int:
         )
         paths = write_reports(args.out_dir, report, records)
     except (CoverageError, OSError, ValueError, psycopg.Error) as exc:
-        print(f"S4 점검 실패: {exc}", file=sys.stderr)
+        print(f"재무 데이터 운영 점검 실패: {exc}", file=sys.stderr)
         return 1
     counts = report["counts"]
-    print(f"S4 기준일 {args.as_of}, 사업연도 {args.year}, 수집 기업 {report['market']['queue_companies']}개")
+    print(f"재무 데이터 운영 기준일 {args.as_of}, 사업연도 {args.year}, 수집 기업 {report['market']['queue_companies']}개")
     print(f"기대 작업 {report['expected_tasks']}건 / 수집 {counts['collected']}건 / "
           f"검증 {counts['validated']}건 / DB {counts['db_recorded']}건 / "
           f"조회 가능 {counts['queryable_tasks']}건")

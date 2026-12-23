@@ -39,7 +39,7 @@ def reject_ambiguous_metric_question(question: str) -> None:
         raise QueryError("재무지표가 모호합니다. 매출액, 영업이익, 당기순이익 중 무엇을 조회할지 지정하세요.")
 
 
-# S3는 구조화된 연간 재무지표만 지원한다.
+# 재무 질의는 구조화된 연간 재무지표만 지원한다.
 SCHEMA: dict[str, Any] = {
     "type": "object",
     "properties": {
@@ -132,7 +132,7 @@ def validate_plan(question: str, plan: dict[str, Any], roster: list[Company], *,
     if not 3 <= len(question) <= 300:
         raise QueryError("질문은 3~300자 사이여야 합니다.")
     if UNSUPPORTED.search(question):
-        raise QueryError("S3는 연간 재무지표 조회만 지원합니다. 예측·분기·다년도 분석은 지원하지 않습니다.")
+        raise QueryError("재무 질의는 연간 재무지표 조회만 지원합니다. 예측·분기·다년도 분석은 지원하지 않습니다.")
     reject_ambiguous_metric_question(question)
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()

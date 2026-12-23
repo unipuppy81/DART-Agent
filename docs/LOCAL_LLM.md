@@ -1,8 +1,8 @@
-# S3 — Ollama 로컬 LLM 질문 해석
+# 재무 질의 — Ollama 로컬 LLM 질문 해석
 
 ## 목적
 
-기존 S3 재무 질의 MVP의 기본 질문 해석기를 **로컬 Ollama 모델**로 전환합니다.
+기존 재무 질의 재무 질의 MVP의 기본 질문 해석기를 **로컬 Ollama 모델**로 전환합니다.
 
 - LLM: 한국어 질문을 `intent`, `companies`, `year`, `financial_basis`, `metrics`로 구조화
 - DART-Agent: 스키마·기업·계정·연도·재무기준을 재검증하고 허용 SQL만 실행
@@ -22,8 +22,8 @@ ZIP 내부의 폴더 구조를 유지하면서 **DART-Agent 프로젝트 최상�
 | `scripts/agent/check_local_llm.py` | DB 없이 로컬 모델 연결 상태 확인 |
 | `scripts/agent/ask_financials.py` | 기본 모드를 로컬로 변경 (`llm`도 로컬 별칭) |
 | `apps/api/financial_app.py` | 웹 질문 해석 기본값 로컬로 변경 |
-| `tests/unit/test_s3_local_llm_financial.py` | 모의 서버 기반 로컬 연동·차단 테스트 |
-| `docs/S3_LOCAL_LLM.md` | 설치 및 사용 설명 |
+| `tests/unit/test_local_llm_financial.py` | 모의 서버 기반 로컬 연동·차단 테스트 |
+| `docs/LOCAL_LLM.md` | 설치 및 사용 설명 |
 
 기존 수집·정제·표준화·검증 데이터 및 PostgreSQL 스키마는 변경하지 않습니다.
 
@@ -104,7 +104,7 @@ python scripts/agent/check_local_llm.py
 ## 테스트
 
 ```powershell
-python -m pytest tests/unit/test_s3_financial_query.py tests/unit/test_s3_llm_financial.py tests/unit/test_s3_local_llm_financial.py -q
+python -m pytest tests/unit/test_financial_query.py tests/unit/test_llm_financial.py tests/unit/test_local_llm_financial.py -q
 ```
 
 ## 제한 및 보안
@@ -113,5 +113,5 @@ python -m pytest tests/unit/test_s3_financial_query.py tests/unit/test_s3_llm_fi
 - 로컬 모델도 질문 해석에 실패할 수 있습니다. 해석 결과가 허용 조건과 불일치하면 SQL을 실행하지 않습니다.
 - 모델이 SQL을 자유롭게 생성하지 않고 기존 허용된 조회 경로만 사용합니다.
 - 숫자와 원문 링크는 모델이 생성하지 않습니다.
-- S3 MVP 범위는 1개 사업연도, 최대 2개 기업, 연간 연결 또는 별도 기준입니다.
+- 재무 질의 MVP 범위는 1개 사업연도, 최대 2개 기업, 연간 연결 또는 별도 기준입니다.
 - 테스트는 모의 Ollama 응답으로 수행했습니다. 실제 사용 PC의 Ollama + PostgreSQL 통합 테스트는 별도 실행해야 합니다.

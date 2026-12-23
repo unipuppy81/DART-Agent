@@ -1,4 +1,4 @@
-"""S4 KRX·재무제표·DB 커버리지 결정적 검증."""
+"""재무 데이터 운영 KRX·재무제표·DB 커버리지 결정적 검증."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from dart_agent.operations.s4_coverage import (
+from dart_agent.operations.financial_coverage import (
     CoverageError, DatabaseRecord, load_market_selection, scan_coverage, write_reports,
 )
 
@@ -262,7 +262,7 @@ def test_report_csv_json_md_saved(setup):
         jobs = list(csv.DictReader(stream))
     assert len(jobs) == 3
     assert "2,000" not in paths["md"].read_text(encoding="utf-8")
-    assert "S4 전수 커버리지" in paths["md"].read_text(encoding="utf-8")
+    assert "재무 데이터 운영 전수 커버리지" in paths["md"].read_text(encoding="utf-8")
 
 
 def test_date_and_year_validation(setup):

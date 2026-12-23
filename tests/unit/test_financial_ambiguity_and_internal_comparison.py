@@ -1,4 +1,4 @@
-"""S3 #17 모호성 및 #19 단일 기업 다중 지표 비교 회귀 검증."""
+"""재무 질의 #17 모호성 및 #19 단일 기업 다중 지표 비교 회귀 검증."""
 from __future__ import annotations
 
 import json

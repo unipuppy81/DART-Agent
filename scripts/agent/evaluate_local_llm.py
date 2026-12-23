@@ -1,6 +1,6 @@
-"""DART-Agent S3: Ollama+PostgreSQL 재무 질의 25문항 읽기 전용 평가.
+"""DART-Agent 재무 질의: Ollama+PostgreSQL 재무 질의 25문항 읽기 전용 평가.
 
-실행: python scripts/agent/evaluate_s3_local_llm.py --limit 5
+실행: python scripts/agent/evaluate_local_llm.py --limit 5
 """
 from __future__ import annotations
 
@@ -309,7 +309,7 @@ def build_record(case: Case, result: dict[str, Any] | None, error: Exception | N
 def save_report(records: list[dict[str, Any]], out_dir: Path, *, model: str | None) -> tuple[Path, Path, Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    basename = f"s3_local_evaluation_{stamp}"
+    basename = f"local_llm_evaluation_{stamp}"
     json_path = out_dir / f"{basename}.json"
     csv_path = out_dir / f"{basename}.csv"
     md_path = out_dir / f"{basename}.md"
@@ -321,7 +321,7 @@ def save_report(records: list[dict[str, Any]], out_dir: Path, *, model: str | No
         writer = csv.DictWriter(f, fieldnames=["id", "category", "question", "expected", "verdict", "reason", "elapsed_seconds", "error_type"])
         writer.writeheader()
         writer.writerows({k: r.get(k) for k in writer.fieldnames} for r in records)
-    lines = ["# DART-Agent S3 로컬 LLM 평가", "",
+    lines = ["# DART-Agent 재무 질의 로컬 LLM 평가", "",
              f"- 실행 시각(UTC): {report['generated_at_utc']}", f"- 모델: {model or '설정 기본값'}",
              f"- 실행 문항: {len(records)}", f"- PASS: {counts['PASS']}",
              f"- FAIL: {counts['FAIL']}", f"- BLOCKED: {counts['BLOCKED']}", "",
@@ -338,13 +338,13 @@ def save_report(records: list[dict[str, Any]], out_dir: Path, *, model: str | No
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="S3 Ollama 재무 질의 25개 정확도 평가 (읽기 전용)")
+    p = argparse.ArgumentParser(description="재무 질의 Ollama 재무 질의 25개 정확도 평가 (읽기 전용)")
     p.add_argument("--as-of", default="20261221")
     p.add_argument("--year", default=2025, type=int)
     p.add_argument("--model", default=None, help="Ollama 모델명 (기본 qwen3:4b-instruct)")
     p.add_argument("--limit", default=None, type=int, help="앞에서부터 N개만 실행")
     p.add_argument("--case-ids", default=None, help="예: 1,11,13,25")
-    p.add_argument("--out-dir", type=Path, default=Path("data/reports/s3_evaluation"))
+    p.add_argument("--out-dir", type=Path, default=Path("data/reports/local_llm_evaluation"))
     args = p.parse_args(argv)
     if args.limit is not None and args.limit < 1:
         p.error("--limit는 1 이상")

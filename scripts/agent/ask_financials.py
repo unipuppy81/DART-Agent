@@ -18,7 +18,7 @@ from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 def main() -> int:
     """원본 데이터와 데이터베이스를 수정하지 않는다."""
 
-    parser = argparse.ArgumentParser(description="S3: 한국어 재무질의 MVP")
+    parser = argparse.ArgumentParser(description="재무 질의: 한국어 재무질의 MVP")
     parser.add_argument("question", nargs="+", help="예: 삼성전자 2025년 연결 매출액과 영업이익")
     parser.add_argument("--as-of", default="20261221", help="대상 상장기업 기준일")
     parser.add_argument("--year", type=int, default=2025, help="사업연도 기본값")

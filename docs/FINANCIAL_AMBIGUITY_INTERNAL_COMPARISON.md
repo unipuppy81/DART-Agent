@@ -1,4 +1,4 @@
-# S3 25문항 평가 실패 사례 보완 (#17, #19)
+# 재무 질의 25문항 평가 실패 사례 보완 (#17, #19)
 
 ## 적용 내용
 
@@ -27,8 +27,8 @@
 ## 실행
 
 ```powershell
-python scripts/agent/evaluate_s3_local_llm.py --case-ids 17,19
-python scripts/agent/evaluate_s3_local_llm.py
+python scripts/agent/evaluate_local_llm.py --case-ids 17,19
+python scripts/agent/evaluate_local_llm.py
 ```
 
 실제 결과에 따라 여전히 다른 문항이 FAIL이 될 수 있다. 25문항 전체 PASS는 실제 실행으로만 확인할 수 있다.

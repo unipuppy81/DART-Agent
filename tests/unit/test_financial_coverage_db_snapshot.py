@@ -1,4 +1,4 @@
-"""S4 PostgreSQL 조회 구문의 매핑·매개변수 검사."""
+"""재무 데이터 운영 PostgreSQL 조회 구문의 매핑·매개변수 검사."""
 
 from __future__ import annotations
 
@@ -7,11 +7,11 @@ from datetime import date
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "operations" / "audit_s4_coverage.py"
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "operations" / "audit_financial_coverage.py"
 
 
 def _module():
-    spec = importlib.util.spec_from_file_location("s4_script", SCRIPT)
+    spec = importlib.util.spec_from_file_location("financial_script", SCRIPT)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module

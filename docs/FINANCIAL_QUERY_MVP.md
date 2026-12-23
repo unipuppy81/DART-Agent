@@ -1,4 +1,4 @@
-# S3 한국어 재무 질의 MVP (B0 기준선)
+# 재무 질의 한국어 재무 질의 MVP (B0 기준선)
 
 ## 범위
 
@@ -44,7 +44,7 @@ API: `POST /api/v1/financial-ask`, 본문 `{"question":"삼성전자 2025년 연
 ## 검증
 
 ```powershell
-python -m pytest tests/unit/test_s3_financial_query.py -q
+python -m pytest tests/unit/test_financial_query.py -q
 ```
 
 실제 DB 연동은 사용자의 로컬 PostgreSQL에서 직접 확인해야 합니다. 데이터 원본·DB에 대한 수정 명령은 없습니다.

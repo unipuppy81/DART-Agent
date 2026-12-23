@@ -1,4 +1,4 @@
-"""S3 두 기업 비교 결론: 정밀도, 누락, 순위, 근거 회귀 테스트."""
+"""재무 질의 두 기업 비교 결론: 정밀도, 누락, 순위, 근거 회귀 테스트."""
 
 from datetime import date
 from decimal import Decimal

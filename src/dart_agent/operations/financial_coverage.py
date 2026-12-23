@@ -1,4 +1,4 @@
-"""S4 상장기업 커버리지·데이터 품질·DB 게시 상태 점검."""
+"""재무 데이터 운영 상장기업 커버리지·데이터 품질·DB 게시 상태 점검."""
 
 from __future__ import annotations
 
@@ -360,7 +360,7 @@ def write_reports(output_dir: Path, report: dict[str, Any],
         raise CoverageError("저장할 작업 행 없음")
     output_dir.mkdir(parents=True, exist_ok=True)
     run_stamp = datetime.fromisoformat(report["generated_at_utc"]).strftime("%Y%m%dT%H%M%S%fZ")
-    stem = f"s4_coverage_{report['as_of']}_{report['year']}_{run_stamp}"
+    stem = f"financial_coverage_{report['as_of']}_{report['year']}_{run_stamp}"
     outputs = {ext: output_dir / f"{stem}.{ext}" for ext in ("json", "csv", "md")}
     retry_path = output_dir / f"{stem}_work_queue.csv"
     outputs["work_queue"] = retry_path
@@ -371,7 +371,7 @@ def write_reports(output_dir: Path, report: dict[str, Any],
     market = report["market"]
     counts, actions = report["counts"], report["actions"]
     lines = [
-        "# S4 전수 커버리지 점검", "",
+        "# 재무 데이터 운영 전수 커버리지 점검", "",
         f"- 기준일: {report['as_of']} / 사업연도: {report['year']} / 보고서: {report['report_code']}",
         f"- 수집 대상 기업: {market['queue_companies']}개 (KOSPI {market['queue_by_market'].get('KOSPI', 0)} / KOSDAQ {market['queue_by_market'].get('KOSDAQ', 0)})",
         f"- 기업마스터: {market['master_companies']}개 / KRX 매핑 종목: {sum(market['krx_security_rows'].values())}개 (분모가 다름)",

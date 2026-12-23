@@ -1,4 +1,4 @@
-"""S3 LLM 해석기의 허용 목록·격리·API 연동 테스트."""
+"""재무 질의 LLM 해석기의 허용 목록·격리·API 연동 테스트."""
 
 from __future__ import annotations
 

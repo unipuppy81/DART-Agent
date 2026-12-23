@@ -228,8 +228,8 @@ def test_evaluator_15_and_24_require_real_calculations():
     import sys
     from pathlib import Path
 
-    path = Path(__file__).resolve().parents[2] / "scripts" / "agent" / "evaluate_s3_local_llm.py"
-    spec = importlib.util.spec_from_file_location("s3_extension_eval", path)
+    path = Path(__file__).resolve().parents[2] / "scripts" / "agent" / "evaluate_local_llm.py"
+    spec = importlib.util.spec_from_file_location("financial_extension_eval", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)

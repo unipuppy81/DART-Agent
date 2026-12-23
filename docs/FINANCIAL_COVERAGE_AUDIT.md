@@ -1,4 +1,4 @@
-# S4-1 — 전수 수집 커버리지 점검
+# 재무 데이터 커버리지 — 전수 수집 커버리지 점검
 
 ## 범위
 
@@ -13,16 +13,16 @@
 아래 명령은 프로젝트 최상위 디렉터리, 활성화된 `.venv`, `DART_DATABASE_URL` 환경변수를 전제로 한다.
 
 ```powershell
-python scripts/operations/audit_s4_coverage.py --as-of 20261221 --year 2025
+python scripts/operations/audit_financial_coverage.py --as-of 20261221 --year 2025
 ```
 
 원본 JSON 및 표준 CSV의 실제 바이트 해시까지 대조하려면:
 
 ```powershell
-python scripts/operations/audit_s4_coverage.py --as-of 20261221 --year 2025 --verify-hashes
+python scripts/operations/audit_financial_coverage.py --as-of 20261221 --year 2025 --verify-hashes
 ```
 
-출력 위치: `data/reports/s4_coverage/s4_coverage_20261221_2025_<UTC실행시각>.{json,csv,md}`와 `*_work_queue.csv`. 재실행 결과는 별도 파일로 남는다.
+출력 위치: `data/reports/financial_coverage/financial_coverage_20261221_2025_<UTC실행시각>.{json,csv,md}`와 `*_work_queue.csv`. 재실행 결과는 별도 파일로 남는다.
 
 - JSON: 커버리지·품질·오류 사유·저장 공간·조회 지연 표본.
 - CSV: 모든 기업×기준의 상태(누락과 `no_data` 구분).
@@ -54,6 +54,6 @@ python scripts/ingestion/batch_collect_full_financials.py --as-of 20261221 --yea
 
 수집 필요 건이 있을 때에만 `--execute`를 추가하고, 다시 품질 검증·적재를 수행한다. `fail` 49건과 `warning` 146건 같은 품질 문제를 수집 실패로 혼동하여 대량 재호출하지 않는다.
 
-## S4 이후 작업
+## 재무 데이터 운영 이후 작업
 
-이번 패치는 **전수 커버리지 및 운영 기준선**까지만 구현한다. S4 완료를 위해서는 연도/보고서 유형 확대, 증분 적재 정책, DB 처리량·수집 소요시간 실측, 실패 재처리 작업의 실제 재실행 검증이 별도로 필요하다.
+이번 패치는 **전수 커버리지 및 운영 기준선**까지만 구현한다. 재무 데이터 운영 완료를 위해서는 연도/보고서 유형 확대, 증분 적재 정책, DB 처리량·수집 소요시간 실측, 실패 재처리 작업의 실제 재실행 검증이 별도로 필요하다.

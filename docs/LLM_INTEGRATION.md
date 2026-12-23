@@ -1,6 +1,6 @@
-> **현재 기본 모드는 로컬 Ollama입니다.** 최신 설정은 [S3_LOCAL_LLM.md](S3_LOCAL_LLM.md)를 참고하세요. 아래 문서는 선택적 OpenAI API 호환 모드에 대한 초기 기록입니다.
+> **현재 기본 모드는 로컬 Ollama입니다.** 최신 설정은 [LOCAL_LLM.md](LOCAL_LLM.md)를 참고하세요. 아래 문서는 선택적 OpenAI API 호환 모드에 대한 초기 기록입니다.
 
-# S3: LLM 질문 해석 연동 (기존 SQL MVP 확장)
+# 재무 질의: LLM 질문 해석 연동 (기존 SQL MVP 확장)
 
 ## 범위
 
@@ -14,13 +14,13 @@
 
 ## 적용
 
-ZIP을 프로젝트 루트에 압축 해제합니다. 기존 S3 MVP 파일 3개가 교체되며, 기존 수집 데이터와 DB는 변경하지 않습니다.
+ZIP을 프로젝트 루트에 압축 해제합니다. 기존 재무 질의 MVP 파일 3개가 교체되며, 기존 수집 데이터와 DB는 변경하지 않습니다.
 
 - `src/dart_agent/agent/llm_financial.py`: 신규 구조화 해석기
 - `src/dart_agent/agent/financial_query.py`: 이미 검증된 요청을 받도록 선택적 인자 추가
 - `scripts/agent/ask_financials.py`: `--mode llm` 지원
 - `apps/api/financial_app.py`: `mode=llm` 지원 및 로컬 화면 체크박스
-- `tests/unit/test_s3_llm_financial.py`: 단위 테스트
+- `tests/unit/test_llm_financial.py`: 단위 테스트
 
 `requests`는 프로젝트의 기존 의존성입니다. 별도 LLM SDK 설치 없이 HTTPS Responses API를 사용합니다.
 
@@ -52,7 +52,7 @@ python -m uvicorn apps.api.financial_app:app --host 127.0.0.1 --port 8000
 ## 테스트
 
 ```powershell
-python -m pytest tests/unit/test_s3_financial_query.py tests/unit/test_s3_llm_financial.py -q
+python -m pytest tests/unit/test_financial_query.py tests/unit/test_llm_financial.py -q
 ```
 
 ## 운영 제한

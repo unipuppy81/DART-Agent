@@ -1,4 +1,4 @@
-# S3 로컬 LLM 25문항 평가
+# 재무 질의 로컬 LLM 25문항 평가
 
 실제 `qwen3:4b-instruct` + PostgreSQL을 사용하는 **읽기 전용 회귀 평가기**입니다.
 
@@ -10,20 +10,20 @@
 
 ```powershell
 python scripts/agent/check_local_llm.py
-python scripts/agent/evaluate_s3_local_llm.py --limit 5
-python scripts/agent/evaluate_s3_local_llm.py
+python scripts/agent/evaluate_local_llm.py --limit 5
+python scripts/agent/evaluate_local_llm.py
 ```
 
 특정 문항만 실행:
 
 ```powershell
-python scripts/agent/evaluate_s3_local_llm.py --case-ids 6,9,13,17,19,25
+python scripts/agent/evaluate_local_llm.py --case-ids 6,9,13,17,19,25
 ```
 
-결과는 `data/reports/s3_evaluation/` 아래에 생성됩니다.
-- `s3_local_evaluation_*.md`: 요약 및 FAIL 사유
-- `s3_local_evaluation_*.csv`: 스프레드시트 확인용
-- `s3_local_evaluation_*.json`: 모델 답변, 재무지표 및 비교 결과
+결과는 `data/reports/local_llm_evaluation/` 아래에 생성됩니다.
+- `local_llm_evaluation_*.md`: 요약 및 FAIL 사유
+- `local_llm_evaluation_*.csv`: 스프레드시트 확인용
+- `local_llm_evaluation_*.json`: 모델 답변, 재무지표 및 비교 결과
 
 `PASS`는 기대한 조회 또는 안전한 거절입니다. `FAIL`은 정답·해석·비교 등 기대 동작과 다릅니다. `BLOCKED`는 DB/로컬 모델 오류 등으로 판정 불가이며, 정확도 계산에서 제외해야 합니다.
 
@@ -41,5 +41,5 @@ python scripts/agent/evaluate_s3_local_llm.py --case-ids 6,9,13,17,19,25
 ## 평가 도구 자체 테스트
 
 ```powershell
-python -m pytest tests/unit/test_s3_evaluation.py -q
+python -m pytest tests/unit/test_local_llm_evaluation.py -q
 ```

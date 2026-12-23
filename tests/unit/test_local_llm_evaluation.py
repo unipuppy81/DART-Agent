@@ -1,4 +1,4 @@
-"""S3 평가기 채점 자체 회귀 테스트. DB / Ollama 불필요."""
+"""재무 질의 평가기 채점 자체 회귀 테스트. DB / Ollama 불필요."""
 from __future__ import annotations
 
 import importlib.util
@@ -10,8 +10,8 @@ import pytest
 from dart_agent.agent.financial_query import QueryError
 from dart_agent.agent.llm_financial import LLMServiceError
 
-SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "agent" / "evaluate_s3_local_llm.py"
-spec = importlib.util.spec_from_file_location("evaluate_s3_local_llm", SCRIPT)
+SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "agent" / "evaluate_local_llm.py"
+spec = importlib.util.spec_from_file_location("evaluate_financial_local_llm", SCRIPT)
 mod = importlib.util.module_from_spec(spec)
 import sys
 sys.modules[spec.name] = mod

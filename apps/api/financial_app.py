@@ -1,4 +1,4 @@
-"""S3: 로컬 한국어 재무 조회 웹 프로토타입."""
+"""재무 질의: 로컬 한국어 재무 조회 웹 프로토타입."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from dart_agent.agent.local_llm_financial import answer_with_local_llm
 from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 
 
-app = FastAPI(title="DART-Agent S3 재무 질의 MVP", version="0.1.0")
+app = FastAPI(title="DART-Agent 재무 질의 재무 질의 MVP", version="0.1.0")
 
 
 class AskBody(BaseModel):

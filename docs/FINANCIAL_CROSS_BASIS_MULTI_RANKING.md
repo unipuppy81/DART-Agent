@@ -1,4 +1,4 @@
-# S3 연결·별도 차이 / 다중 기업 순위
+# 재무 질의 연결·별도 차이 / 다중 기업 순위
 
 ## 질의 범위
 
@@ -24,12 +24,12 @@
 
 ## 회귀 평가
 
-`evaluate_s3_local_llm.py`의 #15는 두 기준의 행 근거·차이·우위를 검증한다. #24는 세 기업의 명시적 순위·값·근거를 재계산하여 검증한다. `QueryError`로 거부하면 두 항목 모두 **FAIL** 처리한다.
+`evaluate_local_llm.py`의 #15는 두 기준의 행 근거·차이·우위를 검증한다. #24는 세 기업의 명시적 순위·값·근거를 재계산하여 검증한다. `QueryError`로 거부하면 두 항목 모두 **FAIL** 처리한다.
 
 ```powershell
 python -m pytest -q tests/unit
-python scripts/agent/evaluate_s3_local_llm.py --case-ids 15,24
-python scripts/agent/evaluate_s3_local_llm.py
+python scripts/agent/evaluate_local_llm.py --case-ids 15,24
+python scripts/agent/evaluate_local_llm.py
 ```
 
 모의 데이터 회귀 테스트는 실행했지만, 실 DB와 Ollama 모델을 이용한 통합 평가는 실행하지 않았다.
