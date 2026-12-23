@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "name": "10개 신규 색인 기업 탐색 질문 (정답 레이블 미검토)",
+  "label_scope": "unlabeled_probes",
+  "companies": [
+    {
+      "stock_code": "000020",
+      "corp_name": "동화약품",
+      "year": 2025
+    },
+    {
+      "stock_code": "000040",
+      "corp_name": "다이나맥",
+      "year": 2025
+    },
+    {
+      "stock_code": "000050",
+      "corp_name": "경방",
+      "year": 2025
+    },
+    {
+      "stock_code": "000070",
+      "corp_name": "삼양홀딩스",
+      "year": 2025
+    },
+    {
+      "stock_code": "000080",
+      "corp_name": "하이트진로",
+      "year": 2025
+    },
+    {
+      "stock_code": "000100",
+      "corp_name": "유한양행",
+      "year": 2025
+    },
+    {
+      "stock_code": "000120",
+      "corp_name": "CJ대한통운",
+      "year": 2025
+    },
+    {
+      "stock_code": "000140",
+      "corp_name": "하이트진로홀딩스",
+      "year": 2025
+    },
+    {
+      "stock_code": "000150",
+      "corp_name": "두산",
+      "year": 2025
+    },
+    {
+      "stock_code": "000180",
+      "corp_name": "성창기업지주",
+      "year": 2025
+    }
+  ]
+}

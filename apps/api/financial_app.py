@@ -167,3 +167,11 @@ def index() -> HTMLResponse:
 # DART_COMPANY_CATALOG_EXTENSION
 from dart_agent.agent.company_catalog_web import mount_catalog
 mount_catalog(app)
+
+# 공시 본문 근거 검색 (재무 수치와 별도의 색인)
+from dart_agent.disclosures.filing_web import mount_filing_search
+mount_filing_search(app)
+
+# PASS 재무지표 + 동일 사업보고서 근거 결합 분석
+from dart_agent.agent.integrated_analysis_web import mount_integrated_analysis
+mount_integrated_analysis(app)

@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "name": "2025 삼성전자·SK하이닉스 공시 검색 초기 정답 후보 12문항",
+  "label_scope": "known_positives_only",
+  "label_source": "2026-12-23 사용자 로컬 터미널 검색·종합분석 결과에 나온 실제 문단 위치 및 짧은 원문 앵커. 전문가 완전 판정 아님.",
+  "cases": [
+    {
+      "id": "SAM-B01",
+      "question": "삼성전자 2025년 DX DS 부문별 주요 제품",
+      "corp_code": "00126380",
+      "stock_code": "005930",
+      "rcept_no": "20260310002820",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260310002820.xml",
+          "paragraph_no": 43,
+          "anchor": "사업별로 보면"
+        }
+      ]
+    },
+    {
+      "id": "SAM-B02",
+      "question": "삼성전자 2025년 해외 종속기업과 지역총괄",
+      "corp_code": "00126380",
+      "stock_code": "005930",
+      "rcept_no": "20260310002820",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260310002820.xml",
+          "paragraph_no": 42,
+          "anchor": "308개의 종속기업"
+        }
+      ]
+    },
+    {
+      "id": "SAM-B03",
+      "question": "삼성전자 2025년 국내 생산 사업장과 종속기업",
+      "corp_code": "00126380",
+      "stock_code": "005930",
+      "rcept_no": "20260310002820",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260310002820.xml",
+          "paragraph_no": 44,
+          "anchor": "수원, 구미, 광주"
+        }
+      ]
+    },
+    {
+      "id": "SAM-R01",
+      "question": "삼성전자 2025년 시장위험 신용위험 유동성위험 관리",
+      "corp_code": "00126380",
+      "stock_code": "005930",
+      "rcept_no": "20260310002820",
+      "year": 2025,
+      "topic": "risk",
+      "positives": [
+        {
+          "file_name": "20260310002820.xml",
+          "paragraph_no": 65,
+          "anchor": "시장위험, 신용위험, 유동성위험"
+        }
+      ]
+    },
+    {
+      "id": "SAM-R02",
+      "question": "삼성전자 2025년 지역금융센터와 환율변동 위험 관리",
+      "corp_code": "00126380",
+      "stock_code": "005930",
+      "rcept_no": "20260310002820",
+      "year": 2025,
+      "topic": "risk",
+      "positives": [
+        {
+          "file_name": "20260310002820.xml",
+          "paragraph_no": 67,
+          "anchor": "지역금융센터"
+        }
+      ]
+    },
+    {
+      "id": "SK-B01",
+      "question": "SK하이닉스 2025년 생산기지 연구개발법인 판매법인",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 32,
+          "anchor": "4개의 생산기지"
+        }
+      ]
+    },
+    {
+      "id": "SK-B02",
+      "question": "SK하이닉스 2025년 DRAM NAND Foundry 주력 제품",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 33,
+          "anchor": "주력 제품은 DRAM"
+        }
+      ]
+    },
+    {
+      "id": "SK-B03",
+      "question": "SK하이닉스 2025년 메모리 반도체 웨이퍼 Substrate PCB 원재료",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 35,
+          "anchor": "Substrate"
+        }
+      ]
+    },
+    {
+      "id": "SK-B04",
+      "question": "SK하이닉스 2025년 300mm 웨이퍼 원재료 공급사",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "business",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 37,
+          "anchor": "300mm 웨이퍼"
+        }
+      ]
+    },
+    {
+      "id": "SK-R01",
+      "question": "SK하이닉스 2025년 매출 USD 환율변동 환리스크",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "risk",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 63,
+          "anchor": "매출의 90% 이상이 USD"
+        }
+      ]
+    },
+    {
+      "id": "SK-R02",
+      "question": "SK하이닉스 2025년 외환위험 관리 조직과 관리부서",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "risk",
+      "positives": [
+        {
+          "file_name": "20260317000635.xml",
+          "paragraph_no": 65,
+          "anchor": "외환거래 실행을 주관하는 부서"
+        }
+      ]
+    },
+    {
+      "id": "SK-R03",
+      "question": "SK하이닉스 2025년 시장위험 신용위험 유동성위험",
+      "corp_code": "00164779",
+      "stock_code": "000660",
+      "rcept_no": "20260317000635",
+      "year": 2025,
+      "topic": "risk",
+      "positives": [
+        {
+          "file_name": "20260317000635_00760.xml",
+          "paragraph_no": 137,
+          "anchor": "회사는 시장위험"
+        }
+      ]
+    }
+  ]
+}

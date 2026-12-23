@@ -121,7 +121,7 @@
   </main>
   <footer>
     <div class="controls"><label for="mode">질문 해석</label>
-      <select id="mode"><option value="local">로컬 LLM · Qwen3</option><option value="rules">규칙 기반</option><option value="analysis">재무분석 Agent</option></select>
+      <select id="mode"><option value="local">로컬 LLM · Qwen3</option><option value="rules">규칙 기반</option><option value="analysis">재무분석 Agent</option><option value="filing">공시 원문 검색</option><option value="integrated">종합 분석 Agent</option></select>
       <span>2025년 · 기준일 2026-12-21</span>
     </div>
     <form class="composer" id="form">
@@ -179,7 +179,7 @@
     question.value = '';
     const pending = addMessage('조회 중…', 'assistant waiting');
     try {
-      const response = await fetch('/api/v1/financial-chat', {
+      const response = await fetch(mode.value === 'integrated' ? '/api/v1/integrated-analysis' : (mode.value === 'filing' ? '/api/v1/filing-search' : '/api/v1/financial-chat'), {
         method:'POST', headers:{'Content-Type':'application/json'},
         body: JSON.stringify({question:text, mode:mode.value, as_of:'20261221', default_year:2025, session_id:sessionId})
       });
