@@ -141,6 +141,16 @@ def answer_with_local_llm(
         result = answer_cross_basis_question(repository, question, as_of=as_of, default_year=default_year)
         result["interpreter"] = "deterministic_cross_basis"
         return result
+    # Local explicit-metric fast path: validated deterministic query.
+    # 원본 질문에 지표가 명시된 경우 추측이 필요 없으므로 Ollama 호출을 생략한다.
+    # 의도적으로 주입한 transport나 model은 기존 테스트/호출 동작을 유지한다.
+    if transport_post is None and transport_get is None and model is None:
+        from dart_agent.agent.financial_query import ALIASES
+        if any(alias in question for alias in ALIASES):
+            result = answer_question(repository, question, as_of=as_of,
+                                     default_year=default_year)
+            result["interpreter"] = "deterministic_fast_path"
+            return result
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()
     except ValueError as exc:

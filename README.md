@@ -1,44 +1,17 @@
-# DART-Agent
+# 누락 재무지표 상세 증거 점검 패치
 
-LLM 기반 국내 기업 공시 및 재무 분석 시스템
+기존 진단 결과의 `EXCLUDED_BY_VALIDATION` 264개, `UNMAPPED_ACCOUNT_ID` 3개를 해당 정제 CSV 전체 행과 대조합니다. 데이터 또는 DB는 변경하지 않습니다.
 
-## 현재 구현 범위
+## 적용
+ZIP을 `C:\Projects\DART-Agent` 최상위 폴더에 압축 해제합니다.
 
-- OpenDART 기업 목록 및 주요 재무계정 수집
-- 전체 재무제표(CFS/OFS) 수집·정제
-- 연간 핵심 재무지표 9개 표준화
-- 원본/중간/정제 데이터와 수집 이력 분리
-
-## 개발 환경
+기존 VS Code PowerShell 터미널에서:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-Copy-Item .env.example .env
+python -m pytest -q tests/unit/test_missing_metric_evidence.py
+python scripts/operations/inspect_missing_metric_evidence.py
 ```
 
-`.env`의 `OPENDART_API_KEY`에 개인 인증키 설정. `.env`와 `data/`의 수집 파일은 Git에 등록하지 않음.
+출력: `data/reports/financial_missing_evidence/`에 JSON, CSV, MD, 미매핑 계정 전용 CSV.
 
-## 실행
-
-프로젝트 루트에서 실행.
-
-```powershell
-python scripts/ingestion/collect_major_accounts.py --year 2025 --stock-codes 005930 066570 000660
-python scripts/ingestion/collect_full_financials.py --year 2025 --stock-codes 005930 066570 000660
-python scripts/processing/standardize_financials.py --year 2025 --stock-codes 005930 066570 000660
-python -m pytest -q
-```
-
-기존 `dart-ingest` 명령은 유지.
-
-## 폴더 구성
-
-- `src/dart_agent/`: 재사용 가능한 클라이언트·수집·정제·재무 로직
-- `scripts/`: 수집·정제 작업의 실행 진입점
-- `tests/`: 단위·통합 테스트
-- `data/`: RAW/STAGING/CURATED/manifest 저장
-- `docs/`: 기능 및 구조 문서
-
-상세 구조 및 로컬 전환 방법: [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md)
+**주의:** 제외 원인은 원본 행에서 복수로 발견될 수 있으므로 건수 합계가 264와 같지 않아도 정상입니다. 표준 계정 ID의 공식 의미 및 해당 기업 공시를 확인하기 전 자동 매핑하지 않습니다.
