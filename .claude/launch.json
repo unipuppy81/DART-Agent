@@ -1,0 +1,15 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dart-web",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-B",
+        "-c",
+        "import sys; sys.path[:0] = ['src', 'apps/api']; import uvicorn; uvicorn.run('financial_app:app', host='127.0.0.1', port=8765)"
+      ],
+      "port": 8765
+    }
+  ]
+}

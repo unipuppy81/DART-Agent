@@ -16,7 +16,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Callable
 
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
@@ -391,7 +391,9 @@ def search_chunks(chunks: list[dict[str, Any]], question: str, *, top_k: int = 5
     return [item for _, item in results[:top_k]]
 
 
-def search_index(data_dir: Path, question: str, *, year: int = 2025, top_k: int = 5) -> dict[str, Any]:
+def search_index(data_dir: Path, question: str, *, year: int = 2025, top_k: int = 5,
+                 retriever: Callable[..., tuple[list[dict[str, Any]], str]] | None = None
+                 ) -> dict[str, Any]:
     """현재 색인된 원문만 검색. 재무제표 원화 수치는 답변으로 생성하지 않는다."""
     if not 2015 <= year <= 2100:
         raise FilingRagError("검색 사업연도가 올바르지 않습니다.")
@@ -404,9 +406,14 @@ def search_index(data_dir: Path, question: str, *, year: int = 2025, top_k: int 
     search_question = re.sub(re.escape(manifests[0]["corp_name"]), " ", question, flags=re.I)
     search_question = re.sub(r"(?<![0-9A-Za-z])" + re.escape(manifests[0]["stock_code"]) +
                              r"(?![0-9A-Za-z])", " ", search_question, flags=re.I)
-    found = search_chunks(chunks, search_question.strip(), top_k=top_k)
+    if retriever is None:
+        found, method = search_chunks(chunks, search_question.strip(), top_k=top_k), "lexical"
+    else:
+        found, method = retriever(chunks, search_question.strip(), top_k=top_k)
     company_name = manifests[0]["corp_name"]
     lines = [f"{year}년 {company_name} 사업보고서 본문 검색", "공시 원문 근거 후보 (표 수치 제외·요약 생성 없음)"]
+    if retriever is not None and method == "lexical":
+        lines.append("벡터 검색을 사용할 수 없어 단어 검색 결과를 표시합니다.")
     if not found:
         lines.append("검색 근거가 없습니다. 확인되지 않은 내용을 생성하지 않습니다.")
     for number, item in enumerate(found, 1):
@@ -415,7 +422,7 @@ def search_index(data_dir: Path, question: str, *, year: int = 2025, top_k: int 
     lines.append("\n주의: 자동 문단 검색 결과이며 원문 의미·최신 정정 여부를 별도 확인해야 합니다.")
     return {"question": question, "year": year, "company": company_name,
             "source_count": len(manifests), "matches": found, "answer": "\n".join(lines),
-            "retrieval_method": "lexical", "generated_summary": False}
+            "retrieval_method": method, "generated_summary": False}
 
 
 def get_document_archive(client: DartClient, rcept_no: str) -> bytes:

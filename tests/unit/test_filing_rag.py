@@ -150,7 +150,13 @@ def test_load_manifest_invalid_data_ignored(tmp_path):
     assert load_manifests(tmp_path) == []
 
 
-def test_web_route_without_db_or_ollama(tmp_path):
+def test_web_route_without_db_or_ollama(tmp_path, monkeypatch):
+    import requests
+
+    def offline(*args, **kwargs):
+        raise requests.ConnectionError("offline")
+
+    monkeypatch.setattr(requests, "post", offline)
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     from dart_agent.disclosures.filing_web import mount_filing_search
@@ -166,6 +172,8 @@ def test_web_route_without_db_or_ollama(tmp_path):
         yes = client.post('/api/v1/filing-search', json={'question':'삼성전자 2025년 주요 사업 내용'})
         assert yes.status_code == 200
         assert yes.json()['matches']
+        assert yes.json()['retrieval_method'] == 'lexical'
+        assert '단어 검색 결과' in yes.json()['answer']
 
 
 def test_install_is_idempotent_and_does_not_replace_existing_chat(tmp_path):
