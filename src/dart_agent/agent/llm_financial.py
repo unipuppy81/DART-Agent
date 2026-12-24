@@ -9,9 +9,10 @@ from datetime import datetime
 from typing import Any, Callable
 
 from dart_agent.agent.financial_query import (
-    ALIASES, DB_METRICS, DERIVED_DEPS, METRIC_NAMES,
+    DB_METRICS, DERIVED_DEPS, METRIC_NAMES,
     Company, FinancialRepository, QueryError, Request, MAX_COMPANIES, _select_companies,
     _select_metrics, _YEAR, answer_question, answer_cross_basis_question, has_both_financial_bases,
+    has_metric_alias, reject_unsupported_scope,
 )
 
 
@@ -34,7 +35,7 @@ _AMBIGUOUS_METRIC = re.compile(r"돈|실적|수익(?!률)|얼마나\s*벌었|얼
 
 def reject_ambiguous_metric_question(question: str) -> None:
     """명시 지표 없이 '돈/실적/수익'을 묻는 질의는 추가 조건을 요청한다."""
-    if (not any(alias in question for alias in ALIASES)
+    if (not has_metric_alias(question)
             and _AMBIGUOUS_METRIC.search(question)):
         raise QueryError("재무지표가 모호합니다. 매출액, 영업이익, 당기순이익 중 무엇을 조회할지 지정하세요.")
 
@@ -133,6 +134,7 @@ def validate_plan(question: str, plan: dict[str, Any], roster: list[Company], *,
         raise QueryError("질문은 3~300자 사이여야 합니다.")
     if UNSUPPORTED.search(question):
         raise QueryError("재무 질의는 연간 재무지표 조회만 지원합니다. 예측·분기·다년도 분석은 지원하지 않습니다.")
+    reject_unsupported_scope(question)
     reject_ambiguous_metric_question(question)
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()
@@ -166,7 +168,7 @@ def validate_plan(question: str, plan: dict[str, Any], roster: list[Company], *,
             or len(set(metrics)) != len(metrics)):
         raise QueryError("지원하지 않거나 중복된 재무지표입니다.")
     # 명시적으로 적힌 재무지표는 임의로 누락·추가하지 못하도록 한다.
-    if any(alias in question for alias in ALIASES):
+    if has_metric_alias(question):
         declared = _select_metrics(question)
         if set(metrics) != set(declared):
             raise QueryError("LLM 지표 해석이 질문에 명시된 지표와 일치하지 않습니다.")

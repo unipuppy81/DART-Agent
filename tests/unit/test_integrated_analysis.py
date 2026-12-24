@@ -243,6 +243,7 @@ def test_web_route_idempotent_and_requires_db(monkeypatch, indexed):
     mount_integrated_analysis(app, data_dir=indexed)
     assert len([r for r in app.routes if getattr(r,'path','')=='/api/v1/integrated-analysis']) == 1
     monkeypatch.delenv('DART_DATABASE_URL', raising=False)
+    monkeypatch.chdir(indexed)
     with TestClient(app) as client:
         result = client.post('/api/v1/integrated-analysis',json={'question':Q1,'mode':'integrated'})
         assert result.status_code == 503

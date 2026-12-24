@@ -334,10 +334,26 @@ def _load_chunks(data_dir: Path, manifest: dict[str, Any]) -> list[dict[str, Any
         raise FilingRagError("공시 색인을 읽지 못했습니다. 원문을 다시 색인하세요.") from None
 
 
+def _mentioned_names(question: str, names: set[str]) -> set[str]:
+    """질문에 회사명으로 쓰인 이름. '원재료'의 '원'이나 긴 이름의 일부는 제외."""
+    from dart_agent.agent.financial_query import _name_at
+    text = question.casefold()
+    covered: list[tuple[int, int]] = []
+    found: set[str] = set()
+    for name in sorted((n for n in names if n and n.casefold() in text), key=len, reverse=True):
+        for match in re.finditer(re.escape(name.casefold()), text):
+            start, end = match.span()
+            if _name_at(question, start, end) and not any(start < b and end > a for a, b in covered):
+                covered.append((start, end))
+                found.add(name)
+    return found
+
+
 def resolve_company(question: str, manifests: list[dict[str, Any]], *, year: int = 2025) -> list[dict[str, Any]]:
     """질문에 *명시된* 기업/종목코드만 사용. 임의의 기업이나 보고서를 추측하지 않는다."""
     eligible = [m for m in manifests if m["year"] == year]
-    matches = [m for m in eligible if m["corp_name"].casefold() in question.casefold()
+    names = _mentioned_names(question, {m["corp_name"] for m in eligible})
+    matches = [m for m in eligible if m["corp_name"] in names
                or re.search(r"(?<![0-9A-Za-z])" + re.escape(m["stock_code"]) + r"(?![0-9A-Za-z])", question, re.I)]
     matches = sorted(matches, key=lambda m: m["rcept_no"])
     companies = {m["corp_code"] for m in matches}
@@ -398,7 +414,8 @@ def search_index(data_dir: Path, question: str, *, year: int = 2025, top_k: int 
     if not 2015 <= year <= 2100:
         raise FilingRagError("검색 사업연도가 올바르지 않습니다.")
     mentioned_years = {int(y) for y in re.findall(r"(?<!\d)(20\d{2})(?:년)?(?!\d)", question)}
-    if mentioned_years and mentioned_years != {year}:
+    # 2025년 보고서에 적힌 과거 일을 묻는 질문은 허용
+    if mentioned_years and year not in mentioned_years:
         raise FilingRagError(f"질문의 사업연도가 검색 기준 {year}년과 일치하지 않습니다.")
     manifests = resolve_company(question, load_manifests(data_dir), year=year)
     chunks = [row for m in manifests for row in _load_chunks(data_dir, m)]

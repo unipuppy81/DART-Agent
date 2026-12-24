@@ -150,6 +150,13 @@ def test_load_manifest_invalid_data_ignored(tmp_path):
     assert load_manifests(tmp_path) == []
 
 
+def test_short_company_name_inside_word_is_not_a_company():
+    manifests = [{"corp_name": n, "corp_code": c, "stock_code": s, "year": 2025, "rcept_no": c}
+                 for n, c, s in (("원", "1", "205500"), ("농심", "2", "004370"), ("농심홀딩스", "3", "072710"))]
+    assert [m["corp_name"] for m in resolve_company("농심은 원재료를 어디서 사 와?", manifests)] == ["농심"]
+    assert [m["corp_name"] for m in resolve_company("농심홀딩스 원재료는?", manifests)] == ["농심홀딩스"]
+
+
 def test_web_route_without_db_or_ollama(tmp_path, monkeypatch):
     import requests
 

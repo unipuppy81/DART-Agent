@@ -15,12 +15,26 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from dart_agent.agent.financial_query import QueryError, answer_question
+from dart_agent.agent.financial_query import QueryError, _select_companies, answer_question
 from dart_agent.agent.conversation_context import (ConversationContext, context_from_result, expand_followup)
 from dart_agent.agent.llm_financial import LLMServiceError
 from dart_agent.agent.local_llm_financial import answer_with_local_llm
 from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 from dart_agent.agent.analysis_orchestrator import run_analysis_agent
+from dart_agent.agent.company_discovery import (
+    MARGIN_NOTE, answer_company_discovery, answer_free_cash_flow, answer_list_followup, parse_theme,
+)
+from dart_agent.agent.conversation_memory import (
+    ConversationStore, load_aliases, remember, replace_aliases, resolve,
+)
+from dart_agent.agent.free_cash_flow import mentions_fcf
+from dart_agent.agent.integrated_analysis import run_integrated_analysis
+from dart_agent.agent.question_router import (
+    GUIDE, ROUTE_NAMES, names_company, reject_advice, route_question,
+)
+from dart_agent.disclosures.filing_answer import answer_from_filing
+from dart_agent.disclosures.filing_rag import FilingRagError
+from dart_agent.disclosures.vector_search import combined_retriever
 
 
 app = FastAPI(title="DART 재무 채팅", version="0.3.0", docs_url=None, redoc_url=None)
@@ -28,6 +42,9 @@ app = FastAPI(title="DART 재무 채팅", version="0.3.0", docs_url=None, redoc_
 # 로컬 단일 프로세스의 임시 대화 메모리: 서버 재시작 시 초기화된다.
 _SESSION_LOCK = threading.Lock()
 _SESSIONS: dict[str, tuple[float, ConversationContext]] = {}
+_MEMORY = ConversationStore()
+DATA_DIR = Path("data")
+ALIAS_PATH = Path(__file__).resolve().parents[2] / "configs" / "company_aliases.json"
 _SESSION_TTL_SECONDS = 2 * 60 * 60
 _SESSION_LIMIT = 128
 
@@ -79,11 +96,71 @@ class AskBody(BaseModel):
     question: str = Field(min_length=3, max_length=300)
     as_of: str = Field(default="20261221", pattern=r"^[0-9]{8}$")
     default_year: int = Field(default=2025, ge=2015, le=2100)
-    mode: Literal["local", "rules", "analysis"] = "local"
+    mode: Literal["auto", "local", "rules", "analysis"] = "local"
 
 
 class ChatBody(AskBody):
     session_id: str | None = Field(default=None, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+
+
+def _route_result(result: dict, route: str, session_id: str | None, question: str, expanded: str) -> dict:
+    return {**result, "route": route, "route_name": ROUTE_NAMES[route], "session_id": session_id,
+            "resolved_question": expanded, "context_applied": expanded != question}
+
+
+def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session_id: str | None) -> dict:
+    """앞 대화를 반영해 질문을 완성하고 알맞은 방식으로 답변."""
+    question = body.question.strip()
+    try:
+        base = datetime.strptime(body.as_of, "%Y%m%d").date()
+    except ValueError as exc:
+        raise QueryError("기준일이 올바르지 않습니다.") from exc
+    roster = repository.list_companies(base)
+    options = {"as_of": body.as_of, "year": body.default_year}
+    session_id, memory = _MEMORY.get(session_id)
+    asked = replace_aliases(question, roster, load_aliases(ALIAS_PATH))
+
+    theme = parse_theme(asked, roster)
+    if theme is not None:
+        result, route, expanded = answer_company_discovery(
+            repository, asked, theme, roster, **options), "discovery", asked
+    else:
+        reject_advice(asked)
+        resolved = resolve(asked, memory, roster)
+        expanded = resolved.question
+        if len(expanded) > 300:
+            raise QueryError("앞 대화를 포함한 질문이 300자를 넘었습니다. 질문을 짧게 적어 주세요.")
+        if resolved.on_list:
+            result, route = answer_list_followup(
+                repository, expanded, memory.theme, memory.found, roster, **options), "discovery"
+        elif not names_company(expanded, roster):
+            raise QueryError(GUIDE)
+        elif mentions_fcf(expanded):
+            result, route = answer_free_cash_flow(
+                repository, expanded, _select_companies(expanded, roster), **options), "financial"
+        else:
+            route = route_question(expanded, roster)
+            result = _run_route(repository, body, route, expanded)
+    remember(memory, expanded, route, result, roster)
+    result.pop("found", None)
+    return _route_result(result, route, session_id, question, expanded)
+
+
+def _run_route(repository: PassOnlyFinancialRepository, body: AskBody, route: str, question: str) -> dict:
+    if route == "filing":
+        return answer_from_filing(DATA_DIR, question, year=body.default_year,
+                                  retriever=combined_retriever(DATA_DIR))
+    if route == "integrated":
+        return run_integrated_analysis(repository, question, as_of=body.as_of,
+                                       default_year=body.default_year, data_dir=DATA_DIR, use_llm=False)
+    if route == "analysis":
+        return run_analysis_agent(repository, question, as_of=body.as_of,
+                                  default_year=body.default_year, use_llm=True)
+    result = answer_with_local_llm(repository, question, as_of=body.as_of, default_year=body.default_year)
+    if any(f.get("metric_code") == "operating_margin" and f.get("available") and float(f["value"]) > 100
+           for f in result.get("facts") or []):
+        result = {**result, "answer": f"{result['answer']}\n\n※ {MARGIN_NOTE}"}
+    return result
 
 
 @app.post("/api/v1/financial-ask")
@@ -98,6 +175,8 @@ def financial_ask(body: AskBody) -> dict:
         with psycopg.connect(url, connect_timeout=8) as connection:
             connection.read_only = True
             repository = PassOnlyFinancialRepository(connection)
+            if body.mode == "auto":
+                return _answer_auto(repository, body, None)
             if body.mode == "analysis":
                 return run_analysis_agent(repository, body.question, as_of=body.as_of,
                                           default_year=body.default_year, use_llm=True)
@@ -106,7 +185,7 @@ def financial_ask(body: AskBody) -> dict:
                                              as_of=body.as_of, default_year=body.default_year)
             return answer_question(repository, body.question,
                                    as_of=body.as_of, default_year=body.default_year)
-    except QueryError as exc:
+    except (QueryError, FilingRagError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except LLMServiceError as exc:
         raise HTTPException(status_code=503, detail="Ollama 연결에 실패했습니다. 모델과 서버 상태를 확인하세요.") from exc
@@ -126,6 +205,8 @@ def financial_chat(body: ChatBody) -> dict:
         with psycopg.connect(url, connect_timeout=8) as connection:
             connection.read_only = True
             repository = PassOnlyFinancialRepository(connection)
+            if body.mode == "auto":
+                return _answer_auto(repository, body, body.session_id)
             prior = _read_context(body.session_id)
             # 조회기업은 DB에 존재하는 공식 목록과 대조한다.
             roster = repository.list_companies(datetime.strptime(body.as_of, "%Y%m%d").date())
@@ -149,7 +230,7 @@ def financial_chat(body: ChatBody) -> dict:
             session_id = _save_context(body.session_id, new_context)
             return {**result, "session_id": session_id, "resolved_question": expanded,
                     "context_applied": expanded != body.question.strip()}
-    except QueryError as exc:
+    except (QueryError, FilingRagError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="기준일이 올바르지 않습니다.") from exc

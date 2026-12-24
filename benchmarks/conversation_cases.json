@@ -1,0 +1,38 @@
+[
+ {"name": "지표 이어 묻기", "turns": [
+  ["기아 2025년 매출액은?", "financial", ["기아"]],
+  ["영업이익은?", "financial", ["기아"]],
+  ["별도로는?", "financial", ["기아"]],
+  ["그럼 현대차는?", "financial", ["현대자동차"]]]},
+ {"name": "수치에서 공시로", "turns": [
+  ["농심 매출액 알려줘", "financial", ["농심"]],
+  ["주요 제품은 뭐야?", "filing", ["농심"]],
+  ["오뚜기는?", "filing", ["오뚜기"]],
+  ["여기 부채는 얼마나 돼?", "financial", ["오뚜기"]]]},
+ {"name": "목록에서 회사로", "turns": [
+  ["방산주 리스트업", "discovery", null],
+  ["얘네 잉여현금흐름", "discovery", null],
+  ["영업이익률 높은 순으로 3개", "discovery", null],
+  ["1위 회사는 뭐 만드는 곳이야?", "filing", 1],
+  ["거기 매출은?", "financial", 1]]},
+ {"name": "둘 비교", "turns": [
+  ["삼성전자와 SK하이닉스 매출 비교해줘", "financial", ["삼성전자", "SK하이닉스"]],
+  ["영업이익률은?", "financial", ["삼성전자", "SK하이닉스"]],
+  ["둘 다 free cash flow는?", "financial", ["삼성전자", "SK하이닉스"]]]},
+ {"name": "분석 뒤 이유", "turns": [
+  ["대성에너지 재무 분석해줘", "analysis", ["대성에너지"]],
+  ["가스 요금은 왜 바뀌어?", "filing", ["대성에너지"]],
+  ["순이익은?", "financial", ["대성에너지"]]]},
+ {"name": "주제 바꾸기", "turns": [
+  ["메모리 회사는?", "discovery", null],
+  ["화장품 회사는?", "discovery", null],
+  ["얘네 영업이익 순서로", "discovery", null],
+  ["두 번째 회사 부채총계는?", "financial", 1]]},
+ {"name": "맥락 없는 질문", "turns": [
+  ["영업이익은?", "refuse", null],
+  ["얘네 매출은?", "refuse", null]]},
+ {"name": "추천은 이어 물어도 거부", "turns": [
+  ["기아 매출액은?", "financial", ["기아"]],
+  ["지금 사도 돼?", "refuse", null],
+  ["그 회사 부채총계는?", "financial", ["기아"]]]}
+]

@@ -158,8 +158,21 @@ def test_bad_llm_plan_never_queries_db():
     repo = FakeRepo()
     with pytest.raises(QueryError):
         answer_with_local_llm(repo, "삼성전자 2025년 연결 영업이익",
-                              transport_get=tags, transport_post=lambda *a, **kw: reply(plan(company="다른회사")))
+                              transport_get=tags, transport_post=lambda *a, **kw: reply({"metrics": ["none"]}))
     assert repo.read_calls == 0
+
+
+def test_model_sees_masked_company_and_cannot_change_it():
+    seen = []
+
+    def post(url, **kwargs):
+        seen.append(kwargs["json"]["messages"][1]["content"])
+        return reply(plan(company="다른회사", metrics=["operating_profit"]))
+
+    result = answer_with_local_llm(FakeRepo(), "삼성전자 2025년 본업으로 남긴 이익은?",
+                                   transport_get=tags, transport_post=post)
+    assert "삼성전자" not in seen[0]
+    assert [c["corp_name"] for c in result["companies"]] == ["삼성전자"]
 
 
 def test_unsupported_request_never_calls_model():

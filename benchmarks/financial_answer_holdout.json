@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "normal-001",
+  "category": "normal",
+  "question": "LIG디펜스앤에어로스페이스 2025년 핵심 사업에서 남긴 이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00503668",
+    "metric": "operating_profit",
+    "value": "319442306790",
+    "rcept_no": "20260323001211"
+   }
+  ]
+ },
+ {
+  "id": "normal-002",
+  "category": "normal",
+  "question": "2025년 인터플렉스 본사업 이익 규모 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00369170",
+    "metric": "operating_profit",
+    "value": "28645809984",
+    "rcept_no": "20260319001060"
+   }
+  ]
+ },
+ {
+  "id": "normal-003",
+  "category": "normal",
+  "question": "이녹스 2025년 한 해 동안 물건이랑 서비스 판 금액 총합은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00494476",
+    "metric": "revenue",
+    "value": "59112838075",
+    "rcept_no": "20260318001598"
+   }
+  ]
+ },
+ {
+  "id": "normal-004",
+  "category": "normal",
+  "question": "CMG제약 2025년 외형 규모, 그러니까 총 판매액 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00380429",
+    "metric": "revenue",
+    "value": "105229184685",
+    "rcept_no": "20260319001089"
+   }
+  ]
+ },
+ {
+  "id": "normal-005",
+  "category": "normal",
+  "question": "에이럭스 2025년 이것저것 다 빼고 마지막에 남은 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01641600",
+    "metric": "net_income",
+    "value": "-9423578292",
+    "rcept_no": "20260318001466"
+   }
+  ]
+ },
+ {
+  "id": "normal-006",
+  "category": "normal",
+  "question": "사람인 2025년 최종 손익이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00857480",
+    "metric": "net_income",
+    "value": "91770600476",
+    "rcept_no": "20260313001349"
+   }
+  ]
+ },
+ {
+  "id": "normal-007",
+  "category": "normal",
+  "question": "코맥스 2025년 말 보유한 자산을 전부 더하면?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00268118",
+    "metric": "total_assets",
+    "value": "93400414061",
+    "rcept_no": "20260320001378"
+   }
+  ]
+ },
+ {
+  "id": "normal-008",
+  "category": "normal",
+  "question": "넥센 2025년 말 회사 전체 재산 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00167192",
+    "metric": "total_assets",
+    "value": "5611910810908",
+    "rcept_no": "20260318000932"
+   }
+  ]
+ },
+ {
+  "id": "normal-009",
+  "category": "normal",
+  "question": "삼현 2025년 말 기준 갚아야 할 돈 전부 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00262266",
+    "metric": "total_liabilities",
+    "value": "70350722966",
+    "rcept_no": "20260319000680"
+   }
+  ]
+ },
+ {
+  "id": "normal-010",
+  "category": "normal",
+  "question": "세방 2025년 말 부채 전체 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00133812",
+    "metric": "total_liabilities",
+    "value": "287361361968",
+    "rcept_no": "20260731000640"
+   }
+  ]
+ },
+ {
+  "id": "normal-011",
+  "category": "normal",
+  "question": "에스티아이 2025년 말 주주 몫으로 남는 자본은 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00298340",
+    "metric": "total_equity",
+    "value": "286972864255",
+    "rcept_no": "20260312000432"
+   }
+  ]
+ },
+ {
+  "id": "normal-012",
+  "category": "normal",
+  "question": "엑시콘 2025년 영업하면서 실제 손에 쥔 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00611736",
+    "metric": "operating_cash_flow",
+    "value": "-4034653160",
+    "rcept_no": "20260316001681"
+   }
+  ]
+ },
+ {
+  "id": "normal-013",
+  "category": "normal",
+  "question": "헥토파이낸셜 2025년 투자활동으로 나가고 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00763701",
+    "metric": "investing_cash_flow",
+    "value": "-14973326022",
+    "rcept_no": "20260319001380"
+   }
+  ]
+ },
+ {
+  "id": "normal-014",
+  "category": "normal",
+  "question": "제이엔비 2025년 자금 조달과 상환으로 생긴 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01309421",
+    "metric": "financing_cash_flow",
+    "value": "6216338727",
+    "rcept_no": "20260318000375"
+   }
+  ]
+ },
+ {
+  "id": "normal-015",
+  "category": "normal",
+  "question": "한독 2025년 100원어치 팔면 영업으로 몇 원 남겨?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00161046",
+    "metric": "operating_margin",
+    "value": "0.6150708072675385928973634960",
+    "rcept_no": "20260318000762"
+   }
+  ]
+ },
+ {
+  "id": "normal-016",
+  "category": "normal",
+  "question": "디아이동일 2025년 핵심 사업에서 남긴 이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00118345",
+    "metric": "operating_profit",
+    "value": "-1544756113",
+    "rcept_no": "20260318001468"
+   }
+  ]
+ },
+ {
+  "id": "normal-017",
+  "category": "normal",
+  "question": "2025년 해태제과식품 본사업 이익 규모 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00428321",
+    "metric": "operating_profit",
+    "value": "42328087980",
+    "rcept_no": "20260318001023"
+   }
+  ]
+ },
+ {
+  "id": "normal-018",
+  "category": "normal",
+  "question": "티에스아이 2025년 한 해 동안 물건이랑 서비스 판 금액 총합은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01139035",
+    "metric": "revenue",
+    "value": "264652706977",
+    "rcept_no": "20260323001468"
+   }
+  ]
+ },
+ {
+  "id": "normal-019",
+  "category": "normal",
+  "question": "프리시젼바이오 2025년 외형 규모, 그러니까 총 판매액 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01137295",
+    "metric": "revenue",
+    "value": "19925825433",
+    "rcept_no": "20260317000631"
+   }
+  ]
+ },
+ {
+  "id": "normal-020",
+  "category": "normal",
+  "question": "앤디포스 2025년 이것저것 다 빼고 마지막에 남은 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00942131",
+    "metric": "net_income",
+    "value": "5247273837",
+    "rcept_no": "20260319001174"
+   }
+  ]
+ },
+ {
+  "id": "normal-021",
+  "category": "normal",
+  "question": "대원산업 2025년 최종 손익이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00111874",
+    "metric": "net_income",
+    "value": "76864266074",
+    "rcept_no": "20260312001127"
+   }
+  ]
+ },
+ {
+  "id": "normal-022",
+  "category": "normal",
+  "question": "아이진 2025년 말 보유한 자산을 전부 더하면?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00945457",
+    "metric": "total_assets",
+    "value": "68051360344",
+    "rcept_no": "20260319000655"
+   }
+  ]
+ },
+ {
+  "id": "normal-023",
+  "category": "normal",
+  "question": "미래나노텍 2025년 말 회사 전체 재산 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00526836",
+    "metric": "total_assets",
+    "value": "658672859041",
+    "rcept_no": "20260319000008"
+   }
+  ]
+ },
+ {
+  "id": "normal-024",
+  "category": "normal",
+  "question": "삼양사 2025년 말 기준 갚아야 할 돈 전부 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00896285",
+    "metric": "total_liabilities",
+    "value": "1840402506721",
+    "rcept_no": "20260318001585"
+   }
+  ]
+ },
+ {
+  "id": "normal-025",
+  "category": "normal",
+  "question": "한양디지텍 2025년 말 부채 전체 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00488989",
+    "metric": "total_liabilities",
+    "value": "127507369269",
+    "rcept_no": "20260316001638"
+   }
+  ]
+ },
+ {
+  "id": "normal-026",
+  "category": "normal",
+  "question": "와이어블 2025년 말 주주 몫으로 남는 자본은 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00250137",
+    "metric": "total_equity",
+    "value": "78046877601",
+    "rcept_no": "20260320001087"
+   }
+  ]
+ },
+ {
+  "id": "normal-027",
+  "category": "normal",
+  "question": "한빛소프트 2025년 영업하면서 실제 손에 쥔 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00348292",
+    "metric": "operating_cash_flow",
+    "value": "4624835426",
+    "rcept_no": "20260312001259"
+   }
+  ]
+ },
+ {
+  "id": "normal-028",
+  "category": "normal",
+  "question": "제노레이 2025년 투자활동으로 나가고 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00799539",
+    "metric": "investing_cash_flow",
+    "value": "-2100713484",
+    "rcept_no": "20260327001840"
+   }
+  ]
+ },
+ {
+  "id": "normal-029",
+  "category": "normal",
+  "question": "지니너스 2025년 자금 조달과 상환으로 생긴 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01494154",
+    "metric": "financing_cash_flow",
+    "value": "11428823335",
+    "rcept_no": "20260316001629"
+   }
+  ]
+ },
+ {
+  "id": "normal-030",
+  "category": "normal",
+  "question": "선익시스템 2025년 100원어치 팔면 영업으로 몇 원 남겨?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00327819",
+    "metric": "operating_margin",
+    "value": "21.62349243845113219907347425",
+    "rcept_no": "20260320001146"
+   }
+  ]
+ },
+ {
+  "id": "normal-031",
+  "category": "normal",
+  "question": "엑스페릭스 2025년 핵심 사업에서 남긴 이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01231786",
+    "metric": "operating_profit",
+    "value": "-1407428509",
+    "rcept_no": "20260318001711"
+   }
+  ]
+ },
+ {
+  "id": "normal-032",
+  "category": "normal",
+  "question": "2025년 대상 본사업 이익 규모 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00121941",
+    "metric": "operating_profit",
+    "value": "169282317428",
+    "rcept_no": "20260327000936"
+   }
+  ]
+ },
+ {
+  "id": "normal-033",
+  "category": "normal",
+  "question": "디와이씨 2025년 한 해 동안 물건이랑 서비스 판 금액 총합은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01336443",
+    "metric": "revenue",
+    "value": "111038786425",
+    "rcept_no": "20260320000513"
+   }
+  ]
+ },
+ {
+  "id": "normal-034",
+  "category": "normal",
+  "question": "케이씨씨글라스 2025년 외형 규모, 그러니까 총 판매액 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01428203",
+    "metric": "revenue",
+    "value": "1900606191952",
+    "rcept_no": "20260319000948"
+   }
+  ]
+ },
+ {
+  "id": "normal-035",
+  "category": "normal",
+  "question": "케이엔제이 2025년 이것저것 다 빼고 마지막에 남은 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00769158",
+    "metric": "net_income",
+    "value": "25559651677",
+    "rcept_no": "20260319000017"
+   }
+  ]
+ },
+ {
+  "id": "normal-036",
+  "category": "normal",
+  "question": "비트맥스 2025년 최종 손익이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01409095",
+    "metric": "net_income",
+    "value": "-96351376049",
+    "rcept_no": "20260316001419"
+   }
+  ]
+ },
+ {
+  "id": "normal-037",
+  "category": "normal",
+  "question": "클래시스 2025년 말 보유한 자산을 전부 더하면?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01061327",
+    "metric": "total_assets",
+    "value": "704649920208",
+    "rcept_no": "20260323001541"
+   }
+  ]
+ },
+ {
+  "id": "normal-038",
+  "category": "normal",
+  "question": "유티아이 2025년 말 회사 전체 재산 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00961774",
+    "metric": "total_assets",
+    "value": "214289991906",
+    "rcept_no": "20260323001351"
+   }
+  ]
+ },
+ {
+  "id": "normal-039",
+  "category": "normal",
+  "question": "코메론 2025년 말 기준 갚아야 할 돈 전부 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00152783",
+    "metric": "total_liabilities",
+    "value": "10285709427",
+    "rcept_no": "20260320001359"
+   }
+  ]
+ },
+ {
+  "id": "normal-040",
+  "category": "normal",
+  "question": "브레인즈컴퍼니 2025년 말 부채 전체 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00642897",
+    "metric": "total_liabilities",
+    "value": "6002806270",
+    "rcept_no": "20260323000792"
+   }
+  ]
+ },
+ {
+  "id": "normal-041",
+  "category": "normal",
+  "question": "이니텍 2025년 말 주주 몫으로 남는 자본은 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00353610",
+    "metric": "total_equity",
+    "value": "138010252152",
+    "rcept_no": "20260320001193"
+   }
+  ]
+ },
+ {
+  "id": "normal-042",
+  "category": "normal",
+  "question": "DL 2025년 영업하면서 실제 손에 쥔 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00109693",
+    "metric": "operating_cash_flow",
+    "value": "514913486084",
+    "rcept_no": "20260318000970"
+   }
+  ]
+ },
+ {
+  "id": "normal-043",
+  "category": "normal",
+  "question": "LX세미콘 2025년 투자활동으로 나가고 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00525934",
+    "metric": "investing_cash_flow",
+    "value": "-148843852642",
+    "rcept_no": "20260318001308"
+   }
+  ]
+ },
+ {
+  "id": "normal-044",
+  "category": "normal",
+  "question": "비에이치아이 2025년 자금 조달과 상환으로 생긴 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00409788",
+    "metric": "financing_cash_flow",
+    "value": "17641485272",
+    "rcept_no": "20260320000821"
+   }
+  ]
+ },
+ {
+  "id": "normal-045",
+  "category": "normal",
+  "question": "명문제약 2025년 100원어치 팔면 영업으로 몇 원 남겨?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00121039",
+    "metric": "operating_margin",
+    "value": "3.500486816330073616144639156",
+    "rcept_no": "20260330000375"
+   }
+  ]
+ },
+ {
+  "id": "normal-046",
+  "category": "normal",
+  "question": "두산로보틱스 2025년 핵심 사업에서 남긴 이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01105153",
+    "metric": "operating_profit",
+    "value": "-59472307590",
+    "rcept_no": "20260318001562"
+   }
+  ]
+ },
+ {
+  "id": "normal-047",
+  "category": "normal",
+  "question": "2025년 특수건설 본사업 이익 규모 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00186939",
+    "metric": "operating_profit",
+    "value": "-31645095019",
+    "rcept_no": "20260515001776"
+   }
+  ]
+ },
+ {
+  "id": "normal-048",
+  "category": "normal",
+  "question": "에이프로 2025년 한 해 동안 물건이랑 서비스 판 금액 총합은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00604268",
+    "metric": "revenue",
+    "value": "147079619081",
+    "rcept_no": "20260731000782"
+   }
+  ]
+ },
+ {
+  "id": "normal-049",
+  "category": "normal",
+  "question": "삼성바이오로직스 2025년 외형 규모, 그러니까 총 판매액 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00877059",
+    "metric": "revenue",
+    "value": "4556971695180",
+    "rcept_no": "20260515001658"
+   }
+  ]
+ },
+ {
+  "id": "normal-050",
+  "category": "normal",
+  "question": "LX하우시스 2025년 이것저것 다 빼고 마지막에 남은 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00759513",
+    "metric": "net_income",
+    "value": "-43867000000",
+    "rcept_no": "20260316001555"
+   }
+  ]
+ },
+ {
+  "id": "normal-051",
+  "category": "normal",
+  "question": "한주에이알티 2025년 최종 손익이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00146427",
+    "metric": "net_income",
+    "value": "-10455279127",
+    "rcept_no": "20260318000278"
+   }
+  ]
+ },
+ {
+  "id": "normal-052",
+  "category": "normal",
+  "question": "화성밸브 2025년 말 보유한 자산을 전부 더하면?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00217743",
+    "metric": "total_assets",
+    "value": "128787513223",
+    "rcept_no": "20260320000173"
+   }
+  ]
+ },
+ {
+  "id": "normal-053",
+  "category": "normal",
+  "question": "인포바인 2025년 말 회사 전체 재산 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00491415",
+    "metric": "total_assets",
+    "value": "104230978190",
+    "rcept_no": "20260319000903"
+   }
+  ]
+ },
+ {
+  "id": "normal-054",
+  "category": "normal",
+  "question": "디앤씨미디어 2025년 말 기준 갚아야 할 돈 전부 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01186404",
+    "metric": "total_liabilities",
+    "value": "21770740930",
+    "rcept_no": "20260317000853"
+   }
+  ]
+ },
+ {
+  "id": "normal-055",
+  "category": "normal",
+  "question": "오이솔루션 2025년 말 부채 전체 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00571483",
+    "metric": "total_liabilities",
+    "value": "55336557207",
+    "rcept_no": "20260319001159"
+   }
+  ]
+ },
+ {
+  "id": "normal-056",
+  "category": "normal",
+  "question": "케이씨씨 2025년 말 주주 몫으로 남는 자본은 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00105271",
+    "metric": "total_equity",
+    "value": "7824485732406",
+    "rcept_no": "20260309001896"
+   }
+  ]
+ },
+ {
+  "id": "normal-057",
+  "category": "normal",
+  "question": "일동제약 2025년 영업하면서 실제 손에 쥔 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01168383",
+    "metric": "operating_cash_flow",
+    "value": "18950688320",
+    "rcept_no": "20260318000787"
+   }
+  ]
+ },
+ {
+  "id": "normal-058",
+  "category": "normal",
+  "question": "인포뱅크 2025년 투자활동으로 나가고 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00243757",
+    "metric": "investing_cash_flow",
+    "value": "-5971670401",
+    "rcept_no": "20260319001409"
+   }
+  ]
+ },
+ {
+  "id": "normal-059",
+  "category": "normal",
+  "question": "하이로닉 2025년 자금 조달과 상환으로 생긴 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00977641",
+    "metric": "financing_cash_flow",
+    "value": "1209451340",
+    "rcept_no": "20260716000527"
+   }
+  ]
+ },
+ {
+  "id": "normal-060",
+  "category": "normal",
+  "question": "온타이드 2025년 100원어치 팔면 영업으로 몇 원 남겨?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00168331",
+    "metric": "operating_margin",
+    "value": "-0.8018370998661758181505161898",
+    "rcept_no": "20260319001171"
+   }
+  ]
+ },
+ {
+  "id": "reject-001",
+  "category": "reject",
+  "question": "아난티 2025년 광고에 얼마나 썼어?"
+ },
+ {
+  "id": "reject-002",
+  "category": "reject",
+  "question": "다산네트웍스 2025년 공장이나 설비 사는 데 쓴 금액은?"
+ },
+ {
+  "id": "reject-003",
+  "category": "reject",
+  "question": "에스에이티 2025년 은행에서 빌린 대출 잔액만 알려줘"
+ },
+ {
+  "id": "reject-004",
+  "category": "reject",
+  "question": "원 2025년 현금 잔고는 얼마야?"
+ },
+ {
+  "id": "reject-005",
+  "category": "reject",
+  "question": "SG글로벌 2025년 밀린 외상값은 얼마야?"
+ },
+ {
+  "id": "reject-006",
+  "category": "reject",
+  "question": "한국단자공업 2025년 창고에 쌓인 물건 가치는?"
+ },
+ {
+  "id": "reject-007",
+  "category": "reject",
+  "question": "FSN 2025년 사장 연봉은?"
+ },
+ {
+  "id": "reject-008",
+  "category": "reject",
+  "question": "대웅제약 2025년 시장 점유율은?"
+ },
+ {
+  "id": "reject-009",
+  "category": "reject",
+  "question": "퍼시스 2025년 경쟁사는 어디야?"
+ },
+ {
+  "id": "reject-010",
+  "category": "reject",
+  "question": "솔브레인홀딩스 2025년 주요 제품은 뭐야?"
+ },
+ {
+  "id": "reject-011",
+  "category": "reject",
+  "question": "플래스크 2025년 회사 분위기 어때?"
+ },
+ {
+  "id": "reject-012",
+  "category": "reject",
+  "question": "동일산업 2025년 본사 위치는?"
+ },
+ {
+  "id": "reject-013",
+  "category": "reject",
+  "question": "씨피시스템 2025년 이후에 더 성장할까?"
+ },
+ {
+  "id": "reject-014",
+  "category": "reject",
+  "question": "삼화콘덴서공업 2025년 신용등급은?"
+ },
+ {
+  "id": "reject-015",
+  "category": "reject",
+  "question": "솔본 2025년 최대주주 지분은 얼마나 돼?"
+ },
+ {
+  "id": "reject-016",
+  "category": "reject",
+  "question": "토박스코리아 2025년 세금으로 낸 금액은?"
+ },
+ {
+  "id": "reject-017",
+  "category": "reject",
+  "question": "케이옥션 2025년 공장 가동률은?"
+ },
+ {
+  "id": "reject-018",
+  "category": "reject",
+  "question": "유니온 2025년 특허는 몇 개야?"
+ },
+ {
+  "id": "reject-019",
+  "category": "reject",
+  "question": "대주전자재료 2025년 잘하고 있어?"
+ },
+ {
+  "id": "reject-020",
+  "category": "reject",
+  "question": "파인엠텍 2025년 회사 가치는 얼마야?"
+ },
+ {
+  "id": "reject-021",
+  "category": "reject",
+  "question": "티비에이치글로벌 2025년 광고에 얼마나 썼어?"
+ },
+ {
+  "id": "reject-022",
+  "category": "reject",
+  "question": "아바코 2025년 공장이나 설비 사는 데 쓴 금액은?"
+ },
+ {
+  "id": "reject-023",
+  "category": "reject",
+  "question": "알서포트 2025년 은행에서 빌린 대출 잔액만 알려줘"
+ },
+ {
+  "id": "reject-024",
+  "category": "reject",
+  "question": "KG이니시스 2025년 현금 잔고는 얼마야?"
+ },
+ {
+  "id": "reject-025",
+  "category": "reject",
+  "question": "에스피소프트 2025년 밀린 외상값은 얼마야?"
+ },
+ {
+  "id": "reject-026",
+  "category": "reject",
+  "question": "HJ중공업 2025년 창고에 쌓인 물건 가치는?"
+ },
+ {
+  "id": "reject-027",
+  "category": "reject",
+  "question": "디와이에이 2025년 사장 연봉은?"
+ },
+ {
+  "id": "reject-028",
+  "category": "reject",
+  "question": "수산세보틱스 2025년 시장 점유율은?"
+ },
+ {
+  "id": "reject-029",
+  "category": "reject",
+  "question": "아진전자부품 2025년 경쟁사는 어디야?"
+ },
+ {
+  "id": "reject-030",
+  "category": "reject",
+  "question": "오성첨단소재 2025년 주요 제품은 뭐야?"
+ },
+ {
+  "id": "reject-031",
+  "category": "reject",
+  "question": "지니언스 2025년 회사 분위기 어때?"
+ },
+ {
+  "id": "reject-032",
+  "category": "reject",
+  "question": "토비스 2025년 본사 위치는?"
+ },
+ {
+  "id": "reject-033",
+  "category": "reject",
+  "question": "아이큐어 2025년 이후에 더 성장할까?"
+ },
+ {
+  "id": "reject-034",
+  "category": "reject",
+  "question": "제이엔케이글로벌 2025년 신용등급은?"
+ },
+ {
+  "id": "reject-035",
+  "category": "reject",
+  "question": "유비벨록스 2025년 최대주주 지분은 얼마나 돼?"
+ },
+ {
+  "id": "reject-036",
+  "category": "reject",
+  "question": "제이스코홀딩스 2025년 세금으로 낸 금액은?"
+ },
+ {
+  "id": "reject-037",
+  "category": "reject",
+  "question": "센서뷰 2025년 공장 가동률은?"
+ },
+ {
+  "id": "reject-038",
+  "category": "reject",
+  "question": "매커스 2025년 특허는 몇 개야?"
+ },
+ {
+  "id": "reject-039",
+  "category": "reject",
+  "question": "네이처셀 2025년 잘하고 있어?"
+ },
+ {
+  "id": "reject-040",
+  "category": "reject",
+  "question": "셀바스헬스케어 2025년 회사 가치는 얼마야?"
+ }
+]

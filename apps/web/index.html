@@ -25,6 +25,7 @@
     .user { align-self:flex-end; background:#1b58bf; color:#fff; border-bottom-right-radius:5px; }
     .assistant { align-self:flex-start; background:#f2f5f9; border:1px solid #e3eaf2; border-bottom-left-radius:5px; }
     .answer-text { white-space:pre-wrap; }
+    .route { margin-bottom: 8px; font-size: 12px; opacity: .7; }
     .sources { margin:13px 0 0; padding-top:11px; border-top:1px solid #d9e1eb; font-size:13px; display:flex; flex-direction:column; gap:5px; }
     .sources a { color:#1756aa; text-decoration:underline; overflow-wrap:anywhere; }
     .error { color:#9a241e; background:#fff3f2; border-color:#f1cac6; }
@@ -109,26 +110,28 @@
   </header>
   <main class="conversation" id="conversation" aria-live="polite">
     <section class="intro" id="intro">
-      <h2>재무정보를 질문하세요</h2>
-      <p>로컬 Qwen3 모델이 질문을 해석하고 PostgreSQL에서 검증된 수치를 조회합니다. 실제 공시 링크가 함께 제공됩니다.</p>
+      <h2>상장기업의 재무와 공시를 질문하세요</h2>
+      <p>수치는 검증된 DB에서, 공시 내용은 사업보고서 원문에서 찾습니다. 실제 공시 링크가 함께 제공됩니다.</p>
       <div class="examples">
         <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 영업이익은?">삼성전자 실적</button>
         <button class="example" type="button" data-question="삼성전자와 SK하이닉스의 2025년 연결 영업이익률을 비교해줘">기업 비교</button>
         <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 별도 매출액의 차이는?">연결·별도 차이</button>
         <button class="example" type="button" data-question="삼성전자, SK하이닉스, LG전자 2025년 연결 매출 순위를 알려줘">기업 순위</button>
+        <button class="example" type="button" data-question="방산 관련 회사 대표 5개 매출은?">주제로 회사 찾기</button>
+        <button class="example" type="button" data-question="대성에너지 가스 요금은 왜 바뀌어?">공시 내용</button>
+        <button class="example" type="button" data-question="기아 2025년 수익성과 안정성을 분석해줘">재무 분석</button>
       </div>
     </section>
   </main>
   <footer>
-    <div class="controls"><label for="mode">질문 해석</label>
-      <select id="mode"><option value="local">로컬 LLM · Qwen3</option><option value="rules">규칙 기반</option><option value="analysis">재무분석 Agent</option><option value="filing">공시 원문 검색</option><option value="integrated">종합 분석 Agent</option></select>
-      <span>2025년 · 기준일 2026-12-21</span>
+    <div class="controls">
+      <span>2025년 사업보고서 · 기준일 2026-12-21 · 질문에 맞는 방식을 자동으로 고릅니다</span>
     </div>
     <form class="composer" id="form">
       <textarea id="question" rows="1" maxlength="300" minlength="3" required placeholder="예: 삼성전자 2025년 연결 영업이익은?" aria-label="재무 질문"></textarea>
       <button class="send" id="send" type="submit">전송</button>
     </form>
-    <p class="note">미승인 경고·실패·자료 없음은 제외됩니다. 성공한 질문의 기업·연도·연결/별도 기준은 같은 대화에서 이어집니다. 새 대화 또는 서버 재시작 시 초기화됩니다. 입력 내용은 로컬 API로 전송됩니다.</p>
+    <p class="note">미승인 경고·실패·자료 없음은 제외됩니다. 앞에서 답한 회사·지표·찾은 목록을 기억해 '영업이익은?', '얘네 매출 순서로', '1위 회사는 뭐 하는 곳이야?'처럼 이어서 물을 수 있습니다. 새 대화, 새로고침, 서버 재시작 때 초기화됩니다. 입력 내용은 로컬 API로 전송됩니다.</p>
   </footer>
 </div>
 <script>
@@ -138,7 +141,6 @@
   const conversation = document.getElementById('conversation');
   const send = document.getElementById('send');
   const intro = document.getElementById('intro');
-  const mode = document.getElementById('mode');
   let busy = false;
   let sessionId = null; // 서버가 생성한 일회성 대화 식별자, 브라우저 메모리에만 보관
   function addMessage(text, role) {
@@ -177,11 +179,11 @@
     if (intro) intro.hidden = true;
     addMessage(text, 'user');
     question.value = '';
-    const pending = addMessage('조회 중…', 'assistant waiting');
+    const pending = addMessage('조회 중… (회사 찾기는 15초쯤 걸립니다)', 'assistant waiting');
     try {
-      const response = await fetch(mode.value === 'integrated' ? '/api/v1/integrated-analysis' : (mode.value === 'filing' ? '/api/v1/filing-search' : '/api/v1/financial-chat'), {
+      const response = await fetch('/api/v1/financial-chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
-        body: JSON.stringify({question:text, mode:mode.value, as_of:'20261221', default_year:2025, session_id:sessionId})
+        body: JSON.stringify({question:text, mode:'auto', as_of:'20261221', default_year:2025, session_id:sessionId})
       });
       const data = await response.json();
       pending.item.classList.remove('waiting');
@@ -192,6 +194,13 @@
         sessionId = typeof data.session_id === 'string' ? data.session_id : null;
         const answer = typeof data.answer === 'string' ? data.answer : '조회 결과가 없습니다.';
         pending.content.textContent = answer;
+        if (typeof data.route_name === 'string') {
+          const route = document.createElement('div');
+          route.className = 'route';
+          route.textContent = '답변 방식: ' + data.route_name
+            + (data.context_applied ? ' · 이해한 질문: ' + data.resolved_question : '');
+          pending.item.prepend(route);
+        }
         addSources(pending.item, answer);
       }
     } catch (_) {

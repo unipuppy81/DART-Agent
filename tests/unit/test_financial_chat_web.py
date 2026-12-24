@@ -22,8 +22,8 @@ def test_page_has_chat_and_safe_text_rendering():
     assert response.status_code == 200
     assert "DART 재무 채팅" in response.text
     assert "textContent" in response.text
-    assert 'value="local"' in response.text
-    assert 'value="rules"' in response.text
+    assert 'id="mode"' not in response.text
+    assert "mode:'auto'" in response.text
     assert "http://127.0.0.1:11434" not in response.text
 
 

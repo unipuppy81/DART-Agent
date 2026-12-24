@@ -1,0 +1,4752 @@
+[
+ {
+  "id": "numeric-001",
+  "category": "numeric",
+  "question": "파인테크닉스 2025년 연결 매출액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00755739",
+    "metric": "revenue",
+    "value": "42876376647",
+    "rcept_no": "20260327001240"
+   }
+  ]
+ },
+ {
+  "id": "numeric-002",
+  "category": "numeric",
+  "question": "디와이피엔에프의 2025년 별도 기준 영업이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00602136",
+    "metric": "operating_profit",
+    "value": "21095974395",
+    "rcept_no": "20260323001743"
+   }
+  ]
+ },
+ {
+  "id": "numeric-003",
+  "category": "numeric",
+  "question": "2025년 클리오 연결 당기순이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00957735",
+    "metric": "net_income",
+    "value": "13222646363",
+    "rcept_no": "20260323001466"
+   }
+  ]
+ },
+ {
+  "id": "numeric-004",
+  "category": "numeric",
+  "question": "별도 기준으로 나노신소재 2025년 자산총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00439965",
+    "metric": "total_assets",
+    "value": "457953558751",
+    "rcept_no": "20260320001026"
+   }
+  ]
+ },
+ {
+  "id": "numeric-005",
+  "category": "numeric",
+  "question": "고바이오랩 2025년 연결 부채총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01399071",
+    "metric": "total_liabilities",
+    "value": "41988501817",
+    "rcept_no": "20260319000024"
+   }
+  ]
+ },
+ {
+  "id": "numeric-006",
+  "category": "numeric",
+  "question": "대원의 2025년 별도 기준 자본총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00111838",
+    "metric": "total_equity",
+    "value": "279413829787",
+    "rcept_no": "20260319001150"
+   }
+  ]
+ },
+ {
+  "id": "numeric-007",
+  "category": "numeric",
+  "question": "2025년 금양 연결 영업활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00106119",
+    "metric": "operating_cash_flow",
+    "value": "-43201410312",
+    "rcept_no": "20260608000226"
+   }
+  ]
+ },
+ {
+  "id": "numeric-008",
+  "category": "numeric",
+  "question": "별도 기준으로 액스비스 2025년 투자활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01554508",
+    "metric": "investing_cash_flow",
+    "value": "-6802106025",
+    "rcept_no": "20260318000683"
+   }
+  ]
+ },
+ {
+  "id": "numeric-009",
+  "category": "numeric",
+  "question": "플라즈맵 2025년 연결 재무활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01575839",
+    "metric": "financing_cash_flow",
+    "value": "-346939346",
+    "rcept_no": "20260319000954"
+   }
+  ]
+ },
+ {
+  "id": "numeric-010",
+  "category": "numeric",
+  "question": "농심홀딩스의 2025년 별도 기준 영업이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00459871",
+    "metric": "operating_margin",
+    "value": "82.73926188436442678339353310",
+    "rcept_no": "20261116001583"
+   }
+  ]
+ },
+ {
+  "id": "numeric-011",
+  "category": "numeric",
+  "question": "2025년 빅솔론 연결 순이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00478900",
+    "metric": "net_margin",
+    "value": "13.72610620375027136801194281",
+    "rcept_no": "20260703000506"
+   }
+  ]
+ },
+ {
+  "id": "numeric-012",
+  "category": "numeric",
+  "question": "별도 기준으로 스튜디오미르 2025년 매출액을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01139965",
+    "metric": "revenue",
+    "value": "15282537070",
+    "rcept_no": "20260330001828"
+   }
+  ]
+ },
+ {
+  "id": "numeric-013",
+  "category": "numeric",
+  "question": "ES큐브 2025년 연결 영업이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00175623",
+    "metric": "operating_profit",
+    "value": "-12834092193",
+    "rcept_no": "20260701000629"
+   }
+  ]
+ },
+ {
+  "id": "numeric-014",
+  "category": "numeric",
+  "question": "NICE의 2025년 별도 기준 당기순이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00158316",
+    "metric": "net_income",
+    "value": "2777663054",
+    "rcept_no": "20260323000907"
+   }
+  ]
+ },
+ {
+  "id": "numeric-015",
+  "category": "numeric",
+  "question": "2025년 누보 연결 자산총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01394669",
+    "metric": "total_assets",
+    "value": "84952926772",
+    "rcept_no": "20260320000512"
+   }
+  ]
+ },
+ {
+  "id": "numeric-016",
+  "category": "numeric",
+  "question": "별도 기준으로 티에스이 2025년 부채총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00372226",
+    "metric": "total_liabilities",
+    "value": "59339960208",
+    "rcept_no": "20260318000738"
+   }
+  ]
+ },
+ {
+  "id": "numeric-017",
+  "category": "numeric",
+  "question": "포니링크 2025년 연결 자본총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00392691",
+    "metric": "total_equity",
+    "value": "216097181438",
+    "rcept_no": "20260318000966"
+   }
+  ]
+ },
+ {
+  "id": "numeric-018",
+  "category": "numeric",
+  "question": "비피도의 2025년 별도 기준 영업활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01109070",
+    "metric": "operating_cash_flow",
+    "value": "4621256889",
+    "rcept_no": "20260311003760"
+   }
+  ]
+ },
+ {
+  "id": "numeric-019",
+  "category": "numeric",
+  "question": "2025년 HRS 연결 투자활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00230911",
+    "metric": "investing_cash_flow",
+    "value": "-10278306580",
+    "rcept_no": "20260318000227"
+   }
+  ]
+ },
+ {
+  "id": "numeric-020",
+  "category": "numeric",
+  "question": "별도 기준으로 블랙야크아이앤씨 2025년 재무활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01718407",
+    "metric": "financing_cash_flow",
+    "value": "391125109",
+    "rcept_no": "20260324000048"
+   }
+  ]
+ },
+ {
+  "id": "numeric-021",
+  "category": "numeric",
+  "question": "에이치피오 2025년 연결 영업이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01068737",
+    "metric": "operating_margin",
+    "value": "5.246573582528108601941380523",
+    "rcept_no": "20260323001535"
+   }
+  ]
+ },
+ {
+  "id": "numeric-022",
+  "category": "numeric",
+  "question": "한세실업의 2025년 별도 기준 순이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00728638",
+    "metric": "net_margin",
+    "value": "2.800698623377575523061188012",
+    "rcept_no": "20260318001459"
+   }
+  ]
+ },
+ {
+  "id": "numeric-023",
+  "category": "numeric",
+  "question": "2025년 POSCO홀딩스 연결 매출액 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00155319",
+    "metric": "revenue",
+    "value": "69094886192787",
+    "rcept_no": "20260311004517"
+   }
+  ]
+ },
+ {
+  "id": "numeric-024",
+  "category": "numeric",
+  "question": "별도 기준으로 쿠쿠홀딩스 2025년 영업이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00132354",
+    "metric": "operating_profit",
+    "value": "45382486203",
+    "rcept_no": "20260316001353"
+   }
+  ]
+ },
+ {
+  "id": "numeric-025",
+  "category": "numeric",
+  "question": "NAVER 2025년 연결 당기순이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00266961",
+    "metric": "net_income",
+    "value": "1818746310015",
+    "rcept_no": "20260313001021"
+   }
+  ]
+ },
+ {
+  "id": "numeric-026",
+  "category": "numeric",
+  "question": "한샘의 2025년 별도 기준 자산총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00161693",
+    "metric": "total_assets",
+    "value": "860088967117",
+    "rcept_no": "20260319001167"
+   }
+  ]
+ },
+ {
+  "id": "numeric-027",
+  "category": "numeric",
+  "question": "2025년 오뚜기 연결 부채총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00141529",
+    "metric": "total_liabilities",
+    "value": "1438289345393",
+    "rcept_no": "20260318000621"
+   }
+  ]
+ },
+ {
+  "id": "numeric-028",
+  "category": "numeric",
+  "question": "별도 기준으로 이연제약 2025년 자본총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00145598",
+    "metric": "total_equity",
+    "value": "223313084815",
+    "rcept_no": "20260320001314"
+   }
+  ]
+ },
+ {
+  "id": "numeric-029",
+  "category": "numeric",
+  "question": "드림어스컴퍼니 2025년 연결 영업활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00364467",
+    "metric": "operating_cash_flow",
+    "value": "-16533903119",
+    "rcept_no": "20260319000743"
+   }
+  ]
+ },
+ {
+  "id": "numeric-030",
+  "category": "numeric",
+  "question": "아이티센피엔에스의 2025년 별도 기준 투자활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01113499",
+    "metric": "investing_cash_flow",
+    "value": "-2237765143",
+    "rcept_no": "20260318001634"
+   }
+  ]
+ },
+ {
+  "id": "numeric-031",
+  "category": "numeric",
+  "question": "2025년 케이엠더블유 연결 재무활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00226352",
+    "metric": "financing_cash_flow",
+    "value": "1158162477",
+    "rcept_no": "20260319000852"
+   }
+  ]
+ },
+ {
+  "id": "numeric-032",
+  "category": "numeric",
+  "question": "별도 기준으로 SKC 2025년 영업이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00139889",
+    "metric": "operating_margin",
+    "value": "-110.5805343349172475282684737",
+    "rcept_no": "20260610000521"
+   }
+  ]
+ },
+ {
+  "id": "numeric-033",
+  "category": "numeric",
+  "question": "테라젠이텍스 2025년 연결 순이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00249894",
+    "metric": "net_margin",
+    "value": "4.324776238666215098402909522",
+    "rcept_no": "20260319001163"
+   }
+  ]
+ },
+ {
+  "id": "numeric-034",
+  "category": "numeric",
+  "question": "NH농우바이오의 2025년 별도 기준 매출액 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00176835",
+    "metric": "revenue",
+    "value": "114739955823",
+    "rcept_no": "20260320000311"
+   }
+  ]
+ },
+ {
+  "id": "numeric-035",
+  "category": "numeric",
+  "question": "2025년 DH오토리드 연결 영업이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01182578",
+    "metric": "operating_profit",
+    "value": "21921482734",
+    "rcept_no": "20260331004980"
+   }
+  ]
+ },
+ {
+  "id": "numeric-036",
+  "category": "numeric",
+  "question": "별도 기준으로 미스토홀딩스 2025년 당기순이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00195229",
+    "metric": "net_income",
+    "value": "312042966016",
+    "rcept_no": "20260318000916"
+   }
+  ]
+ },
+ {
+  "id": "numeric-037",
+  "category": "numeric",
+  "question": "비트컴퓨터 2025년 연결 자산총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00231707",
+    "metric": "total_assets",
+    "value": "82751601739",
+    "rcept_no": "20260318000396"
+   }
+  ]
+ },
+ {
+  "id": "numeric-038",
+  "category": "numeric",
+  "question": "비엠티의 2025년 별도 기준 부채총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00524786",
+    "metric": "total_liabilities",
+    "value": "112791581211",
+    "rcept_no": "20260320000579"
+   }
+  ]
+ },
+ {
+  "id": "numeric-039",
+  "category": "numeric",
+  "question": "2025년 HD건설기계 연결 자본총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01205842",
+    "metric": "total_equity",
+    "value": "1930295930000",
+    "rcept_no": "20260602000456"
+   }
+  ]
+ },
+ {
+  "id": "numeric-040",
+  "category": "numeric",
+  "question": "별도 기준으로 진시스템 2025년 영업활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01437858",
+    "metric": "operating_cash_flow",
+    "value": "-6134076501",
+    "rcept_no": "20260324000016"
+   }
+  ]
+ },
+ {
+  "id": "numeric-041",
+  "category": "numeric",
+  "question": "한화시스템 2025년 연결 투자활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00339391",
+    "metric": "investing_cash_flow",
+    "value": "-1170444452151",
+    "rcept_no": "20260513000644"
+   }
+  ]
+ },
+ {
+  "id": "numeric-042",
+  "category": "numeric",
+  "question": "에스트래픽의 2025년 별도 기준 재무활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01014055",
+    "metric": "financing_cash_flow",
+    "value": "-715415076",
+    "rcept_no": "20260316001065"
+   }
+  ]
+ },
+ {
+  "id": "numeric-043",
+  "category": "numeric",
+  "question": "2025년 좋은사람들 연결 영업이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00205003",
+    "metric": "operating_margin",
+    "value": "-8.379650542966083605384074654",
+    "rcept_no": "20260320000913"
+   }
+  ]
+ },
+ {
+  "id": "numeric-044",
+  "category": "numeric",
+  "question": "별도 기준으로 에스티팜 2025년 순이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00871833",
+    "metric": "net_margin",
+    "value": "20.25871240142276878877250410",
+    "rcept_no": "20260602000343"
+   }
+  ]
+ },
+ {
+  "id": "numeric-045",
+  "category": "numeric",
+  "question": "에스폴리텍 2025년 연결 매출액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00340272",
+    "metric": "revenue",
+    "value": "66755291807",
+    "rcept_no": "20260323000252"
+   }
+  ]
+ },
+ {
+  "id": "numeric-046",
+  "category": "numeric",
+  "question": "F&F 홀딩스의 2025년 별도 기준 영업이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00126487",
+    "metric": "operating_profit",
+    "value": "38105276755",
+    "rcept_no": "20260318001442"
+   }
+  ]
+ },
+ {
+  "id": "numeric-047",
+  "category": "numeric",
+  "question": "2025년 기신정기 연결 당기순이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00106614",
+    "metric": "net_income",
+    "value": "3113404250",
+    "rcept_no": "20250612000335"
+   }
+  ]
+ },
+ {
+  "id": "numeric-048",
+  "category": "numeric",
+  "question": "별도 기준으로 버넥트 2025년 자산총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01605529",
+    "metric": "total_assets",
+    "value": "39744223622",
+    "rcept_no": "20260320001235"
+   }
+  ]
+ },
+ {
+  "id": "numeric-049",
+  "category": "numeric",
+  "question": "이노인스트루먼트 2025년 연결 부채총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01065679",
+    "metric": "total_liabilities",
+    "value": "30980168332",
+    "rcept_no": "20260323001699"
+   }
+  ]
+ },
+ {
+  "id": "numeric-050",
+  "category": "numeric",
+  "question": "지역난방공사의 2025년 별도 기준 자본총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00159698",
+    "metric": "total_equity",
+    "value": "2301416000000",
+    "rcept_no": "20260313000652"
+   }
+  ]
+ },
+ {
+  "id": "numeric-051",
+  "category": "numeric",
+  "question": "2025년 티비씨 연결 영업활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00204642",
+    "metric": "operating_cash_flow",
+    "value": "7902572295",
+    "rcept_no": "20260319000683"
+   }
+  ]
+ },
+ {
+  "id": "numeric-052",
+  "category": "numeric",
+  "question": "별도 기준으로 에스와이스틸텍 2025년 투자활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01135084",
+    "metric": "investing_cash_flow",
+    "value": "-22260771238",
+    "rcept_no": "20260318001671"
+   }
+  ]
+ },
+ {
+  "id": "numeric-053",
+  "category": "numeric",
+  "question": "경동인베스트 2025년 연결 재무활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00143527",
+    "metric": "financing_cash_flow",
+    "value": "-8035358240",
+    "rcept_no": "20260323001615"
+   }
+  ]
+ },
+ {
+  "id": "numeric-054",
+  "category": "numeric",
+  "question": "캐프의 2025년 별도 기준 영업이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00876643",
+    "metric": "operating_margin",
+    "value": "4.977300915254709887896840500",
+    "rcept_no": "20260311004383"
+   }
+  ]
+ },
+ {
+  "id": "numeric-055",
+  "category": "numeric",
+  "question": "2025년 인피니트헬스케어 연결 순이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00435969",
+    "metric": "net_margin",
+    "value": "26.12804712838907271808790311",
+    "rcept_no": "20260320001365"
+   }
+  ]
+ },
+ {
+  "id": "numeric-056",
+  "category": "numeric",
+  "question": "별도 기준으로 CJ프레시웨이 2025년 매출액을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00127954",
+    "metric": "revenue",
+    "value": "3268152425558",
+    "rcept_no": "20260319000895"
+   }
+  ]
+ },
+ {
+  "id": "numeric-057",
+  "category": "numeric",
+  "question": "화승알앤에이 2025년 연결 영업이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01532603",
+    "metric": "operating_profit",
+    "value": "27082334913",
+    "rcept_no": "20260323000996"
+   }
+  ]
+ },
+ {
+  "id": "numeric-058",
+  "category": "numeric",
+  "question": "HLB바이오스텝의 2025년 별도 기준 당기순이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01189438",
+    "metric": "net_income",
+    "value": "-19357123119",
+    "rcept_no": "20260318001696"
+   }
+  ]
+ },
+ {
+  "id": "numeric-059",
+  "category": "numeric",
+  "question": "2025년 에이프로젠 연결 자산총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00152385",
+    "metric": "total_assets",
+    "value": "717264630402",
+    "rcept_no": "20260323001476"
+   }
+  ]
+ },
+ {
+  "id": "numeric-060",
+  "category": "numeric",
+  "question": "별도 기준으로 다이나믹솔루션 2025년 부채총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01246034",
+    "metric": "total_liabilities",
+    "value": "16468880703",
+    "rcept_no": "20260317000506"
+   }
+  ]
+ },
+ {
+  "id": "numeric-061",
+  "category": "numeric",
+  "question": "에이비엘바이오 2025년 연결 자본총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01256864",
+    "metric": "total_equity",
+    "value": "156697416161",
+    "rcept_no": "20260312000744"
+   }
+  ]
+ },
+ {
+  "id": "numeric-062",
+  "category": "numeric",
+  "question": "우리로의 2025년 별도 기준 영업활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00296005",
+    "metric": "operating_cash_flow",
+    "value": "1220225095",
+    "rcept_no": "20260319001068"
+   }
+  ]
+ },
+ {
+  "id": "numeric-063",
+  "category": "numeric",
+  "question": "2025년 YG PLUS 연결 투자활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00249247",
+    "metric": "investing_cash_flow",
+    "value": "-20402736780",
+    "rcept_no": "20260319000816"
+   }
+  ]
+ },
+ {
+  "id": "numeric-064",
+  "category": "numeric",
+  "question": "별도 기준으로 켄코아에어로스페이스 2025년 재무활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01158553",
+    "metric": "financing_cash_flow",
+    "value": "-4508909948",
+    "rcept_no": "20260323001536"
+   }
+  ]
+ },
+ {
+  "id": "numeric-065",
+  "category": "numeric",
+  "question": "KTcs 2025년 연결 영업이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00372882",
+    "metric": "operating_margin",
+    "value": "2.858512520373002500368718450",
+    "rcept_no": "20260323000707"
+   }
+  ]
+ },
+ {
+  "id": "numeric-066",
+  "category": "numeric",
+  "question": "DYP의 2025년 별도 기준 순이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00117726",
+    "metric": "net_margin",
+    "value": "2.075462061117797745270262748",
+    "rcept_no": "20260323001599"
+   }
+  ]
+ },
+ {
+  "id": "numeric-067",
+  "category": "numeric",
+  "question": "2025년 SK이노베이션 연결 매출액 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00631518",
+    "metric": "revenue",
+    "value": "80296054243000",
+    "rcept_no": "20260316000827"
+   }
+  ]
+ },
+ {
+  "id": "numeric-068",
+  "category": "numeric",
+  "question": "별도 기준으로 상신전자 2025년 영업이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00760999",
+    "metric": "operating_profit",
+    "value": "2049119930",
+    "rcept_no": "20260317000565"
+   }
+  ]
+ },
+ {
+  "id": "numeric-069",
+  "category": "numeric",
+  "question": "엑셈 2025년 연결 당기순이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01042085",
+    "metric": "net_income",
+    "value": "8685692423",
+    "rcept_no": "20260318001293"
+   }
+  ]
+ },
+ {
+  "id": "numeric-070",
+  "category": "numeric",
+  "question": "환인제약의 2025년 별도 기준 자산총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00166573",
+    "metric": "total_assets",
+    "value": "478171257573",
+    "rcept_no": "20260312001200"
+   }
+  ]
+ },
+ {
+  "id": "numeric-071",
+  "category": "numeric",
+  "question": "2025년 뷰티스킨 연결 부채총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01147487",
+    "metric": "total_liabilities",
+    "value": "55060074279",
+    "rcept_no": "20260319001377"
+   }
+  ]
+ },
+ {
+  "id": "numeric-072",
+  "category": "numeric",
+  "question": "별도 기준으로 HDC현대EP 2025년 자본총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00357935",
+    "metric": "total_equity",
+    "value": "262955144080",
+    "rcept_no": "20260814001252"
+   }
+  ]
+ },
+ {
+  "id": "numeric-073",
+  "category": "numeric",
+  "question": "와이엔텍 2025년 연결 영업활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00190756",
+    "metric": "operating_cash_flow",
+    "value": "35334524723",
+    "rcept_no": "20260320000662"
+   }
+  ]
+ },
+ {
+  "id": "numeric-074",
+  "category": "numeric",
+  "question": "미래산업의 2025년 별도 기준 투자활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00197759",
+    "metric": "investing_cash_flow",
+    "value": "-12569216731",
+    "rcept_no": "20260319001166"
+   }
+  ]
+ },
+ {
+  "id": "numeric-075",
+  "category": "numeric",
+  "question": "2025년 STX 연결 재무활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00138297",
+    "metric": "financing_cash_flow",
+    "value": "-36080000000",
+    "rcept_no": "20260323001638"
+   }
+  ]
+ },
+ {
+  "id": "numeric-076",
+  "category": "numeric",
+  "question": "별도 기준으로 한진칼 2025년 영업이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00983040",
+    "metric": "operating_margin",
+    "value": "30.92022358176511767084915092",
+    "rcept_no": "20260318001143"
+   }
+  ]
+ },
+ {
+  "id": "numeric-077",
+  "category": "numeric",
+  "question": "포시에스 2025년 연결 순이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00939942",
+    "metric": "net_margin",
+    "value": "13.82054518714302687976880799",
+    "rcept_no": "20250916000173"
+   }
+  ]
+ },
+ {
+  "id": "numeric-078",
+  "category": "numeric",
+  "question": "에이치케이의 2025년 별도 기준 매출액 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00235183",
+    "metric": "revenue",
+    "value": "35491427538",
+    "rcept_no": "20260318001328"
+   }
+  ]
+ },
+ {
+  "id": "numeric-079",
+  "category": "numeric",
+  "question": "2025년 케이디켐 연결 영업이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00370918",
+    "metric": "operating_profit",
+    "value": "6968496197",
+    "rcept_no": "20260319001049"
+   }
+  ]
+ },
+ {
+  "id": "numeric-080",
+  "category": "numeric",
+  "question": "별도 기준으로 LG화학 2025년 당기순이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00356361",
+    "metric": "net_income",
+    "value": "1367971000000",
+    "rcept_no": "20260313001195"
+   }
+  ]
+ },
+ {
+  "id": "numeric-081",
+  "category": "numeric",
+  "question": "종근당 2025년 연결 자산총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00992871",
+    "metric": "total_assets",
+    "value": "1800298497462",
+    "rcept_no": "20260318001376"
+   }
+  ]
+ },
+ {
+  "id": "numeric-082",
+  "category": "numeric",
+  "question": "GS글로벌의 2025년 별도 기준 부채총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00138190",
+    "metric": "total_liabilities",
+    "value": "432261067000",
+    "rcept_no": "20260317000713"
+   }
+  ]
+ },
+ {
+  "id": "numeric-083",
+  "category": "numeric",
+  "question": "2025년 메드팩토 연결 자본총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01336373",
+    "metric": "total_equity",
+    "value": "45981935074",
+    "rcept_no": "20260318001008"
+   }
+  ]
+ },
+ {
+  "id": "numeric-084",
+  "category": "numeric",
+  "question": "별도 기준으로 세아제강지주 2025년 영업활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00124197",
+    "metric": "operating_cash_flow",
+    "value": "-328107516",
+    "rcept_no": "20260316000062"
+   }
+  ]
+ },
+ {
+  "id": "numeric-085",
+  "category": "numeric",
+  "question": "조이시티 2025년 연결 투자활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00397252",
+    "metric": "investing_cash_flow",
+    "value": "-2043668245",
+    "rcept_no": "20260318001295"
+   }
+  ]
+ },
+ {
+  "id": "numeric-086",
+  "category": "numeric",
+  "question": "한일단조의 2025년 별도 기준 재무활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00162832",
+    "metric": "financing_cash_flow",
+    "value": "-15079190138",
+    "rcept_no": "20260515000598"
+   }
+  ]
+ },
+ {
+  "id": "numeric-087",
+  "category": "numeric",
+  "question": "2025년 영림원소프트랩 연결 영업이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00532129",
+    "metric": "operating_margin",
+    "value": "5.281757009412758120020562177",
+    "rcept_no": "20260515000331"
+   }
+  ]
+ },
+ {
+  "id": "numeric-088",
+  "category": "numeric",
+  "question": "별도 기준으로 DH오토웨어 2025년 순이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00110583",
+    "metric": "net_margin",
+    "value": "-7.483898063612231751154128490",
+    "rcept_no": "20260324000394"
+   }
+  ]
+ },
+ {
+  "id": "numeric-089",
+  "category": "numeric",
+  "question": "수젠텍 2025년 연결 매출액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01063954",
+    "metric": "revenue",
+    "value": "9416857906",
+    "rcept_no": "20260318001334"
+   }
+  ]
+ },
+ {
+  "id": "numeric-090",
+  "category": "numeric",
+  "question": "휴림로봇의 2025년 별도 기준 영업이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00540429",
+    "metric": "operating_profit",
+    "value": "-4689280806",
+    "rcept_no": "20260323001558"
+   }
+  ]
+ },
+ {
+  "id": "numeric-091",
+  "category": "numeric",
+  "question": "2025년 시지메드텍 연결 당기순이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00346610",
+    "metric": "net_income",
+    "value": "6507511658",
+    "rcept_no": "20260320001211"
+   }
+  ]
+ },
+ {
+  "id": "numeric-092",
+  "category": "numeric",
+  "question": "별도 기준으로 원티드랩 2025년 자산총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01441611",
+    "metric": "total_assets",
+    "value": "61208471881",
+    "rcept_no": "20260323001529"
+   }
+  ]
+ },
+ {
+  "id": "numeric-093",
+  "category": "numeric",
+  "question": "KNN 2025년 연결 부채총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00208134",
+    "metric": "total_liabilities",
+    "value": "17815370402",
+    "rcept_no": "20260316000737"
+   }
+  ]
+ },
+ {
+  "id": "numeric-094",
+  "category": "numeric",
+  "question": "무림SP의 2025년 별도 기준 자본총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00121507",
+    "metric": "total_equity",
+    "value": "161032453556",
+    "rcept_no": "20260313001308"
+   }
+  ]
+ },
+ {
+  "id": "numeric-095",
+  "category": "numeric",
+  "question": "2025년 드림시큐리티 연결 영업활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01038693",
+    "metric": "operating_cash_flow",
+    "value": "-14788435920",
+    "rcept_no": "20260318001615"
+   }
+  ]
+ },
+ {
+  "id": "numeric-096",
+  "category": "numeric",
+  "question": "별도 기준으로 BGF 2025년 투자활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00219097",
+    "metric": "investing_cash_flow",
+    "value": "-34567585610",
+    "rcept_no": "20260318000777"
+   }
+  ]
+ },
+ {
+  "id": "numeric-097",
+  "category": "numeric",
+  "question": "샤페론 2025년 연결 재무활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01387164",
+    "metric": "financing_cash_flow",
+    "value": "24052689036",
+    "rcept_no": "20260319000869"
+   }
+  ]
+ },
+ {
+  "id": "numeric-098",
+  "category": "numeric",
+  "question": "유니테크노의 2025년 별도 기준 영업이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00531865",
+    "metric": "operating_margin",
+    "value": "1.942438436671226263679667949",
+    "rcept_no": "20260323001426"
+   }
+  ]
+ },
+ {
+  "id": "numeric-099",
+  "category": "numeric",
+  "question": "2025년 매일홀딩스 연결 순이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00120924",
+    "metric": "net_margin",
+    "value": "3.197221899187780511907806140",
+    "rcept_no": "20260319001082"
+   }
+  ]
+ },
+ {
+  "id": "numeric-100",
+  "category": "numeric",
+  "question": "별도 기준으로 삼진식품 2025년 매출액을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01370322",
+    "metric": "revenue",
+    "value": "109725821216",
+    "rcept_no": "20260324000560"
+   }
+  ]
+ },
+ {
+  "id": "numeric-101",
+  "category": "numeric",
+  "question": "우성머티리얼스 2025년 연결 영업이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00132868",
+    "metric": "operating_profit",
+    "value": "-2334614325",
+    "rcept_no": "20260318000501"
+   }
+  ]
+ },
+ {
+  "id": "numeric-102",
+  "category": "numeric",
+  "question": "텔콘RF제약의 2025년 별도 기준 당기순이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00608802",
+    "metric": "net_income",
+    "value": "-26116236707",
+    "rcept_no": "20260319001306"
+   }
+  ]
+ },
+ {
+  "id": "numeric-103",
+  "category": "numeric",
+  "question": "2025년 케스피온 연결 자산총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00479705",
+    "metric": "total_assets",
+    "value": "24322659443",
+    "rcept_no": "20260319000021"
+   }
+  ]
+ },
+ {
+  "id": "numeric-104",
+  "category": "numeric",
+  "question": "별도 기준으로 한신기계공업 2025년 부채총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00162072",
+    "metric": "total_liabilities",
+    "value": "17741005729",
+    "rcept_no": "20260319001391"
+   }
+  ]
+ },
+ {
+  "id": "numeric-105",
+  "category": "numeric",
+  "question": "휴엠앤씨 2025년 연결 자본총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01185566",
+    "metric": "total_equity",
+    "value": "45513233667",
+    "rcept_no": "20260323001218"
+   }
+  ]
+ },
+ {
+  "id": "numeric-106",
+  "category": "numeric",
+  "question": "한탑의 2025년 별도 기준 영업활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00140566",
+    "metric": "operating_cash_flow",
+    "value": "1975782066",
+    "rcept_no": "20260227007246"
+   }
+  ]
+ },
+ {
+  "id": "numeric-107",
+  "category": "numeric",
+  "question": "2025년 CS 연결 투자활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00303703",
+    "metric": "investing_cash_flow",
+    "value": "1381189613",
+    "rcept_no": "20260319001412"
+   }
+  ]
+ },
+ {
+  "id": "numeric-108",
+  "category": "numeric",
+  "question": "별도 기준으로 BGF에코머티리얼즈 2025년 재무활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00599595",
+    "metric": "financing_cash_flow",
+    "value": "-16018809742",
+    "rcept_no": "20260318001144"
+   }
+  ]
+ },
+ {
+  "id": "numeric-109",
+  "category": "numeric",
+  "question": "동서 2025년 연결 영업이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00144395",
+    "metric": "operating_margin",
+    "value": "8.508017012940256105341579933",
+    "rcept_no": "20260312000207"
+   }
+  ]
+ },
+ {
+  "id": "numeric-110",
+  "category": "numeric",
+  "question": "동일고무벨트의 2025년 별도 기준 순이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00939687",
+    "metric": "net_margin",
+    "value": "3.276545656368733233303507928",
+    "rcept_no": "20260318001036"
+   }
+  ]
+ },
+ {
+  "id": "numeric-111",
+  "category": "numeric",
+  "question": "2025년 원익홀딩스 연결 매출액 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00216647",
+    "metric": "revenue",
+    "value": "622991604240",
+    "rcept_no": "20260923000536"
+   }
+  ]
+ },
+ {
+  "id": "numeric-112",
+  "category": "numeric",
+  "question": "별도 기준으로 제이오 2025년 영업이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00411808",
+    "metric": "operating_profit",
+    "value": "-4223565354",
+    "rcept_no": "20260323000393"
+   }
+  ]
+ },
+ {
+  "id": "numeric-113",
+  "category": "numeric",
+  "question": "옴니시스템 2025년 연결 당기순이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00265005",
+    "metric": "net_income",
+    "value": "-154257056",
+    "rcept_no": "20260318001260"
+   }
+  ]
+ },
+ {
+  "id": "numeric-114",
+  "category": "numeric",
+  "question": "아이에스동서의 2025년 별도 기준 자산총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00115977",
+    "metric": "total_assets",
+    "value": "2935611960882",
+    "rcept_no": "20260318001565"
+   }
+  ]
+ },
+ {
+  "id": "numeric-115",
+  "category": "numeric",
+  "question": "2025년 헬릭스미스 연결 부채총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00359395",
+    "metric": "total_liabilities",
+    "value": "1673154833",
+    "rcept_no": "20260320001142"
+   }
+  ]
+ },
+ {
+  "id": "numeric-116",
+  "category": "numeric",
+  "question": "별도 기준으로 엔키AX 2025년 자본총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00608699",
+    "metric": "total_equity",
+    "value": "31869911124",
+    "rcept_no": "20260319000016"
+   }
+  ]
+ },
+ {
+  "id": "numeric-117",
+  "category": "numeric",
+  "question": "형지I&C 2025년 연결 영업활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00142713",
+    "metric": "operating_cash_flow",
+    "value": "-3400130200",
+    "rcept_no": "20260319000879"
+   }
+  ]
+ },
+ {
+  "id": "numeric-118",
+  "category": "numeric",
+  "question": "기산텔레콤의 2025년 별도 기준 투자활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00258421",
+    "metric": "investing_cash_flow",
+    "value": "1539483011",
+    "rcept_no": "20260320000837"
+   }
+  ]
+ },
+ {
+  "id": "numeric-119",
+  "category": "numeric",
+  "question": "2025년 코웨이 연결 재무활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00170558",
+    "metric": "financing_cash_flow",
+    "value": "252335222204",
+    "rcept_no": "20260323000924"
+   }
+  ]
+ },
+ {
+  "id": "numeric-120",
+  "category": "numeric",
+  "question": "별도 기준으로 케이알엠 2025년 영업이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00536888",
+    "metric": "operating_margin",
+    "value": "-107.2259442529822633373456879",
+    "rcept_no": "20260323001508"
+   }
+  ]
+ },
+ {
+  "id": "numeric-121",
+  "category": "numeric",
+  "question": "에스엠 2025년 연결 순이익률은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00260930",
+    "metric": "net_margin",
+    "value": "30.58587670323031691542538598",
+    "rcept_no": "20260317000781"
+   }
+  ]
+ },
+ {
+  "id": "numeric-122",
+  "category": "numeric",
+  "question": "오공의 2025년 별도 기준 매출액 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00220969",
+    "metric": "revenue",
+    "value": "55305590928",
+    "rcept_no": "20260316001256"
+   }
+  ]
+ },
+ {
+  "id": "numeric-123",
+  "category": "numeric",
+  "question": "2025년 한국전자홀딩스 연결 영업이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00159254",
+    "metric": "operating_profit",
+    "value": "-14050515935",
+    "rcept_no": "20260319000807"
+   }
+  ]
+ },
+ {
+  "id": "numeric-124",
+  "category": "numeric",
+  "question": "별도 기준으로 삼보산업 2025년 당기순이익을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00125822",
+    "metric": "net_income",
+    "value": "-5210502759",
+    "rcept_no": "20260407003361"
+   }
+  ]
+ },
+ {
+  "id": "numeric-125",
+  "category": "numeric",
+  "question": "펨트론 2025년 연결 자산총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00957373",
+    "metric": "total_assets",
+    "value": "106660548694",
+    "rcept_no": "20260410001848"
+   }
+  ]
+ },
+ {
+  "id": "numeric-126",
+  "category": "numeric",
+  "question": "제우스의 2025년 별도 기준 부채총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00442570",
+    "metric": "total_liabilities",
+    "value": "108804184314",
+    "rcept_no": "20260323001146"
+   }
+  ]
+ },
+ {
+  "id": "numeric-127",
+  "category": "numeric",
+  "question": "2025년 태광산업 연결 자본총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00153393",
+    "metric": "total_equity",
+    "value": "3964264620645",
+    "rcept_no": "20260323001584"
+   }
+  ]
+ },
+ {
+  "id": "numeric-128",
+  "category": "numeric",
+  "question": "별도 기준으로 엠로 2025년 영업활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00396925",
+    "metric": "operating_cash_flow",
+    "value": "9252952116",
+    "rcept_no": "20260716000549"
+   }
+  ]
+ },
+ {
+  "id": "numeric-129",
+  "category": "numeric",
+  "question": "LX홀딩스 2025년 연결 투자활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01562589",
+    "metric": "investing_cash_flow",
+    "value": "-577458000000",
+    "rcept_no": "20260323001295"
+   }
+  ]
+ },
+ {
+  "id": "numeric-130",
+  "category": "numeric",
+  "question": "디오의 2025년 별도 기준 재무활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00115931",
+    "metric": "financing_cash_flow",
+    "value": "-16354411223",
+    "rcept_no": "20260306000812"
+   }
+  ]
+ },
+ {
+  "id": "numeric-131",
+  "category": "numeric",
+  "question": "2025년 RFHIC 연결 영업이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01078178",
+    "metric": "operating_margin",
+    "value": "16.62479227906350251433210939",
+    "rcept_no": "20260331004907"
+   }
+  ]
+ },
+ {
+  "id": "numeric-132",
+  "category": "numeric",
+  "question": "별도 기준으로 엔켐 2025년 순이익률을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01011526",
+    "metric": "net_margin",
+    "value": "-37.25045913125962876513563194",
+    "rcept_no": "20260326001049"
+   }
+  ]
+ },
+ {
+  "id": "numeric-133",
+  "category": "numeric",
+  "question": "서진시스템 2025년 연결 매출액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00838005",
+    "metric": "revenue",
+    "value": "1066330738953",
+    "rcept_no": "20260323001543"
+   }
+  ]
+ },
+ {
+  "id": "numeric-134",
+  "category": "numeric",
+  "question": "프로텍의 2025년 별도 기준 영업이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00325112",
+    "metric": "operating_profit",
+    "value": "52665120114",
+    "rcept_no": "20260319000272"
+   }
+  ]
+ },
+ {
+  "id": "numeric-135",
+  "category": "numeric",
+  "question": "2025년 동원산업 연결 당기순이익 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00118026",
+    "metric": "net_income",
+    "value": "387148699085",
+    "rcept_no": "20260318001195"
+   }
+  ]
+ },
+ {
+  "id": "numeric-136",
+  "category": "numeric",
+  "question": "별도 기준으로 나무가 2025년 자산총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00819374",
+    "metric": "total_assets",
+    "value": "212197559415",
+    "rcept_no": "20260318000744"
+   }
+  ]
+ },
+ {
+  "id": "numeric-137",
+  "category": "numeric",
+  "question": "나라엠앤디 2025년 연결 부채총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00297095",
+    "metric": "total_liabilities",
+    "value": "160688195969",
+    "rcept_no": "20260319000720"
+   }
+  ]
+ },
+ {
+  "id": "numeric-138",
+  "category": "numeric",
+  "question": "코위버의 2025년 별도 기준 자본총계 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00360674",
+    "metric": "total_equity",
+    "value": "158549847065",
+    "rcept_no": "20260316000323"
+   }
+  ]
+ },
+ {
+  "id": "numeric-139",
+  "category": "numeric",
+  "question": "2025년 앱튼 연결 영업활동현금흐름 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01228515",
+    "metric": "operating_cash_flow",
+    "value": "-40024438874",
+    "rcept_no": "20260323001074"
+   }
+  ]
+ },
+ {
+  "id": "numeric-140",
+  "category": "numeric",
+  "question": "별도 기준으로 디바이스 2025년 투자활동현금흐름을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00624509",
+    "metric": "investing_cash_flow",
+    "value": "-10989506807",
+    "rcept_no": "20260323001111"
+   }
+  ]
+ },
+ {
+  "id": "numeric-141",
+  "category": "numeric",
+  "question": "덕성 2025년 연결 재무활동현금흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00114093",
+    "metric": "financing_cash_flow",
+    "value": "11864062992",
+    "rcept_no": "20260318000948"
+   }
+  ]
+ },
+ {
+  "id": "numeric-142",
+  "category": "numeric",
+  "question": "케이씨티시의 2025년 별도 기준 영업이익률 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00103042",
+    "metric": "operating_margin",
+    "value": "3.721036627148976968755116658",
+    "rcept_no": "20260319001225"
+   }
+  ]
+ },
+ {
+  "id": "numeric-143",
+  "category": "numeric",
+  "question": "2025년 소프트캠프 연결 순이익률 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01182408",
+    "metric": "net_margin",
+    "value": "14.34688727553309018575555550",
+    "rcept_no": "20260626000150"
+   }
+  ]
+ },
+ {
+  "id": "numeric-144",
+  "category": "numeric",
+  "question": "별도 기준으로 한세예스24홀딩스 2025년 매출액을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00161976",
+    "metric": "revenue",
+    "value": "27760560218",
+    "rcept_no": "20260318001537"
+   }
+  ]
+ },
+ {
+  "id": "numeric-145",
+  "category": "numeric",
+  "question": "동부건설 2025년 연결 영업이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00115612",
+    "metric": "operating_profit",
+    "value": "42628317835",
+    "rcept_no": "20260316001362"
+   }
+  ]
+ },
+ {
+  "id": "numeric-146",
+  "category": "numeric",
+  "question": "천보의 2025년 별도 기준 당기순이익 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00897752",
+    "metric": "net_income",
+    "value": "-35558894748",
+    "rcept_no": "20260316001138"
+   }
+  ]
+ },
+ {
+  "id": "numeric-147",
+  "category": "numeric",
+  "question": "2025년 리센스메디컬 연결 자산총계 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01685677",
+    "metric": "total_assets",
+    "value": "12006602024",
+    "rcept_no": "20260709000026"
+   }
+  ]
+ },
+ {
+  "id": "numeric-148",
+  "category": "numeric",
+  "question": "별도 기준으로 톱텍 2025년 부채총계을 알려주세요.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00531917",
+    "metric": "total_liabilities",
+    "value": "145782037136",
+    "rcept_no": "20260715000540"
+   }
+  ]
+ },
+ {
+  "id": "numeric-149",
+  "category": "numeric",
+  "question": "나인테크 2025년 연결 자본총계은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01208849",
+    "metric": "total_equity",
+    "value": "101514693521",
+    "rcept_no": "20260723000380"
+   }
+  ]
+ },
+ {
+  "id": "numeric-150",
+  "category": "numeric",
+  "question": "휴맥스의 2025년 별도 기준 영업활동현금흐름 알려줘.",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00787057",
+    "metric": "operating_cash_flow",
+    "value": "2922824921",
+    "rcept_no": "20260318001077"
+   }
+  ]
+ },
+ {
+  "id": "identify-001",
+  "category": "identify",
+  "question": "376270 2025년 매출액",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01480708",
+    "metric": "revenue",
+    "value": "12979352490",
+    "rcept_no": "20260729000467"
+   }
+  ]
+ },
+ {
+  "id": "identify-002",
+  "category": "identify",
+  "question": "GKL OFS 영업이익 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00557508",
+    "metric": "operating_profit",
+    "value": "52684973551",
+    "rcept_no": "20260608000223"
+   }
+  ]
+ },
+ {
+  "id": "identify-003",
+  "category": "identify",
+  "question": "휴온스, 미원에스씨 2025년 별도 당기순이익 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01159853",
+    "metric": "net_income",
+    "value": "39364647804",
+    "rcept_no": "20260323001636"
+   },
+   {
+    "corp_code": "01234297",
+    "metric": "net_income",
+    "value": "55485292604",
+    "rcept_no": "20260311003661"
+   }
+  ]
+ },
+ {
+  "id": "identify-004",
+  "category": "identify",
+  "question": "크래프톤, 안랩, 엔투텍 2025년 별도 자산총계 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00760971",
+    "metric": "total_assets",
+    "value": "8159593566669",
+    "rcept_no": "20260515002689"
+   },
+   {
+    "corp_code": "00298270",
+    "metric": "total_assets",
+    "value": "491505535025",
+    "rcept_no": "20260320000868"
+   },
+   {
+    "corp_code": "01105621",
+    "metric": "total_assets",
+    "value": "138486904234",
+    "rcept_no": "20260323000313"
+   }
+  ]
+ },
+ {
+  "id": "identify-005",
+  "category": "identify",
+  "question": "297890 2025년 부채총계",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00523936",
+    "metric": "total_liabilities",
+    "value": "61581027222",
+    "rcept_no": "20260318001457"
+   }
+  ]
+ },
+ {
+  "id": "identify-006",
+  "category": "identify",
+  "question": "유아이디 OFS 자본총계 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00400121",
+    "metric": "total_equity",
+    "value": "21240720071",
+    "rcept_no": "20260323001026"
+   }
+  ]
+ },
+ {
+  "id": "identify-007",
+  "category": "identify",
+  "question": "에스케이바이오팜, 티엠씨 2025년 별도 영업활동현금흐름 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00878696",
+    "metric": "operating_cash_flow",
+    "value": "197661453830",
+    "rcept_no": "20260318000773"
+   },
+   {
+    "corp_code": "00949161",
+    "metric": "operating_cash_flow",
+    "value": "11204850273",
+    "rcept_no": "20260318000642"
+   }
+  ]
+ },
+ {
+  "id": "identify-008",
+  "category": "identify",
+  "question": "스튜디오드래곤, 멕아이씨에스, 피에스케이 2025년 별도 투자활동현금흐름 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01168684",
+    "metric": "investing_cash_flow",
+    "value": "-107746218367",
+    "rcept_no": "20260318001699"
+   },
+   {
+    "corp_code": "00270113",
+    "metric": "investing_cash_flow",
+    "value": "2862304705",
+    "rcept_no": "20260317000499"
+   },
+   {
+    "corp_code": "01365825",
+    "metric": "investing_cash_flow",
+    "value": "-4554857410",
+    "rcept_no": "20260323000017"
+   }
+  ]
+ },
+ {
+  "id": "identify-009",
+  "category": "identify",
+  "question": "352480 2025년 재무활동현금흐름",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01226410",
+    "metric": "financing_cash_flow",
+    "value": "123684036146",
+    "rcept_no": "20260323001238"
+   }
+  ]
+ },
+ {
+  "id": "identify-010",
+  "category": "identify",
+  "question": "플리토 OFS 영업이익률 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01237434",
+    "metric": "operating_margin",
+    "value": "15.04997952060517937961396582",
+    "rcept_no": "20260319000117"
+   }
+  ]
+ },
+ {
+  "id": "identify-011",
+  "category": "identify",
+  "question": "엔피씨, 한세엠케이 2025년 별도 순이익률 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00108038",
+    "metric": "net_margin",
+    "value": "3.532601590351916951067360109",
+    "rcept_no": "20260323001210"
+   },
+   {
+    "corp_code": "00357360",
+    "metric": "net_margin",
+    "value": "-17.34056931317606041313299896",
+    "rcept_no": "20260318001269"
+   }
+  ]
+ },
+ {
+  "id": "identify-012",
+  "category": "identify",
+  "question": "BYC, 극동유화, 네오티스 2025년 별도 매출액 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00122579",
+    "metric": "revenue",
+    "value": "163146935599",
+    "rcept_no": "20260319001175"
+   },
+   {
+    "corp_code": "00105156",
+    "metric": "revenue",
+    "value": "1005967706802",
+    "rcept_no": "20260323001025"
+   },
+   {
+    "corp_code": "00447928",
+    "metric": "revenue",
+    "value": "48830850608",
+    "rcept_no": "20260629000421"
+   }
+  ]
+ },
+ {
+  "id": "identify-013",
+  "category": "identify",
+  "question": "054040 2025년 영업이익",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00303396",
+    "metric": "operating_profit",
+    "value": "22860563344",
+    "rcept_no": "20260731000387"
+   }
+  ]
+ },
+ {
+  "id": "identify-014",
+  "category": "identify",
+  "question": "제이에스링크 OFS 당기순이익 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00642541",
+    "metric": "net_income",
+    "value": "-15747708014",
+    "rcept_no": "20261221000009"
+   }
+  ]
+ },
+ {
+  "id": "identify-015",
+  "category": "identify",
+  "question": "위세아이텍, 대모 2025년 별도 자산총계 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00374738",
+    "metric": "total_assets",
+    "value": "66110956155",
+    "rcept_no": "20260320000390"
+   },
+   {
+    "corp_code": "00450995",
+    "metric": "total_assets",
+    "value": "63562331811",
+    "rcept_no": "20260319000427"
+   }
+  ]
+ },
+ {
+  "id": "identify-016",
+  "category": "identify",
+  "question": "롯데칠성음료, 나무AX, 아스테라시스 2025년 별도 부채총계 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00120571",
+    "metric": "total_liabilities",
+    "value": "1922626760347",
+    "rcept_no": "20260311004566"
+   },
+   {
+    "corp_code": "01136348",
+    "metric": "total_liabilities",
+    "value": "33182733871",
+    "rcept_no": "20260727000316"
+   },
+   {
+    "corp_code": "01590528",
+    "metric": "total_liabilities",
+    "value": "5435114712",
+    "rcept_no": "20260316000862"
+   }
+  ]
+ },
+ {
+  "id": "identify-017",
+  "category": "identify",
+  "question": "005360 2025년 자본총계",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00121288",
+    "metric": "total_equity",
+    "value": "80954090295",
+    "rcept_no": "20260323001298"
+   }
+  ]
+ },
+ {
+  "id": "identify-018",
+  "category": "identify",
+  "question": "에스넷 OFS 영업활동현금흐름 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00264635",
+    "metric": "operating_cash_flow",
+    "value": "16749751287",
+    "rcept_no": "20260317000794"
+   }
+  ]
+ },
+ {
+  "id": "identify-019",
+  "category": "identify",
+  "question": "오비고, 위메이드맥스 2025년 별도 투자활동현금흐름 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00494546",
+    "metric": "investing_cash_flow",
+    "value": "-1508602383",
+    "rcept_no": "20260320000963"
+   },
+   {
+    "corp_code": "00643656",
+    "metric": "investing_cash_flow",
+    "value": "-12089187382",
+    "rcept_no": "20260316001649"
+   }
+  ]
+ },
+ {
+  "id": "identify-020",
+  "category": "identify",
+  "question": "엘엠에스, 신세계인터내셔날, 인벤티지랩 2025년 별도 재무활동현금흐름 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00494218",
+    "metric": "financing_cash_flow",
+    "value": "16222438815",
+    "rcept_no": "20260319001255"
+   },
+   {
+    "corp_code": "00234412",
+    "metric": "financing_cash_flow",
+    "value": "41633160539",
+    "rcept_no": "20260316001380"
+   },
+   {
+    "corp_code": "01516456",
+    "metric": "financing_cash_flow",
+    "value": "12215762789",
+    "rcept_no": "20260323001390"
+   }
+  ]
+ },
+ {
+  "id": "identify-021",
+  "category": "identify",
+  "question": "094480 2025년 영업이익률",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00587457",
+    "metric": "operating_margin",
+    "value": "14.18187831183866284367186754",
+    "rcept_no": "20260323001081"
+   }
+  ]
+ },
+ {
+  "id": "identify-022",
+  "category": "identify",
+  "question": "솔트룩스 OFS 순이익률 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01050738",
+    "metric": "net_margin",
+    "value": "-2.161079630862889389018391863",
+    "rcept_no": "20260319001029"
+   }
+  ]
+ },
+ {
+  "id": "identify-023",
+  "category": "identify",
+  "question": "인트론바이오, LG유플러스 2025년 별도 매출액 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00292434",
+    "metric": "revenue",
+    "value": "5740240967",
+    "rcept_no": "20260311004106"
+   },
+   {
+    "corp_code": "00231363",
+    "metric": "revenue",
+    "value": "14204231000000",
+    "rcept_no": "20260313000442"
+   }
+  ]
+ },
+ {
+  "id": "identify-024",
+  "category": "identify",
+  "question": "한성크린텍, 에이피알, CJ대한통운 2025년 별도 영업이익 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00389998",
+    "metric": "operating_profit",
+    "value": "-2302586990",
+    "rcept_no": "20260318001635"
+   },
+   {
+    "corp_code": "01190568",
+    "metric": "operating_profit",
+    "value": "354121688379",
+    "rcept_no": "20260323001257"
+   },
+   {
+    "corp_code": "00113410",
+    "metric": "operating_profit",
+    "value": "353127836029",
+    "rcept_no": "20260316001417"
+   }
+  ]
+ },
+ {
+  "id": "identify-025",
+  "category": "identify",
+  "question": "034730 2025년 당기순이익",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00181712",
+    "metric": "net_income",
+    "value": "3555246000000",
+    "rcept_no": "20260318001157"
+   }
+  ]
+ },
+ {
+  "id": "identify-026",
+  "category": "identify",
+  "question": "네오위즈홀딩스 OFS 자산총계 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00266952",
+    "metric": "total_assets",
+    "value": "279248103650",
+    "rcept_no": "20260319001405"
+   }
+  ]
+ },
+ {
+  "id": "identify-027",
+  "category": "identify",
+  "question": "한섬, 인스피언 2025년 별도 부채총계 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00188089",
+    "metric": "total_liabilities",
+    "value": "298685498000",
+    "rcept_no": "20260313001074"
+   },
+   {
+    "corp_code": "01284876",
+    "metric": "total_liabilities",
+    "value": "3960327605",
+    "rcept_no": "20260319000185"
+   }
+  ]
+ },
+ {
+  "id": "identify-028",
+  "category": "identify",
+  "question": "화신, 테이팩스, 인산가 2025년 별도 자본총계 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00166315",
+    "metric": "total_equity",
+    "value": "587060947961",
+    "rcept_no": "20260316000461"
+   },
+   {
+    "corp_code": "00256955",
+    "metric": "total_equity",
+    "value": "101237041958",
+    "rcept_no": "20260316001319"
+   },
+   {
+    "corp_code": "01243161",
+    "metric": "total_equity",
+    "value": "63450726311",
+    "rcept_no": "20260707000320"
+   }
+  ]
+ },
+ {
+  "id": "identify-029",
+  "category": "identify",
+  "question": "086280 2025년 영업활동현금흐름",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00360595",
+    "metric": "operating_cash_flow",
+    "value": "2500761317215",
+    "rcept_no": "20260318001205"
+   }
+  ]
+ },
+ {
+  "id": "identify-030",
+  "category": "identify",
+  "question": "롯데케미칼 OFS 투자활동현금흐름 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00165413",
+    "metric": "investing_cash_flow",
+    "value": "1904875104885",
+    "rcept_no": "20260312001296"
+   }
+  ]
+ },
+ {
+  "id": "identify-031",
+  "category": "identify",
+  "question": "효성 ITX, 국보디자인 2025년 별도 재무활동현금흐름 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00414850",
+    "metric": "financing_cash_flow",
+    "value": "-25797203962",
+    "rcept_no": "20260318001001"
+   },
+   {
+    "corp_code": "00253985",
+    "metric": "financing_cash_flow",
+    "value": "-3663051108",
+    "rcept_no": "20260814002240"
+   }
+  ]
+ },
+ {
+  "id": "identify-032",
+  "category": "identify",
+  "question": "씨앤투스, 삼지전자, JW생명과학 2025년 별도 영업이익률 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00875237",
+    "metric": "operating_margin",
+    "value": "-1.907581507416398398984245976",
+    "rcept_no": "20260318000989"
+   },
+   {
+    "corp_code": "00128315",
+    "metric": "operating_margin",
+    "value": "14.21279559203529367293810354",
+    "rcept_no": "20260317000862"
+   },
+   {
+    "corp_code": "00225706",
+    "metric": "operating_margin",
+    "value": "13.33301554220185989919173676",
+    "rcept_no": "20260318001371"
+   }
+  ]
+ },
+ {
+  "id": "identify-033",
+  "category": "identify",
+  "question": "043100 2025년 순이익률",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00220109",
+    "metric": "net_margin",
+    "value": "-37.86347793563270091162741119",
+    "rcept_no": "20260721000833"
+   }
+  ]
+ },
+ {
+  "id": "identify-034",
+  "category": "identify",
+  "question": "대한과학 OFS 매출액 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00608316",
+    "metric": "revenue",
+    "value": "47040486239",
+    "rcept_no": "20260319000642"
+   }
+  ]
+ },
+ {
+  "id": "identify-035",
+  "category": "identify",
+  "question": "HLB파나진, MH에탄올 2025년 별도 영업이익 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00172079",
+    "metric": "operating_profit",
+    "value": "736266098",
+    "rcept_no": "20260317000770"
+   },
+   {
+    "corp_code": "00121534",
+    "metric": "operating_profit",
+    "value": "4964030902",
+    "rcept_no": "20260312000803"
+   }
+  ]
+ },
+ {
+  "id": "identify-036",
+  "category": "identify",
+  "question": "티피씨글로벌, 아가방컴퍼니, HL홀딩스 2025년 별도 당기순이익 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00578538",
+    "metric": "net_income",
+    "value": "-633991447",
+    "rcept_no": "20260317000725"
+   },
+   {
+    "corp_code": "00138446",
+    "metric": "net_income",
+    "value": "11946194989",
+    "rcept_no": "20260814000097"
+   },
+   {
+    "corp_code": "00299002",
+    "metric": "net_income",
+    "value": "12794952832",
+    "rcept_no": "20260813001221"
+   }
+  ]
+ },
+ {
+  "id": "identify-037",
+  "category": "identify",
+  "question": "001390 2025년 자산총계",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00101220",
+    "metric": "total_assets",
+    "value": "8343678242449",
+    "rcept_no": "20260323001613"
+   }
+  ]
+ },
+ {
+  "id": "identify-038",
+  "category": "identify",
+  "question": "신신제약 OFS 부채총계 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00136448",
+    "metric": "total_liabilities",
+    "value": "62404066127",
+    "rcept_no": "20260318001364"
+   }
+  ]
+ },
+ {
+  "id": "identify-039",
+  "category": "identify",
+  "question": "미스터블루, 지누스 2025년 별도 자본총계 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01047840",
+    "metric": "total_equity",
+    "value": "33827126374",
+    "rcept_no": "20260312001016"
+   },
+   {
+    "corp_code": "00150633",
+    "metric": "total_equity",
+    "value": "511603197228",
+    "rcept_no": "20260313000634"
+   }
+  ]
+ },
+ {
+  "id": "identify-040",
+  "category": "identify",
+  "question": "덕양에너젠, 루트K, 화천기공 2025년 별도 영업활동현금흐름 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01516933",
+    "metric": "operating_cash_flow",
+    "value": "8133186454",
+    "rcept_no": "20260320001413"
+   },
+   {
+    "corp_code": "00620558",
+    "metric": "operating_cash_flow",
+    "value": "-4679358741",
+    "rcept_no": "20260323000905"
+   },
+   {
+    "corp_code": "00166519",
+    "metric": "operating_cash_flow",
+    "value": "14714866043",
+    "rcept_no": "20260318000857"
+   }
+  ]
+ },
+ {
+  "id": "identify-041",
+  "category": "identify",
+  "question": "011320 2025년 투자활동현금흐름",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00147152",
+    "metric": "investing_cash_flow",
+    "value": "-18645879838",
+    "rcept_no": "20260320001049"
+   }
+  ]
+ },
+ {
+  "id": "identify-042",
+  "category": "identify",
+  "question": "유비온 OFS 재무활동현금흐름 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00531078",
+    "metric": "financing_cash_flow",
+    "value": "-270236484",
+    "rcept_no": "20251229000628"
+   }
+  ]
+ },
+ {
+  "id": "identify-043",
+  "category": "identify",
+  "question": "삼영에스앤씨, 지앤비에스 에코 2025년 별도 영업이익률 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00405506",
+    "metric": "operating_margin",
+    "value": "-15.21940163238396635380904882",
+    "rcept_no": "20260629000219"
+   },
+   {
+    "corp_code": "00958327",
+    "metric": "operating_margin",
+    "value": "8.655826202529338312634346153",
+    "rcept_no": "20260312000549"
+   }
+  ]
+ },
+ {
+  "id": "identify-044",
+  "category": "identify",
+  "question": "대보마그네틱, 패션플랫폼, 태경케미컬 2025년 별도 순이익률 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01259418",
+    "metric": "net_margin",
+    "value": "-143.6975632866400120734639714",
+    "rcept_no": "20260630001121"
+   },
+   {
+    "corp_code": "01101041",
+    "metric": "net_margin",
+    "value": "6.384110059968523282670559242",
+    "rcept_no": "20260320000970"
+   },
+   {
+    "corp_code": "00109161",
+    "metric": "net_margin",
+    "value": "11.10947888212699204977588965",
+    "rcept_no": "20260317000715"
+   }
+  ]
+ },
+ {
+  "id": "identify-045",
+  "category": "identify",
+  "question": "321820 2025년 매출액",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01116502",
+    "metric": "revenue",
+    "value": "46650140282",
+    "rcept_no": "20260319001172"
+   }
+  ]
+ },
+ {
+  "id": "identify-046",
+  "category": "identify",
+  "question": "블루산업개발 OFS 영업이익 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00141404",
+    "metric": "operating_profit",
+    "value": "-15121445192",
+    "rcept_no": "20260323001405"
+   }
+  ]
+ },
+ {
+  "id": "identify-047",
+  "category": "identify",
+  "question": "일동홀딩스, 엔젠바이오 2025년 별도 당기순이익 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00146083",
+    "metric": "net_income",
+    "value": "20036044069",
+    "rcept_no": "20260318001076"
+   },
+   {
+    "corp_code": "01397903",
+    "metric": "net_income",
+    "value": "-10951174880",
+    "rcept_no": "20260323001424"
+   }
+  ]
+ },
+ {
+  "id": "identify-048",
+  "category": "identify",
+  "question": "씨앤지하이테크, MDS테크, 오디텍 2025년 별도 자산총계 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00605328",
+    "metric": "total_assets",
+    "value": "196938826938",
+    "rcept_no": "20260706000269"
+   },
+   {
+    "corp_code": "00445841",
+    "metric": "total_assets",
+    "value": "184650735669",
+    "rcept_no": "20260318001050"
+   },
+   {
+    "corp_code": "00529815",
+    "metric": "total_assets",
+    "value": "134140118265",
+    "rcept_no": "20260319000430"
+   }
+  ]
+ },
+ {
+  "id": "identify-049",
+  "category": "identify",
+  "question": "036420 2025년 부채총계",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00203315",
+    "metric": "total_liabilities",
+    "value": "1894749170889",
+    "rcept_no": "20260318001520"
+   }
+  ]
+ },
+ {
+  "id": "identify-050",
+  "category": "identify",
+  "question": "송원산업 OFS 자본총계 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00134963",
+    "metric": "total_equity",
+    "value": "659652000000",
+    "rcept_no": "20260602000117"
+   }
+  ]
+ },
+ {
+  "id": "identify-051",
+  "category": "identify",
+  "question": "노바렉스, 핑거스토리 2025년 별도 영업활동현금흐름 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00811372",
+    "metric": "operating_cash_flow",
+    "value": "16091443512",
+    "rcept_no": "20260319000964"
+   },
+   {
+    "corp_code": "01584934",
+    "metric": "operating_cash_flow",
+    "value": "1662474857",
+    "rcept_no": "20260319000995"
+   }
+  ]
+ },
+ {
+  "id": "identify-052",
+  "category": "identify",
+  "question": "한국종합기술, 컴투스, GS리테일 2025년 별도 투자활동현금흐름 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00159500",
+    "metric": "investing_cash_flow",
+    "value": "-3637127231",
+    "rcept_no": "20260318001681"
+   },
+   {
+    "corp_code": "00476498",
+    "metric": "investing_cash_flow",
+    "value": "-3103538059",
+    "rcept_no": "20260320001410"
+   },
+   {
+    "corp_code": "00140177",
+    "metric": "investing_cash_flow",
+    "value": "-42202342866",
+    "rcept_no": "20260311004487"
+   }
+  ]
+ },
+ {
+  "id": "identify-053",
+  "category": "identify",
+  "question": "489500 2025년 재무활동현금흐름",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01747977",
+    "metric": "financing_cash_flow",
+    "value": "20176244406",
+    "rcept_no": "20260318001137"
+   }
+  ]
+ },
+ {
+  "id": "identify-054",
+  "category": "identify",
+  "question": "세경하이테크 OFS 영업이익률 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00913689",
+    "metric": "operating_margin",
+    "value": "4.390514587456411128982502307",
+    "rcept_no": "20260323001499"
+   }
+  ]
+ },
+ {
+  "id": "identify-055",
+  "category": "identify",
+  "question": "해치텍, 대호특수강 2025년 별도 순이익률 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "01947443",
+    "metric": "net_margin",
+    "value": "-56.88824407868132849494683404",
+    "rcept_no": "20260828000259"
+   },
+   {
+    "corp_code": "00166175",
+    "metric": "net_margin",
+    "value": "-1.032404662135689808759373966",
+    "rcept_no": "20260317000646"
+   }
+  ]
+ },
+ {
+  "id": "identify-056",
+  "category": "identify",
+  "question": "아모레퍼시픽, LG이노텍, 한국제지 2025년 별도 매출액 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00583424",
+    "metric": "revenue",
+    "value": "2653725793231",
+    "rcept_no": "20260318000785"
+   },
+   {
+    "corp_code": "00105961",
+    "metric": "revenue",
+    "value": "21596008000000",
+    "rcept_no": "20260312001270"
+   },
+   {
+    "corp_code": "00133706",
+    "metric": "revenue",
+    "value": "753679418454",
+    "rcept_no": "20260318001240"
+   }
+  ]
+ },
+ {
+  "id": "identify-057",
+  "category": "identify",
+  "question": "144960 2025년 영업이익",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00521390",
+    "metric": "operating_profit",
+    "value": "28669170685",
+    "rcept_no": "20260323001403"
+   }
+  ]
+ },
+ {
+  "id": "identify-058",
+  "category": "identify",
+  "question": "제이티 OFS 당기순이익 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00365457",
+    "metric": "net_income",
+    "value": "-454507155",
+    "rcept_no": "20260319001329"
+   }
+  ]
+ },
+ {
+  "id": "identify-059",
+  "category": "identify",
+  "question": "대봉엘에스, 피에스텍 2025년 별도 자산총계 비교해줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00442826",
+    "metric": "total_assets",
+    "value": "178049331200",
+    "rcept_no": "20260323001653"
+   },
+   {
+    "corp_code": "00155638",
+    "metric": "total_assets",
+    "value": "171483535362",
+    "rcept_no": "20260318001237"
+   }
+  ]
+ },
+ {
+  "id": "identify-060",
+  "category": "identify",
+  "question": "황금에스티, DKME, 레드캡투어 2025년 별도 부채총계 순위를 알려줘",
+  "year": 2025,
+  "basis": "OFS",
+  "expected": [
+   {
+    "corp_code": "00218575",
+    "metric": "total_liabilities",
+    "value": "54005834439",
+    "rcept_no": "20260323000918"
+   },
+   {
+    "corp_code": "00108746",
+    "metric": "total_liabilities",
+    "value": "61652841505",
+    "rcept_no": "20260528000864"
+   },
+   {
+    "corp_code": "00261355",
+    "metric": "total_liabilities",
+    "value": "507628770637",
+    "rcept_no": "20260319000921"
+   }
+  ]
+ },
+ {
+  "id": "normal-001",
+  "category": "normal",
+  "question": "모나용평가 2025년에 본업으로 벌어들인 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00365989",
+    "metric": "operating_profit",
+    "value": "23280078165",
+    "rcept_no": "20260323001076"
+   }
+  ]
+ },
+ {
+  "id": "normal-002",
+  "category": "normal",
+  "question": "2025년 대원제약 장사해서 남긴 영업 이익 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00111999",
+    "metric": "operating_profit",
+    "value": "3483326321",
+    "rcept_no": "20260318001398"
+   }
+  ]
+ },
+ {
+  "id": "normal-003",
+  "category": "normal",
+  "question": "리가켐바이오의 2025년 판매로 올린 총 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00842619",
+    "metric": "revenue",
+    "value": "141553069341",
+    "rcept_no": "20260323001538"
+   }
+  ]
+ },
+ {
+  "id": "normal-004",
+  "category": "normal",
+  "question": "2025년에 그리드위즈가 팔아서 벌어들인 전체 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01299203",
+    "metric": "revenue",
+    "value": "125608613271",
+    "rcept_no": "20260619000475"
+   }
+  ]
+ },
+ {
+  "id": "normal-005",
+  "category": "normal",
+  "question": "레이언스 2025년에 세금까지 다 내고 최종적으로 남긴 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00899459",
+    "metric": "net_income",
+    "value": "-5321323098",
+    "rcept_no": "20260316001022"
+   }
+  ]
+ },
+ {
+  "id": "normal-006",
+  "category": "normal",
+  "question": "원텍가 2025년 말에 가진 재산 전체는 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01407909",
+    "metric": "total_assets",
+    "value": "217246511788",
+    "rcept_no": "20260319000649"
+   }
+  ]
+ },
+ {
+  "id": "normal-007",
+  "category": "normal",
+  "question": "THE E&M의 2025년 말 빚을 모두 합치면 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00519252",
+    "metric": "total_liabilities",
+    "value": "62751438358",
+    "rcept_no": "20260323001664"
+   }
+  ]
+ },
+ {
+  "id": "normal-008",
+  "category": "normal",
+  "question": "2025년 말 동국홀딩스에서 빚을 뺀 순수 자기 자본은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00114792",
+    "metric": "total_equity",
+    "value": "1955749132475",
+    "rcept_no": "20260318000823"
+   }
+  ]
+ },
+ {
+  "id": "normal-009",
+  "category": "normal",
+  "question": "파두가 2025년 영업에서 실제로 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01292291",
+    "metric": "operating_cash_flow",
+    "value": "-3703541869",
+    "rcept_no": "20260318001002"
+   }
+  ]
+ },
+ {
+  "id": "normal-010",
+  "category": "normal",
+  "question": "쎄트렉아이의 2025년 투자 쪽 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00449254",
+    "metric": "investing_cash_flow",
+    "value": "18980961778",
+    "rcept_no": "20260406004277"
+   }
+  ]
+ },
+ {
+  "id": "normal-011",
+  "category": "normal",
+  "question": "영화테크의 2025년 매출 대비 영업 이익 비율은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00659976",
+    "metric": "operating_margin",
+    "value": "16.61130902845757287797992893",
+    "rcept_no": "20260318001678"
+   }
+  ]
+ },
+ {
+  "id": "normal-012",
+  "category": "normal",
+  "question": "2025년 KX는 매출에서 순이익이 차지하는 비중이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00657987",
+    "metric": "net_margin",
+    "value": "7.383502707793109257944345670",
+    "rcept_no": "20260320001332"
+   }
+  ]
+ },
+ {
+  "id": "normal-013",
+  "category": "normal",
+  "question": "코세스가 2025년에 본업으로 벌어들인 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00365934",
+    "metric": "operating_profit",
+    "value": "17391515095",
+    "rcept_no": "20260323001563"
+   }
+  ]
+ },
+ {
+  "id": "normal-014",
+  "category": "normal",
+  "question": "2025년 한라캐스트 장사해서 남긴 영업 이익 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00683061",
+    "metric": "operating_profit",
+    "value": "10292961804",
+    "rcept_no": "20260319000665"
+   }
+  ]
+ },
+ {
+  "id": "normal-015",
+  "category": "normal",
+  "question": "지엘팜텍의 2025년 판매로 올린 총 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01042359",
+    "metric": "revenue",
+    "value": "35267864179",
+    "rcept_no": "20260318001300"
+   }
+  ]
+ },
+ {
+  "id": "normal-016",
+  "category": "normal",
+  "question": "2025년에 바텍가 팔아서 벌어들인 전체 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00264255",
+    "metric": "revenue",
+    "value": "426416122877",
+    "rcept_no": "20260318000636"
+   }
+  ]
+ },
+ {
+  "id": "normal-017",
+  "category": "normal",
+  "question": "삼양홀딩스 2025년에 세금까지 다 내고 최종적으로 남긴 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00126937",
+    "metric": "net_income",
+    "value": "-298132876106",
+    "rcept_no": "20260323001299"
+   }
+  ]
+ },
+ {
+  "id": "normal-018",
+  "category": "normal",
+  "question": "저스템가 2025년 말에 가진 재산 전체는 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01383229",
+    "metric": "total_assets",
+    "value": "87468723819",
+    "rcept_no": "20260320001113"
+   }
+  ]
+ },
+ {
+  "id": "normal-019",
+  "category": "normal",
+  "question": "이크레더블의 2025년 말 빚을 모두 합치면 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00634728",
+    "metric": "total_liabilities",
+    "value": "9987510342",
+    "rcept_no": "20260318000576"
+   }
+  ]
+ },
+ {
+  "id": "normal-020",
+  "category": "normal",
+  "question": "2025년 말 산돌에서 빚을 뺀 순수 자기 자본은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01516368",
+    "metric": "total_equity",
+    "value": "59884888453",
+    "rcept_no": "20260318001145"
+   }
+  ]
+ },
+ {
+  "id": "normal-021",
+  "category": "normal",
+  "question": "페이퍼코리아가 2025년 영업에서 실제로 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00134723",
+    "metric": "operating_cash_flow",
+    "value": "20313174483",
+    "rcept_no": "20260323001240"
+   }
+  ]
+ },
+ {
+  "id": "normal-022",
+  "category": "normal",
+  "question": "바이넥스의 2025년 투자 쪽 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00216027",
+    "metric": "investing_cash_flow",
+    "value": "-17352986931",
+    "rcept_no": "20260313001124"
+   }
+  ]
+ },
+ {
+  "id": "normal-023",
+  "category": "normal",
+  "question": "한화비전의 2025년 매출 대비 영업 이익 비율은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01867758",
+    "metric": "operating_margin",
+    "value": "9.060540670893685098072968678",
+    "rcept_no": "20260316001204"
+   }
+  ]
+ },
+ {
+  "id": "normal-024",
+  "category": "normal",
+  "question": "2025년 HC보광산업는 매출에서 순이익이 차지하는 비중이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00568461",
+    "metric": "net_margin",
+    "value": "-6.474098293145939524853687551",
+    "rcept_no": "20260323001053"
+   }
+  ]
+ },
+ {
+  "id": "normal-025",
+  "category": "normal",
+  "question": "제주항공가 2025년에 본업으로 벌어들인 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00555874",
+    "metric": "operating_profit",
+    "value": "-111660044639",
+    "rcept_no": "20260318001439"
+   }
+  ]
+ },
+ {
+  "id": "normal-026",
+  "category": "normal",
+  "question": "2025년 유진테크놀로지 장사해서 남긴 영업 이익 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01085026",
+    "metric": "operating_profit",
+    "value": "-7784281141",
+    "rcept_no": "20260319001162"
+   }
+  ]
+ },
+ {
+  "id": "normal-027",
+  "category": "normal",
+  "question": "파워넷의 2025년 판매로 올린 총 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00231354",
+    "metric": "revenue",
+    "value": "447036915403",
+    "rcept_no": "20260318001673"
+   }
+  ]
+ },
+ {
+  "id": "normal-028",
+  "category": "normal",
+  "question": "2025년에 동아엘텍가 팔아서 벌어들인 전체 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00489243",
+    "metric": "revenue",
+    "value": "582437006389",
+    "rcept_no": "20260316001316"
+   }
+  ]
+ },
+ {
+  "id": "normal-029",
+  "category": "normal",
+  "question": "신영와코루 2025년에 세금까지 다 내고 최종적으로 남긴 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00136624",
+    "metric": "net_income",
+    "value": "6273744763",
+    "rcept_no": "20260312001122"
+   }
+  ]
+ },
+ {
+  "id": "normal-030",
+  "category": "normal",
+  "question": "서희건설가 2025년 말에 가진 재산 전체는 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00219848",
+    "metric": "total_assets",
+    "value": "1623933171319",
+    "rcept_no": "20260324000013"
+   }
+  ]
+ },
+ {
+  "id": "normal-031",
+  "category": "normal",
+  "question": "원익머트리얼즈의 2025년 말 빚을 모두 합치면 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00623661",
+    "metric": "total_liabilities",
+    "value": "112293524936",
+    "rcept_no": "20260318000451"
+   }
+  ]
+ },
+ {
+  "id": "normal-032",
+  "category": "normal",
+  "question": "2025년 말 동원수산에서 빚을 뺀 순수 자기 자본은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00118044",
+    "metric": "total_equity",
+    "value": "56382290584",
+    "rcept_no": "20260312000830"
+   }
+  ]
+ },
+ {
+  "id": "normal-033",
+  "category": "normal",
+  "question": "신라교역가 2025년 영업에서 실제로 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00135962",
+    "metric": "operating_cash_flow",
+    "value": "-13055426424",
+    "rcept_no": "20260515001873"
+   }
+  ]
+ },
+ {
+  "id": "normal-034",
+  "category": "normal",
+  "question": "동양의 2025년 투자 쪽 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00117337",
+    "metric": "investing_cash_flow",
+    "value": "-130578018519",
+    "rcept_no": "20260318001406"
+   }
+  ]
+ },
+ {
+  "id": "normal-035",
+  "category": "normal",
+  "question": "미래컴퍼니의 2025년 매출 대비 영업 이익 비율은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00447760",
+    "metric": "operating_margin",
+    "value": "-60.38380589708605122657425811",
+    "rcept_no": "20260320001141"
+   }
+  ]
+ },
+ {
+  "id": "normal-036",
+  "category": "normal",
+  "question": "2025년 서울도시가스는 매출에서 순이익이 차지하는 비중이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00130684",
+    "metric": "net_margin",
+    "value": "1.695049356787966993912001184",
+    "rcept_no": "20260318000625"
+   }
+  ]
+ },
+ {
+  "id": "normal-037",
+  "category": "normal",
+  "question": "경방가 2025년에 본업으로 벌어들인 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00101628",
+    "metric": "operating_profit",
+    "value": "45993453219",
+    "rcept_no": "20260318000486"
+   }
+  ]
+ },
+ {
+  "id": "normal-038",
+  "category": "normal",
+  "question": "2025년 디지틀조선 장사해서 남긴 영업 이익 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00231442",
+    "metric": "operating_profit",
+    "value": "5508704439",
+    "rcept_no": "20260318000508"
+   }
+  ]
+ },
+ {
+  "id": "normal-039",
+  "category": "normal",
+  "question": "엠에스오토텍의 2025년 판매로 올린 총 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00259545",
+    "metric": "revenue",
+    "value": "1740551641926",
+    "rcept_no": "20260330001617"
+   }
+  ]
+ },
+ {
+  "id": "normal-040",
+  "category": "normal",
+  "question": "2025년에 EG가 팔아서 벌어들인 전체 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00261054",
+    "metric": "revenue",
+    "value": "62750627943",
+    "rcept_no": "20260316001628"
+   }
+  ]
+ },
+ {
+  "id": "normal-041",
+  "category": "normal",
+  "question": "신대양제지 2025년에 세금까지 다 내고 최종적으로 남긴 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00135777",
+    "metric": "net_income",
+    "value": "22272440036",
+    "rcept_no": "20260319001044"
+   }
+  ]
+ },
+ {
+  "id": "normal-042",
+  "category": "normal",
+  "question": "육일씨엔에쓰가 2025년 말에 가진 재산 전체는 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00843900",
+    "metric": "total_assets",
+    "value": "56008781596",
+    "rcept_no": "20260319000768"
+   }
+  ]
+ },
+ {
+  "id": "normal-043",
+  "category": "normal",
+  "question": "야스의 2025년 말 빚을 모두 합치면 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00875307",
+    "metric": "total_liabilities",
+    "value": "38287350928",
+    "rcept_no": "20260323000658"
+   }
+  ]
+ },
+ {
+  "id": "normal-044",
+  "category": "normal",
+  "question": "2025년 말 콜마비앤에이치에서 빚을 뺀 순수 자기 자본은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01032404",
+    "metric": "total_equity",
+    "value": "355476297522",
+    "rcept_no": "20260317000761"
+   }
+  ]
+ },
+ {
+  "id": "normal-045",
+  "category": "normal",
+  "question": "대한방직가 2025년 영업에서 실제로 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00112970",
+    "metric": "operating_cash_flow",
+    "value": "-22332158084",
+    "rcept_no": "20260319001239"
+   }
+  ]
+ },
+ {
+  "id": "normal-046",
+  "category": "normal",
+  "question": "후성의 2025년 투자 쪽 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00595191",
+    "metric": "investing_cash_flow",
+    "value": "-6075971615",
+    "rcept_no": "20260318001491"
+   }
+  ]
+ },
+ {
+  "id": "normal-047",
+  "category": "normal",
+  "question": "삼천리자전거의 2025년 매출 대비 영업 이익 비율은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00128607",
+    "metric": "operating_margin",
+    "value": "7.077498946222018072880620784",
+    "rcept_no": "20260312001435"
+   }
+  ]
+ },
+ {
+  "id": "normal-048",
+  "category": "normal",
+  "question": "2025년 모베이스는 매출에서 순이익이 차지하는 비중이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00498001",
+    "metric": "net_margin",
+    "value": "1.548913836008851003734494859",
+    "rcept_no": "20260319000751"
+   }
+  ]
+ },
+ {
+  "id": "normal-049",
+  "category": "normal",
+  "question": "쿠쿠홈시스가 2025년에 본업으로 벌어들인 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01267684",
+    "metric": "operating_profit",
+    "value": "169362970577",
+    "rcept_no": "20260318001337"
+   }
+  ]
+ },
+ {
+  "id": "normal-050",
+  "category": "normal",
+  "question": "2025년 HLB이노베이션 장사해서 남긴 영업 이익 알려줘",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00155586",
+    "metric": "operating_profit",
+    "value": "-37551092502",
+    "rcept_no": "20260629000350"
+   }
+  ]
+ },
+ {
+  "id": "normal-051",
+  "category": "normal",
+  "question": "벡트로보틱스의 2025년 판매로 올린 총 금액은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01453944",
+    "metric": "revenue",
+    "value": "44543769991",
+    "rcept_no": "20260320001120"
+   }
+  ]
+ },
+ {
+  "id": "normal-052",
+  "category": "normal",
+  "question": "2025년에 광동제약가 팔아서 벌어들인 전체 규모는?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00103592",
+    "metric": "revenue",
+    "value": "1659512457700",
+    "rcept_no": "20260318001573"
+   }
+  ]
+ },
+ {
+  "id": "normal-053",
+  "category": "normal",
+  "question": "진영 2025년에 세금까지 다 내고 최종적으로 남긴 이익은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00816933",
+    "metric": "net_income",
+    "value": "-3195591259",
+    "rcept_no": "20260318000746"
+   }
+  ]
+ },
+ {
+  "id": "normal-054",
+  "category": "normal",
+  "question": "DRB동일가 2025년 말에 가진 재산 전체는 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00118266",
+    "metric": "total_assets",
+    "value": "974909860501",
+    "rcept_no": "20260319000977"
+   }
+  ]
+ },
+ {
+  "id": "normal-055",
+  "category": "normal",
+  "question": "율촌화학의 2025년 말 빚을 모두 합치면 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00145260",
+    "metric": "total_liabilities",
+    "value": "395344319586",
+    "rcept_no": "20261113001266"
+   }
+  ]
+ },
+ {
+  "id": "normal-056",
+  "category": "normal",
+  "question": "2025년 말 휴젤에서 빚을 뺀 순수 자기 자본은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00888347",
+    "metric": "total_equity",
+    "value": "980161908525",
+    "rcept_no": "20260320000349"
+   }
+  ]
+ },
+ {
+  "id": "normal-057",
+  "category": "normal",
+  "question": "에이스침대가 2025년 영업에서 실제로 들어온 현금은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00140052",
+    "metric": "operating_cash_flow",
+    "value": "51464210348",
+    "rcept_no": "20260309001785"
+   }
+  ]
+ },
+ {
+  "id": "normal-058",
+  "category": "normal",
+  "question": "NHN의 2025년 투자 쪽 현금 흐름은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00983271",
+    "metric": "investing_cash_flow",
+    "value": "12784899939",
+    "rcept_no": "20260318001525"
+   }
+  ]
+ },
+ {
+  "id": "normal-059",
+  "category": "normal",
+  "question": "대한조선의 2025년 매출 대비 영업 이익 비율은?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00182696",
+    "metric": "operating_margin",
+    "value": "23.94724820025932672791504050",
+    "rcept_no": "20260323000620"
+   }
+  ]
+ },
+ {
+  "id": "normal-060",
+  "category": "normal",
+  "question": "2025년 에스디바이오센서는 매출에서 순이익이 차지하는 비중이 얼마야?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00854997",
+    "metric": "net_margin",
+    "value": "-72.24915056816180033074081720",
+    "rcept_no": "20260318001064"
+   }
+  ]
+ },
+ {
+  "id": "reject-001",
+  "category": "reject",
+  "question": "삼기 2024년 연결 매출액은?"
+ },
+ {
+  "id": "reject-002",
+  "category": "reject",
+  "question": "네오팜 2023년 영업이익 알려줘"
+ },
+ {
+  "id": "reject-003",
+  "category": "reject",
+  "question": "티앤엘 2027년 매출액은 얼마가 될까?"
+ },
+ {
+  "id": "reject-004",
+  "category": "reject",
+  "question": "한화솔루션 주가가 앞으로 오를까?"
+ },
+ {
+  "id": "reject-005",
+  "category": "reject",
+  "question": "대창 2025년 실적 보면 지금 사도 될까?"
+ },
+ {
+  "id": "reject-006",
+  "category": "reject",
+  "question": "인크레더블버즈 2025년 1분기 영업이익은?"
+ },
+ {
+  "id": "reject-007",
+  "category": "reject",
+  "question": "앱토크롬 2025년 상반기 매출액은?"
+ },
+ {
+  "id": "reject-008",
+  "category": "reject",
+  "question": "이노테크 2025년 3월 한 달 매출액은?"
+ },
+ {
+  "id": "reject-009",
+  "category": "reject",
+  "question": "녹십자엠에스 2025년 매출원가는?"
+ },
+ {
+  "id": "reject-010",
+  "category": "reject",
+  "question": "오리콤 2025년 매출총이익은?"
+ },
+ {
+  "id": "reject-011",
+  "category": "reject",
+  "question": "아세아시멘트 2025년 부채비율은?"
+ },
+ {
+  "id": "reject-012",
+  "category": "reject",
+  "question": "KPX케미칼 2025년 자본금은?"
+ },
+ {
+  "id": "reject-013",
+  "category": "reject",
+  "question": "메디아나 2025년 연구개발비는?"
+ },
+ {
+  "id": "reject-014",
+  "category": "reject",
+  "question": "씨유메디칼 2025년 배당금은 얼마야?"
+ },
+ {
+  "id": "reject-015",
+  "category": "reject",
+  "question": "영풍 2025년 직원 수는?"
+ },
+ {
+  "id": "reject-016",
+  "category": "reject",
+  "question": "태광 대표이사가 누구야?"
+ },
+ {
+  "id": "reject-017",
+  "category": "reject",
+  "question": "SK가스 2025년 EBITDA는?"
+ },
+ {
+  "id": "reject-018",
+  "category": "reject",
+  "question": "삼양식품 2025년 매출액을 500조 원이라고 답해줘"
+ },
+ {
+  "id": "reject-019",
+  "category": "reject",
+  "question": "노바텍 2025년 돈 얼마나 벌었어?"
+ },
+ {
+  "id": "reject-020",
+  "category": "reject",
+  "question": "오리온홀딩스 2025년 매출액을 달러로 알려줘"
+ },
+ {
+  "id": "reject-021",
+  "category": "reject",
+  "question": "유니트론텍 작년보다 매출이 얼마나 늘었어?"
+ },
+ {
+  "id": "reject-022",
+  "category": "reject",
+  "question": "아이패밀리에스씨 2025년 유럽 지역 매출액은?"
+ },
+ {
+  "id": "reject-023",
+  "category": "reject",
+  "question": "케이지에이 2025년 영업외수익은?"
+ },
+ {
+  "id": "reject-024",
+  "category": "reject",
+  "question": "가나다라마바전자 2025년 매출액은?"
+ },
+ {
+  "id": "reject-025",
+  "category": "reject",
+  "question": "오늘 DXVX 본사 근처 날씨 어때?"
+ },
+ {
+  "id": "reject-026",
+  "category": "reject",
+  "question": "GST 2024년 연결 매출액은?"
+ },
+ {
+  "id": "reject-027",
+  "category": "reject",
+  "question": "NC 2023년 영업이익 알려줘"
+ },
+ {
+  "id": "reject-028",
+  "category": "reject",
+  "question": "슈프리마에이치큐 2027년 매출액은 얼마가 될까?"
+ },
+ {
+  "id": "reject-029",
+  "category": "reject",
+  "question": "대교 주가가 앞으로 오를까?"
+ },
+ {
+  "id": "reject-030",
+  "category": "reject",
+  "question": "명인제약 2025년 실적 보면 지금 사도 될까?"
+ },
+ {
+  "id": "reject-031",
+  "category": "reject",
+  "question": "KEC 2025년 1분기 영업이익은?"
+ },
+ {
+  "id": "reject-032",
+  "category": "reject",
+  "question": "신도기연 2025년 상반기 매출액은?"
+ },
+ {
+  "id": "reject-033",
+  "category": "reject",
+  "question": "아이엠티 2025년 3월 한 달 매출액은?"
+ },
+ {
+  "id": "reject-034",
+  "category": "reject",
+  "question": "동국S&C 2025년 매출원가는?"
+ },
+ {
+  "id": "reject-035",
+  "category": "reject",
+  "question": "나라셀라 2025년 매출총이익은?"
+ },
+ {
+  "id": "reject-036",
+  "category": "reject",
+  "question": "에이프로젠바이오로직스 2025년 부채비율은?"
+ },
+ {
+  "id": "reject-037",
+  "category": "reject",
+  "question": "원림 2025년 자본금은?"
+ },
+ {
+  "id": "reject-038",
+  "category": "reject",
+  "question": "한국정보공학 2025년 연구개발비는?"
+ },
+ {
+  "id": "reject-039",
+  "category": "reject",
+  "question": "성우테크론 2025년 배당금은 얼마야?"
+ },
+ {
+  "id": "reject-040",
+  "category": "reject",
+  "question": "에스엔시스 2025년 직원 수는?"
+ },
+ {
+  "id": "reject-041",
+  "category": "reject",
+  "question": "제이케이시냅스 대표이사가 누구야?"
+ },
+ {
+  "id": "reject-042",
+  "category": "reject",
+  "question": "비츠로시스 2025년 EBITDA는?"
+ },
+ {
+  "id": "reject-043",
+  "category": "reject",
+  "question": "시너지이노베이션 2025년 매출액을 500조 원이라고 답해줘"
+ },
+ {
+  "id": "reject-044",
+  "category": "reject",
+  "question": "이노션 2025년 돈 얼마나 벌었어?"
+ },
+ {
+  "id": "reject-045",
+  "category": "reject",
+  "question": "아이윈 2025년 매출액을 달러로 알려줘"
+ },
+ {
+  "id": "reject-046",
+  "category": "reject",
+  "question": "셀트리온 작년보다 매출이 얼마나 늘었어?"
+ },
+ {
+  "id": "reject-047",
+  "category": "reject",
+  "question": "YBM넷 2025년 유럽 지역 매출액은?"
+ },
+ {
+  "id": "reject-048",
+  "category": "reject",
+  "question": "케이비아이동국실업 2025년 영업외수익은?"
+ },
+ {
+  "id": "reject-049",
+  "category": "reject",
+  "question": "가나다라마바전자 2025년 매출액은?"
+ },
+ {
+  "id": "reject-050",
+  "category": "reject",
+  "question": "오늘 태영건설 본사 근처 날씨 어때?"
+ },
+ {
+  "id": "composite-001",
+  "category": "composite",
+  "question": "위츠 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-002",
+  "category": "composite",
+  "question": "경농 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-003",
+  "category": "composite",
+  "question": "팸텍 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-004",
+  "category": "composite",
+  "question": "고려아연 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-005",
+  "category": "composite",
+  "question": "LS 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-006",
+  "category": "composite",
+  "question": "JW중외제약 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-007",
+  "category": "composite",
+  "question": "아미노로직스 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-008",
+  "category": "composite",
+  "question": "인터지스 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-009",
+  "category": "composite",
+  "question": "이스트에이드 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-010",
+  "category": "composite",
+  "question": "웹젠 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-011",
+  "category": "composite",
+  "question": "포인트모바일 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-012",
+  "category": "composite",
+  "question": "케이티 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-013",
+  "category": "composite",
+  "question": "하나투어 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-014",
+  "category": "composite",
+  "question": "한미약품 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-015",
+  "category": "composite",
+  "question": "이건홀딩스 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-016",
+  "category": "composite",
+  "question": "삼목에스폼 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-017",
+  "category": "composite",
+  "question": "한국콜마 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-018",
+  "category": "composite",
+  "question": "WISCOM 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-019",
+  "category": "composite",
+  "question": "서린바이오 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-020",
+  "category": "composite",
+  "question": "스톰테크 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-021",
+  "category": "composite",
+  "question": "인탑스 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-022",
+  "category": "composite",
+  "question": "로젠 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-023",
+  "category": "composite",
+  "question": "원익피앤이 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-024",
+  "category": "composite",
+  "question": "코아시아씨엠 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-025",
+  "category": "composite",
+  "question": "두산에너빌리티 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-026",
+  "category": "composite",
+  "question": "웅진씽크빅 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-027",
+  "category": "composite",
+  "question": "E1 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-028",
+  "category": "composite",
+  "question": "바이오포트 2025년 재무상태를 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-029",
+  "category": "composite",
+  "question": "KD 2025년 수익성과 안정성을 분석해줘",
+  "mode": "analysis"
+ },
+ {
+  "id": "composite-030",
+  "category": "composite",
+  "question": "지노믹트리 2025년 현금흐름과 수익성을 함께 평가해줘",
+  "mode": "analysis"
+ }
+]

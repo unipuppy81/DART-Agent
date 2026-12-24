@@ -1,0 +1,179 @@
+"""주제로 기업 찾기: 주제 추출, 판정 결과 구성, 색인 검색."""
+import sqlite3
+from array import array
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from dart_agent.agent.company_discovery import (
+    answer_company_discovery, answer_list_followup, expand_keywords, format_won, is_list_followup,
+    judge_relation, parse_count, parse_theme,
+)
+from dart_agent.agent.financial_query import Company, QueryError
+from dart_agent.disclosures import company_index
+from dart_agent.disclosures.company_index import Candidate, CompanyIndex, Profile
+
+ROSTER = [Company("1", "가나메모리", "000001"), Company("2", "다라장비", "000002"),
+          Company("3", "나노", "000003")]
+CANDIDATES = [Candidate(Profile(c.corp_code, c.corp_name, c.stock_code, "사업의 개요",
+                                "본문", "https://dart/" + c.corp_code),
+                        (f"{c.corp_name}는 메모리를 생산하고 있습니다.", "시장은 성장하고 있습니다."), (True, False), 1)
+            for c in ROSTER]
+
+
+class FakeIndex:
+    def search(self, theme, *, keywords, limit):
+        return CANDIDATES
+
+
+class FakeRepo:
+    def list_companies(self, as_of):
+        return ROSTER
+
+    def quality_statuses(self, request):
+        return {}
+
+    def financials(self, request):
+        # 1번은 연결, 2번은 별도만 있고 3번은 자료 없음
+        code = {"CFS": "1", "OFS": "2"}[request.financial_basis]
+        if code not in {c.corp_code for c in request.companies}:
+            return []
+        return [{"corp_code": code, "metric_code": m, "amount": Decimal(v), "currency": "KRW",
+                 "fs_div": request.financial_basis, "quality_status": "pass",
+                 "rcept_no": "20260310000001", "row_sha256": "a" * 64, "source_sha256": "b" * 64}
+                for m, v in (("revenue", 1_234_500_000_000), ("operating_profit", 123_450_000_000))]
+
+
+@pytest.mark.parametrize("question, theme", [
+    ("메모리 관련 회사들 매출이 괜찮나?", "메모리"),
+    ("메모리 관련 회사는 어떤게 있어?", "메모리"),
+    ("국내 이차전지 장비 만드는 업체 알려줘", "이차전지 장비 만드는"),
+    ("2025년 화장품 기업 매출 비교", "화장품"),
+    ("나노 소재 회사 알려줘", "나노 소재"),
+    ("방산관련 실적이 어떤지", "방산"),
+    ("방산관련 회사들 대표 3개 매출액", "방산"),
+    ("조선업계 매출 top5", "조선"),
+    ("방산주", "방산"),
+    ("방산주는?", "방산"),
+    ("방산주 리스트업", "방산"),
+    ("2차전지 관련주 알려줘", "2차전지"),
+    ("걔네 말고 타이어 회사는?", "타이어"),
+    ("1위 회사는 뭐 만드는 곳이야?", None),
+    ("두 번째 회사 매출은?", None),
+    ("우선주는?", None),
+    ("이번 주 날씨", None),
+    ("맥주 매출은?", None),
+    ("이익률이 높은 회사는?", None),
+    ("가나메모리 회사 매출은?", None),
+    ("나노 2025년 말 회사 전체 재산 규모는?", None),
+    ("어떤 회사가 좋아?", None),
+    ("이 회사 매출은?", None),
+    ("삼성전자 2025년 매출액", None),
+    ("기업은행 매출액", None),
+])
+def test_parse_theme(question, theme):
+    assert parse_theme(question, ROSTER) == theme
+
+
+def _answer(question="메모리 관련 회사 매출 괜찮나?", judge=None):
+    relations = {"1": "supplier", "2": "core", "3": "none"}
+    return answer_company_discovery(
+        FakeRepo(), question, "메모리", ROSTER, index=FakeIndex(), expand=lambda theme: (),
+        judge=judge or (lambda theme, c: (relations[c.profile.corp_code], c.sentences[0])))
+
+
+def test_groups_by_relation_and_attaches_financials():
+    result = _answer()
+    assert [(c["corp_code"], c["relation"]) for c in result["companies"]] == [("2", "core"), ("1", "supplier")]
+    assert "매출액 1조 2,345억 원 · 영업이익률 10.00% (별도)" in result["answer"]
+    assert "https://dart/1" in result["answer"]
+    assert "판단하지 않고" in result["answer"]
+
+
+def test_large_company_added_by_size_needs_evidence(monkeypatch):
+    monkeypatch.setattr("dart_agent.agent.company_discovery.BY_RELEVANCE", 1)
+    result = _answer(judge=lambda theme, c: ("supplier", c.sentences[0]))
+    assert [c["corp_code"] for c in result["companies"]] == ["1"]
+
+
+def test_requested_count_and_list_followup():
+    first = _answer("메모리 관련 회사 대표 1개 매출액")
+    assert len(first["companies"]) == 1
+    assert len(first["found"]) == 2
+    follow = answer_list_followup(FakeRepo(), "영업이익률 순서로 보여줘 top10", "메모리", first["found"], ROSTER)
+    assert len(follow["companies"]) == 2
+    assert "영업이익률 높은 순 2곳" in follow["answer"]
+
+
+@pytest.mark.parametrize("question, count", [("대표 3개", 3), ("top10", 10), ("상위 5곳", 5), ("매출은?", None)])
+def test_parse_count(question, count):
+    assert parse_count(question) == count
+
+
+def test_list_followup_detection():
+    assert is_list_followup("매출액 순서로 보여줘 top10")
+    assert is_list_followup("이 중 이익률 높은 곳은?")
+    assert not is_list_followup("오늘 날씨 어때?")
+
+
+def test_keywords_drop_theme_and_add_common_word(monkeypatch):
+    monkeypatch.setattr("dart_agent.agent.company_discovery._request_json", lambda *a, **k: {
+        "full_name": "이차전지 제조", "other_names": ["리튬이온 배터리"], "products": ["뷰티 제품"]})
+    words = expand_keywords("이차전지")
+    assert words[:2] == ("2차전지", "배터리")
+    assert "이차전지 제조" not in words and "제품" not in words
+
+
+def test_no_evidence_means_not_related():
+    blank = Candidate(CANDIDATES[0].profile, ("당사는 조선업을 합니다.",), (False,), 0)
+    assert judge_relation("메모리", blank) == ("none", "")
+
+
+def test_rejects_advice_other_year_and_no_match():
+    for question in ("메모리 관련 종목 추천해줘", "메모리 관련 회사 2023년 매출"):
+        with pytest.raises(QueryError):
+            _answer(question)
+    with pytest.raises(QueryError):
+        _answer(judge=lambda theme, p: ("none", ""))
+
+
+def test_evidence_is_copied_from_filing(monkeypatch):
+    monkeypatch.setattr("dart_agent.agent.company_discovery._request_json",
+                        lambda *a, **k: {"relation": "core", "evidence": 99})
+    relation, evidence = judge_relation("메모리", CANDIDATES[0])
+    assert relation == "core"
+    assert evidence in CANDIDATES[0].sentences
+
+
+def test_equipment_maker_is_not_core(monkeypatch):
+    monkeypatch.setattr("dart_agent.agent.company_discovery._request_json",
+                        lambda *a, **k: {"relation": "core", "evidence": 1})
+    maker = Candidate(CANDIDATES[0].profile, ("당사는 메모리 검사 장비를 제조합니다.",), (True,), 1)
+    assert judge_relation("메모리", maker)[0] == "supplier"
+    assert judge_relation("메모리 검사 장비", maker)[0] == "core"
+
+
+def test_format_won():
+    assert format_won(Decimal(333_605_938_000_000)) == "333조 6,059억 원"
+    assert format_won(Decimal(-5_000_000)) == "-500만 원"
+
+
+def test_index_combines_meaning_and_words(tmp_path, monkeypatch):
+    folder = tmp_path / "curated" / "embeddings"
+    folder.mkdir(parents=True)
+    db = sqlite3.connect(folder / company_index.INDEX_NAME)
+    db.execute(company_index._SCHEMA)
+    rows = [("a", "1", "메모리 반도체 생산", [1.0, 0.0]), ("b", "2", "화장품 판매", [0.0, 1.0])]
+    db.executemany("INSERT INTO profiles VALUES (?,?,?,?,2025,?,?,?,?)",
+                   [(k, c, c, c, "사업의 개요", t, "u", array("f", v).tobytes()) for k, c, t, v in rows])
+    db.commit()
+    db.close()
+
+    class FakeEmbedder:
+        def __init__(self, *args): pass
+        def query(self, text): return array("f", [1.0, 0.0])
+        def close(self): pass
+
+    monkeypatch.setattr(company_index, "Embedder", FakeEmbedder)
+    assert [c.profile.corp_code for c in CompanyIndex(tmp_path).search("메모리 관련")] == ["1", "2"]

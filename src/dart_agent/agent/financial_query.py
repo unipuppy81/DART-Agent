@@ -95,23 +95,95 @@ class FinancialRepository(Protocol):
     def quality_statuses(self, request: Request) -> dict[str, str]: ...
 
 
-def _select_metrics(question: str) -> tuple[str, ...]:
-    """서로 겹치지 않는 지표명만 추출."""
+# 띄어 쓴 지표명도 인식하고 긴 표현을 우선한다.
+_ALIAS_PATTERN = re.compile("|".join(
+    r"\s*".join(map(re.escape, alias.replace(" ", ""))) for alias in sorted(ALIASES, key=len, reverse=True)))
+_ALIAS_CODES = {alias.replace(" ", ""): code for alias, code in ALIASES.items()}
+# 지표명 바로 뒤에 붙을 수 있는 조사와 표현. 그 밖의 글자가 붙으면 다른 계정명이다.
+_METRIC_SUFFIX = re.compile(
+    r"(?!이익|이자)(?:은|는|이|가|을|를|의|도|만|과|와|랑|하고|및|에|으로|로|보다|부터|까지|나|며|인|고|"
+    r"야|요|좀|얼마|순위|순으로|비교|차이|규모|현황|실적|총액|합계|기준|대비|높|낮|많|적|크|큰|작|알려|"
+    r"매출|영업|당기|순이익|자산|부채|자본|투자|재무|연결|별도)")
+_METRIC_PREFIX = re.compile(r"(?:차감전|세전|세후|지배|비지배|귀속|지분|계속|중단|주당|해외|국내|수출|내수|부문|기타)\s*$")
+_RATIO = re.compile(r"비율|비중|퍼센트|(?:몇|\d)\s*프로|%")
+_RATIO_CODES = {frozenset({"revenue", "operating_profit"}): "operating_margin",
+                frozenset({"revenue", "net_income"}): "net_margin"}
+_MONTH = re.compile(r"(?<!\d)(?:0?[1-9]|1[0-2])\s*월(?!\s*결산)|월별|월간|한\s*달")
+_YEAR_END = re.compile(r"12\s*월\s*(?:말|31\s*일)")
+_CURRENCY = re.compile(r"달러|엔화|유로화|위안화|(?<![A-Za-z])(?:USD|JPY|EUR|CNY)(?![A-Za-z])", re.I)
+_SEGMENT = re.compile(
+    r"(?:지역|국가|부문|사업부|제품|품목)\s*별|"
+    r"(?<![가-힣])(?:지역|해외|국내|수출|내수|유럽|미국|중국|일본|아시아|북미|부문|사업부)\s*(?:에서의?|시장|법인|쪽)?\s*(?:매출|영업\s*이익)")
+_OTHER_METRIC = re.compile(
+    r"매출\s*원가|매출\s*총\s*이익|매출\s*채권|자본금|잉여금|부채\s*비율|유동\s*비율|유동\s*(?:자산|부채)|"
+    r"영업\s*외|연구\s*개발비|판관비|판매비|관리비|인건비|급여|감가\s*상각|이자\s*비용|법인세|재고\s*자산|"
+    r"차입금|배당|직원\s*수|임직원|주당|시가\s*총액|"
+    r"(?<![A-Za-z])(?:EBITDA|EPS|BPS|PER|PBR|ROE|ROA)(?![A-Za-z])", re.I)
 
-    spans: list[tuple[int, int]] = []
+
+def reject_unsupported_scope(question: str) -> None:
+    """조회 가능한 연간 원화 지표 이외의 요청을 차단."""
+    if _MONTH.search(_YEAR_END.sub(" ", question)):
+        raise QueryError("월별 수치는 지원하지 않습니다. 연간 재무지표만 조회할 수 있습니다.")
+    if _CURRENCY.search(question):
+        raise QueryError("외화 환산은 지원하지 않습니다. 원화 금액만 조회할 수 있습니다.")
+    if _SEGMENT.search(question):
+        raise QueryError("지역·부문별 수치는 지원하지 않습니다. 회사 전체 수치만 조회할 수 있습니다.")
+    found = _OTHER_METRIC.search(question)
+    if found:
+        raise QueryError(f"'{found.group()}'은(는) 지원하지 않는 항목입니다. "
+                         "예: 매출액, 영업이익, 당기순이익, 영업이익률")
+
+
+def has_metric_alias(question: str) -> bool:
+    """지원 지표명이 적힌 질문인지 검사."""
+    return bool(_ALIAS_PATTERN.search(question))
+
+
+def _select_metrics(question: str) -> tuple[str, ...]:
+    """지표명을 추출하고, 다른 계정명의 일부이면 거부."""
+
     result: list[str] = []
-    for alias in sorted(ALIASES, key=len, reverse=True):
-        for match in re.finditer(re.escape(alias), question):
-            left, right = match.span()
-            if any(left < end and right > start for start, end in spans):
-                continue
-            spans.append((left, right))
-            code = ALIASES[alias]
-            if code not in result:
-                result.append(code)
+    for match in _ALIAS_PATTERN.finditer(question):
+        tail = question[match.end():]
+        if ((re.match(r"[가-힣]", tail) and not _METRIC_SUFFIX.match(tail))
+                or _METRIC_PREFIX.search(question[:match.start()])):
+            raise QueryError("지원하지 않는 재무 항목입니다. 예: 매출액, 영업이익, 당기순이익, 영업이익률")
+        code = _ALIAS_CODES[re.sub(r"\s+", "", match.group())]
+        if code not in result:
+            result.append(code)
     if not result:
         raise QueryError("지원 지표를 찾지 못했습니다. 예: 매출액, 영업이익, 당기순이익, 영업이익률")
+    if _RATIO.search(question) and not set(result) & set(DERIVED_DEPS):
+        ratio = _RATIO_CODES.get(frozenset(result))
+        if ratio is None:
+            raise QueryError("지원하지 않는 비율입니다. 영업이익률과 순이익률만 계산할 수 있습니다.")
+        return (ratio,)
     return tuple(result)
+
+
+_NAME_SUFFIX = re.compile(
+    r"의|은|는|이|가|을|를|와|과|랑|하고|도|만|에서|연결|별도|매출|영업|당기|순이익|총|자산|부채|자본|투자|재무")
+
+
+_COMMON_NOUNS = frozenset({"대상", "전방", "선진", "진도", "태양", "나노"})
+
+
+def _name_at(question: str, start: int, end: int) -> bool:
+    """영문·짧은 회사명이 다른 낱말의 일부가 아닌지 검사."""
+    name, before, after = question[start:end], question[:start], question[end:]
+    if name.isascii():
+        return not (re.search(r"[A-Za-z0-9]$", before) or re.match(r"[A-Za-z0-9]", after))
+    if len(name) > 2:
+        return True
+    # '주된 대상', '관리 대상'처럼 꾸미는 말 뒤의 일반 명사
+    if name in _COMMON_NOUNS and re.search(r"(?:[된한할의는]|주요|관리|적용|조사)\s+$", before):
+        return False
+    if len(name) == 1:  # 금액 단위 등과 겹치므로 문장 맨 앞만 인정
+        return not before.strip() and bool(re.match(r"\s*,|의|와|과|\s+(?:20\d\d|연결|별도)", after))
+    return ((not re.search(r"[가-힣A-Za-z0-9]$", before)
+             or bool(re.search(r"(?:연결|별도|년|와|과|랑)$", before)))
+            and (not re.match(r"[가-힣]", after) or bool(_NAME_SUFFIX.match(after))))
 
 
 def _select_companies(question: str, companies: list[Company]) -> tuple[Company, ...]:
@@ -136,7 +208,8 @@ def _select_companies(question: str, companies: list[Company]) -> tuple[Company,
         name = company.corp_name.strip()
         if name and name in question:
             for match in re.finditer(re.escape(name), question):
-                named.append((match.start(), match.end(), company))
+                if _name_at(question, match.start(), match.end()):
+                    named.append((match.start(), match.end(), company))
     covered: list[tuple[int, int]] = []
     for start, end, company in sorted(named, key=lambda row: (-(row[1] - row[0]), row[0])):
         if any(start < right and end > left for left, right in covered):
@@ -168,6 +241,7 @@ def parse_question(question: str, companies: list[Company], *, as_of: str,
     question = question.strip()
     if not 3 <= len(question) <= 300:
         raise QueryError("질문은 3~300자 사이여야 합니다.")
+    reject_unsupported_scope(question)
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()
     except ValueError as exc:
