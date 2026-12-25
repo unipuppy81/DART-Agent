@@ -4,9 +4,7 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
-from decimal import Decimal
 
-import pytest
 from dart_agent.agent.financial_query import QueryError
 from dart_agent.agent.llm_financial import LLMServiceError
 

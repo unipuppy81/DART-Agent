@@ -1,0 +1,10 @@
+[
+ {"corp_code": "00131054", "stock_code": "001200", "dart_name": "유진증권", "listed_name": "유진투자증권", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "00158963", "stock_code": "033270", "dart_name": "유나이티드", "listed_name": "유나이티드제약", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "00609661", "stock_code": "204610", "dart_name": "티쓰리", "listed_name": "티쓰리엔터테인먼트", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "01141599", "stock_code": "261780", "dart_name": "아리바이오LAB", "listed_name": "아리바이오랩", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "00231901", "stock_code": "309960", "dart_name": "LB인베스트먼트", "listed_name": "엘비인베스트먼트", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "01568413", "stock_code": "383220", "dart_name": "F&F", "listed_name": "에프앤에프", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "00309460", "stock_code": "440290", "dart_name": "HB인베스트먼트", "listed_name": "에이치비인베스트먼트", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"},
+ {"corp_code": "01882845", "stock_code": "499790", "dart_name": "GS피앤엘", "listed_name": "지에스피앤엘", "evidence": "OpenDART 기업개황의 종목코드와 법인등록번호 일치", "checked": "2026-12-25"}
+]

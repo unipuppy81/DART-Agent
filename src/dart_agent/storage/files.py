@@ -37,6 +37,13 @@ def save_original(root: Path, category: str, raw: bytes, extension: str) -> tupl
     return location, digest
 
 
+def read_csv(path: Path) -> list[dict[str, str]]:
+    """UTF-8 BOM CSV 행 조회"""
+
+    with path.open(encoding="utf-8-sig", newline="") as file:
+        return list(csv.DictReader(file))
+
+
 def find_cached_original(root: Path, category: str, extension: str) -> bytes | None:
     """최근 수집 원본 조회"""
 

@@ -21,7 +21,8 @@ MARGINS = {"operating_margin": "operating_profit", "net_margin": "net_income"}
 TOLERANCE = Decimal("0.01")
 
 
-def extract_truth(rows: list[dict[str, Any]]) -> dict[str, dict[str, str]]:
+def extract_truth(rows: list[dict[str, Any]],
+                  column: str = "thstrm_amount") -> dict[str, dict[str, str]]:
     """원본 응답에서 값이 하나로 정해지는 지표만 추출."""
     truth: dict[str, dict[str, str]] = {}
     for metric, (statements, account) in ACCOUNTS.items():
@@ -30,7 +31,7 @@ def extract_truth(rows: list[dict[str, Any]]) -> dict[str, dict[str, str]]:
             if row.get("sj_div") not in statements or row.get("account_id") != account:
                 continue
             try:
-                value = Decimal(str(row.get("thstrm_amount", "")).replace(",", ""))
+                value = Decimal(str(row.get(column, "")).replace(",", ""))
             except InvalidOperation:
                 continue
             found[str(value)] = str(row.get("rcept_no", ""))
@@ -55,7 +56,8 @@ def grade(case: dict[str, Any], status: int, body: dict[str, Any]) -> dict[str, 
     if result["error"]:
         return result
     facts = _available(body) if status == 200 else []
-    result["answered"] = bool(facts)
+    # 표 검색은 수치 목록 없이 원문 행으로 답함
+    result["answered"] = bool(facts) or (body.get("route") == "table" and bool(body.get("answered")))
     if facts:
         # 답한 수치마다 공시 링크가 본문에 있는지 확인 (지표 오류와 분리)
         answer = body.get("answer", "")
@@ -77,7 +79,12 @@ def grade(case: dict[str, Any], status: int, body: dict[str, Any]) -> dict[str, 
             values.append(False)
             continue
         gap = abs(Decimal(fact["value"]) - Decimal(item["value"]))
-        values.append(gap <= (TOLERANCE if item["metric"] in MARGINS else 0))
+        limit = TOLERANCE if item["metric"] in MARGINS else 0
+        values.append(gap <= limit)
+        # 증감 질문은 연도별 값까지 확인
+        for year, value in (item.get("values") or {}).items():
+            shown = (fact.get("values") or {year: fact["value"]}).get(year)
+            values.append(shown is not None and abs(Decimal(shown) - Decimal(value)) <= limit)
     result["correct"] = bool(result["identified"]) and all(values)
     return result
 

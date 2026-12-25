@@ -115,7 +115,8 @@ def test_95_candidates_are_all_classified():
 
     rows = []
     for i in range(95):
-        code = f"{100000 + i:06d}"
+        # 우선주 종목코드는 0으로 끝나지 않음
+        code = f"{100000 + i * 10 + (5 if i < 30 else 0):06d}"
         if i < 30:
             name = f"예시{i}우"
         elif i < 65:
@@ -163,3 +164,33 @@ def test_confirmed_reit_excluded_from_main_collection():
     assert master[0]["company_status"] == "EXCLUDE_SPECIAL"
     assert decisions[0]["policy_decision"] == "EXCLUDE_SPECIAL"
     assert queue == []
+
+
+@pytest.mark.parametrize("code, name, legal", [
+    ("138040", "메리츠금융지주", "(주)메리츠금융지주"), ("369370", "블리츠웨이엔터테인먼트", "(주)블리츠웨이엔터테인먼트"),
+    ("206400", "아인스팩씨엔에스", "(주)아인스팩씨엔에스"), ("458650", "성우", "(주)성우"), ("294090", "이오플로우", "이오플로우(주)"),
+])
+def test_ordinary_company_is_not_held_by_its_name(code, name, legal):
+    """이름에 리츠·스팩·우가 들어간 일반 회사는 수집"""
+
+    row = _row(code, name=name, isu_abbrv=legal, special_type_candidate="REIT_CANDIDATE" if "리츠" in name or "블리츠" in name else "")
+    assert classify_listing(row)[0] == "UNKNOWN"
+
+
+@pytest.mark.parametrize("code, name, legal, kind", [
+    ("330590", "롯데리츠", "롯데위탁관리부동산투자회사 주식회사", "REIT"),
+    ("088260", "이리츠코크렙", "(주)이리츠코크렙기업구조조정부동산투자회사", "REIT"),
+    ("0209J0", "케이비제34호스팩", "케이비제34호기업인수목적(주)", "SPAC"), ("005935", "삼성전자우", "삼성전자(주)", "PREFERRED"),
+])
+def test_special_listings_are_still_held(code, name, legal, kind):
+    assert classify_listing(_row(code, name=name, isu_abbrv=legal))[0] == kind
+
+
+def test_confirmed_name_is_selected():
+    """표기가 달라도 같은 회사로 확인한 종목만 수집"""
+
+    rows = [_row("383220", "01568413", "F&F", isu_nm="에프앤에프", match_status="review_name"),
+            _row("111110", "00000009", "가나", isu_nm="다라", match_status="review_name")]
+    _, _, _, queue, _ = select_listing_companies(
+        rows, [], "20261221", include_provisional=True, confirmed_names=frozenset({("01568413", "383220")}))
+    assert [r["corp_name"] for r in queue] == ["F&F"]

@@ -1,0 +1,1259 @@
+[
+ {
+  "id": "financial_lookup-01",
+  "kind": "financial_lookup",
+  "question": "삼성생명 작년에 영업이익 얼마나 냈어?",
+  "companies": [
+   "삼성생명"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성생명",
+     "corp_code": "00126256",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "2580469000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-02",
+  "kind": "financial_lookup",
+  "question": "KB금융 2025년 순이익 알려줘",
+  "companies": [
+   "KB금융"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "KB금융",
+     "corp_code": "00688996",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "5840715000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-03",
+  "kind": "financial_lookup",
+  "question": "신한지주 자산총계가 얼마나 돼?",
+  "companies": [
+   "신한지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "신한지주",
+     "corp_code": "00382199",
+     "metric": "total_assets",
+     "year": 2025,
+     "value": "786013485000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-04",
+  "kind": "financial_lookup",
+  "question": "기업은행 영업이익 얼마예요?",
+  "companies": [
+   "기업은행"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "기업은행",
+     "corp_code": "00149646",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "3655589000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-05",
+  "kind": "financial_lookup",
+  "question": "하나금융지주 2025년 영업이익 좀 알려주세요",
+  "companies": [
+   "하나금융지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "하나금융지주",
+     "corp_code": "00547583",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "5350898000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-06",
+  "kind": "financial_lookup",
+  "question": "제주은행 본업으로 번 이익이 얼마야?",
+  "companies": [
+   "제주은행"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "제주은행",
+     "corp_code": "00148832",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "9934000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-07",
+  "kind": "financial_lookup",
+  "question": "삼성화재 자본총계 알려줘",
+  "companies": [
+   "삼성화재해상보험"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성화재해상보험",
+     "corp_code": "00139214",
+     "metric": "total_equity",
+     "year": 2025,
+     "value": "21292379956314"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-08",
+  "kind": "financial_lookup",
+  "question": "현대해상 당기순이익 얼마임?",
+  "companies": [
+   "현대해상"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "현대해상",
+     "corp_code": "00164973",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "1019820047983"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-09",
+  "kind": "financial_lookup",
+  "question": "케이뱅크 2025년에 순이익 얼마 남겼어?",
+  "companies": [
+   "케이뱅크"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "케이뱅크",
+     "corp_code": "01203312",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "112609000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-10",
+  "kind": "financial_lookup",
+  "question": "NH투자증권 영업활동현금흐름 알려줘",
+  "companies": [
+   "NH투자증권"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "NH투자증권",
+     "corp_code": "00120182",
+     "metric": "operating_cash_flow",
+     "year": 2025,
+     "value": "-5421616000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-11",
+  "kind": "financial_lookup",
+  "question": "흥국화재 부채총계 얼마인지 궁금해요",
+  "companies": [
+   "흥국화재"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "흥국화재",
+     "corp_code": "00103176",
+     "metric": "total_liabilities",
+     "year": 2025,
+     "value": "11665273000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-12",
+  "kind": "financial_lookup",
+  "question": "한국캐피탈 2025년 영업이익은?",
+  "companies": [
+   "한국캐피탈"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "한국캐피탈",
+     "corp_code": "00149594",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "127921709129"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-13",
+  "kind": "financial_lookup",
+  "question": "SK증권 순이익 얼마 났는지 알려줄래?",
+  "companies": [
+   "SK증권"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "SK증권",
+     "corp_code": "00131850",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "28702851671"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-14",
+  "kind": "financial_lookup",
+  "question": "DB손해보험 투자활동현금흐름 보여줘",
+  "companies": [
+   "DB손해보험"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "DB손해보험",
+     "corp_code": "00159102",
+     "metric": "investing_cash_flow",
+     "year": 2025,
+     "value": "-670574000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_lookup-15",
+  "kind": "financial_lookup",
+  "question": "우리금융지주 순이익이랑 자산총계 같이 알려줘",
+  "companies": [
+   "우리금융지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "우리금융지주",
+     "corp_code": "01350869",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "3227508000000"
+    },
+    {
+     "company": "우리금융지주",
+     "corp_code": "01350869",
+     "metric": "total_assets",
+     "year": 2025,
+     "value": "601457286000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-01",
+  "kind": "not_applicable",
+  "question": "삼성생명 매출 얼마야?",
+  "companies": [
+   "삼성생명"
+  ],
+  "expect": {
+   "not_applicable": [
+    "revenue"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-02",
+  "kind": "not_applicable",
+  "question": "KB금융 영업이익률 몇 퍼센트야?",
+  "companies": [
+   "KB금융"
+  ],
+  "expect": {
+   "not_applicable": [
+    "operating_margin"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-03",
+  "kind": "not_applicable",
+  "question": "삼성증권 2025년 매출액 알려줘",
+  "companies": [
+   "삼성증권"
+  ],
+  "expect": {
+   "not_applicable": [
+    "revenue"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-04",
+  "kind": "not_applicable",
+  "question": "신한지주 매출이랑 영업이익 알려줘",
+  "companies": [
+   "신한지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "신한지주",
+     "corp_code": "00382199",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "7023357000000"
+    }
+   ],
+   "not_applicable": [
+    "revenue"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-05",
+  "kind": "not_applicable",
+  "question": "삼성카드 순이익률은?",
+  "companies": [
+   "삼성카드"
+  ],
+  "expect": {
+   "not_applicable": [
+    "net_margin"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-06",
+  "kind": "not_applicable",
+  "question": "코리안리 작년 매출 좀 알려주세요",
+  "companies": [
+   "코리안리"
+  ],
+  "expect": {
+   "not_applicable": [
+    "revenue"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-07",
+  "kind": "not_applicable",
+  "question": "케이뱅크 2025년 매출은 얼마나 나왔어?",
+  "companies": [
+   "케이뱅크"
+  ],
+  "expect": {
+   "not_applicable": [
+    "revenue"
+   ]
+  }
+ },
+ {
+  "id": "not_applicable-08",
+  "kind": "not_applicable",
+  "question": "한화생명 영업이익률하고 ROE 알려줘",
+  "companies": [
+   "한화생명"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "한화생명",
+     "corp_code": "00113058",
+     "metric": "roe",
+     "year": 2025,
+     "value": "5.03"
+    }
+   ],
+   "not_applicable": [
+    "operating_margin"
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-01",
+  "kind": "operating_revenue",
+  "question": "이글루 매출 얼마야?",
+  "companies": [
+   "이글루"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "이글루",
+     "corp_code": "00364847",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "143257199274"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-02",
+  "kind": "operating_revenue",
+  "question": "칩스앤미디어 영업이익률 어느 정도야?",
+  "companies": [
+   "칩스앤미디어"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "칩스앤미디어",
+     "corp_code": "00579971",
+     "metric": "operating_margin",
+     "year": 2025,
+     "value": "24.46"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-03",
+  "kind": "operating_revenue",
+  "question": "참좋은여행 2025년 매출액 알려줘",
+  "companies": [
+   "참좋은여행"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "참좋은여행",
+     "corp_code": "00606770",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "92124871305"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-04",
+  "kind": "operating_revenue",
+  "question": "폴라리스오피스 매출 좀 보여주세요",
+  "companies": [
+   "폴라리스오피스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "폴라리스오피스",
+     "corp_code": "00269852",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "324217014124"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-05",
+  "kind": "operating_revenue",
+  "question": "파라택시스코리아 매출이 있긴 해? 얼마야?",
+  "companies": [
+   "파라택시스코리아"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "파라택시스코리아",
+     "corp_code": "01227039",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "9000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-06",
+  "kind": "operating_revenue",
+  "question": "미트박스 작년 매출액은?",
+  "companies": [
+   "미트박스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "미트박스",
+     "corp_code": "01374717",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "135593979851"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-07",
+  "kind": "operating_revenue",
+  "question": "올릭스 2025년 매출 얼마 나왔나요",
+  "companies": [
+   "올릭스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "올릭스",
+     "corp_code": "01113718",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "14666854279"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-08",
+  "kind": "operating_revenue",
+  "question": "컴투스엔 영업이익률 알려줘",
+  "companies": [
+   "컴투스엔"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "컴투스엔",
+     "corp_code": "01276901",
+     "metric": "operating_margin",
+     "year": 2025,
+     "value": "-11.19"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-09",
+  "kind": "operating_revenue",
+  "question": "온코닉테라퓨틱스 매출이랑 영업이익률 궁금해",
+  "companies": [
+   "온코닉테라퓨틱스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "온코닉테라퓨틱스",
+     "corp_code": "01632912",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "53391845897"
+    },
+    {
+     "company": "온코닉테라퓨틱스",
+     "corp_code": "01632912",
+     "metric": "operating_margin",
+     "year": 2025,
+     "value": "23.63"
+    }
+   ]
+  }
+ },
+ {
+  "id": "operating_revenue-10",
+  "kind": "operating_revenue",
+  "question": "큐캐피탈 매출액 얼마임?",
+  "companies": [
+   "큐캐피탈"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "큐캐피탈",
+     "corp_code": "00267942",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "20098160580"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-01",
+  "kind": "yearly_change",
+  "question": "한국금융지주 작년보다 순이익 늘었어?",
+  "companies": [
+   "한국금융지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "한국금융지주",
+     "corp_code": "00432102",
+     "metric": "net_income",
+     "year": 2024,
+     "value": "1045869000000"
+    },
+    {
+     "company": "한국금융지주",
+     "corp_code": "00432102",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "2024352000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-02",
+  "kind": "yearly_change",
+  "question": "SK증권 영업이익 전년 대비 어떻게 됐어?",
+  "companies": [
+   "SK증권"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "SK증권",
+     "corp_code": "00131850",
+     "metric": "operating_profit",
+     "year": 2024,
+     "value": "-107876388585"
+    },
+    {
+     "company": "SK증권",
+     "corp_code": "00131850",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "7785938575"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-03",
+  "kind": "yearly_change",
+  "question": "온코닉테라퓨틱스 매출 작년보다 얼마나 늘었나요?",
+  "companies": [
+   "온코닉테라퓨틱스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "온코닉테라퓨틱스",
+     "corp_code": "01632912",
+     "metric": "revenue",
+     "year": 2024,
+     "value": "14838322428"
+    },
+    {
+     "company": "온코닉테라퓨틱스",
+     "corp_code": "01632912",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "53391845897"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-04",
+  "kind": "yearly_change",
+  "question": "삼성생명 최근 3년 영업이익 추이 보여줘",
+  "companies": [
+   "삼성생명"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성생명",
+     "corp_code": "00126256",
+     "metric": "operating_profit",
+     "year": 2023,
+     "value": "2398377000000"
+    },
+    {
+     "company": "삼성생명",
+     "corp_code": "00126256",
+     "metric": "operating_profit",
+     "year": 2024,
+     "value": "2499751000000"
+    },
+    {
+     "company": "삼성생명",
+     "corp_code": "00126256",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "2580469000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-05",
+  "kind": "yearly_change",
+  "question": "폴라리스오피스 최근 3년 매출 추이는?",
+  "companies": [
+   "폴라리스오피스"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "폴라리스오피스",
+     "corp_code": "00269852",
+     "metric": "revenue",
+     "year": 2023,
+     "value": "107891935349"
+    },
+    {
+     "company": "폴라리스오피스",
+     "corp_code": "00269852",
+     "metric": "revenue",
+     "year": 2024,
+     "value": "276274127324"
+    },
+    {
+     "company": "폴라리스오피스",
+     "corp_code": "00269852",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "324217014124"
+    }
+   ]
+  }
+ },
+ {
+  "id": "yearly_change-06",
+  "kind": "yearly_change",
+  "question": "롯데손해보험 2024년 영업이익은 얼마였어?",
+  "companies": [
+   "롯데손해보험"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "롯데손해보험",
+     "corp_code": "00113562",
+     "metric": "operating_profit",
+     "year": 2024,
+     "value": "31061000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-01",
+  "kind": "ratio",
+  "question": "KB금융 부채비율 얼마야?",
+  "companies": [
+   "KB금융"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "KB금융",
+     "corp_code": "00688996",
+     "metric": "debt_ratio",
+     "year": 2025,
+     "value": "1211.73"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-02",
+  "kind": "ratio",
+  "question": "현대해상 ROE 알려줘",
+  "companies": [
+   "현대해상"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "현대해상",
+     "corp_code": "00164973",
+     "metric": "roe",
+     "year": 2025,
+     "value": "19.77"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-03",
+  "kind": "ratio",
+  "question": "삼성카드 ROA는 몇 %야?",
+  "companies": [
+   "삼성카드"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성카드",
+     "corp_code": "00126292",
+     "metric": "roa",
+     "year": 2025,
+     "value": "2.01"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-04",
+  "kind": "ratio",
+  "question": "이글루 부채비율 괜찮은 편이야? 수치 알려줘",
+  "companies": [
+   "이글루"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "이글루",
+     "corp_code": "00364847",
+     "metric": "debt_ratio",
+     "year": 2025,
+     "value": "28.76"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-05",
+  "kind": "ratio",
+  "question": "케이뱅크 2025년 ROA 알려주세요",
+  "companies": [
+   "케이뱅크"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "케이뱅크",
+     "corp_code": "01203312",
+     "metric": "roa",
+     "year": 2025,
+     "value": "0.35"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ratio-06",
+  "kind": "ratio",
+  "question": "서울보증보험 부채비율이랑 ROE 보여줘",
+  "companies": [
+   "서울보증보험"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "서울보증보험",
+     "corp_code": "00112998",
+     "metric": "debt_ratio",
+     "year": 2025,
+     "value": "81.11"
+    },
+    {
+     "company": "서울보증보험",
+     "corp_code": "00112998",
+     "metric": "roe",
+     "year": 2025,
+     "value": "5.17"
+    }
+   ]
+  }
+ },
+ {
+  "id": "comparison-01",
+  "kind": "comparison",
+  "question": "KB금융이랑 신한지주 중에 순이익 누가 더 많아?",
+  "companies": [
+   "KB금융",
+   "신한지주"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "KB금융",
+     "corp_code": "00688996",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "5840715000000"
+    },
+    {
+     "company": "신한지주",
+     "corp_code": "00382199",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "5084519000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "comparison-02",
+  "kind": "comparison",
+  "question": "삼성생명하고 한화생명 영업이익 비교해줘",
+  "companies": [
+   "삼성생명",
+   "한화생명"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성생명",
+     "corp_code": "00126256",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "2580469000000"
+    },
+    {
+     "company": "한화생명",
+     "corp_code": "00113058",
+     "metric": "operating_profit",
+     "year": 2025,
+     "value": "1147250000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "comparison-03",
+  "kind": "comparison",
+  "question": "삼성증권 NH투자증권 ROE 비교 부탁해요",
+  "companies": [
+   "삼성증권",
+   "NH투자증권"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성증권",
+     "corp_code": "00104856",
+     "metric": "roe",
+     "year": 2025,
+     "value": "12.48"
+    },
+    {
+     "company": "NH투자증권",
+     "corp_code": "00120182",
+     "metric": "roe",
+     "year": 2025,
+     "value": "10.93"
+    }
+   ]
+  }
+ },
+ {
+  "id": "comparison-04",
+  "kind": "comparison",
+  "question": "이글루랑 케이사인 매출 비교해줘",
+  "companies": [
+   "이글루",
+   "케이사인"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "이글루",
+     "corp_code": "00364847",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "143257199274"
+    },
+    {
+     "company": "케이사인",
+     "corp_code": "01003040",
+     "metric": "revenue",
+     "year": 2025,
+     "value": "48394106475"
+    }
+   ]
+  }
+ },
+ {
+  "id": "comparison-05",
+  "kind": "comparison",
+  "question": "삼성전자, 현대차, KB금융 순이익 비교하면 어때?",
+  "companies": [
+   "삼성전자",
+   "현대자동차",
+   "KB금융"
+  ],
+  "expect": {
+   "values": [
+    {
+     "company": "삼성전자",
+     "corp_code": "00126380",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "45206805000000"
+    },
+    {
+     "company": "현대자동차",
+     "corp_code": "00164742",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "10364775000000"
+    },
+    {
+     "company": "KB금융",
+     "corp_code": "00688996",
+     "metric": "net_income",
+     "year": 2025,
+     "value": "5840715000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ranking-01",
+  "kind": "ranking",
+  "question": "영업이익 상위 20개 회사 알려줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성전자",
+    "SK하이닉스",
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "우리금융지주",
+    "기업은행"
+   ],
+   "must_exclude": [
+    "BNK금융지주",
+    "케이뱅크",
+    "LG화학"
+   ]
+  }
+ },
+ {
+  "id": "ranking-02",
+  "kind": "ranking",
+  "question": "순이익 제일 많은 회사 10곳은?",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성전자",
+    "SK하이닉스",
+    "KB금융",
+    "신한지주",
+    "하나금융지주"
+   ],
+   "must_exclude": [
+    "삼성생명",
+    "LG전자",
+    "현대해상"
+   ]
+  }
+ },
+ {
+  "id": "ranking-03",
+  "kind": "ranking",
+  "question": "자산총계 큰 순서로 10개 회사 보여줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "우리금융지주",
+    "기업은행",
+    "삼성생명",
+    "삼성전자"
+   ],
+   "must_exclude": [
+    "BNK금융지주",
+    "케이뱅크",
+    "LG전자"
+   ]
+  }
+ },
+ {
+  "id": "ranking-04",
+  "kind": "ranking",
+  "question": "자본총계 상위 10개 회사는 어디야?",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성전자",
+    "삼성생명",
+    "KB금융",
+    "신한지주"
+   ],
+   "must_exclude": [
+    "하나금융지주",
+    "한화생명",
+    "LG전자"
+   ]
+  }
+ },
+ {
+  "id": "ranking-05",
+  "kind": "ranking",
+  "question": "부채총계 상위 5개 회사 알려줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "우리금융지주",
+    "기업은행"
+   ],
+   "must_exclude": [
+    "삼성생명",
+    "삼성전자",
+    "한국전력공사"
+   ]
+  }
+ },
+ {
+  "id": "ranking-06",
+  "kind": "ranking",
+  "question": "코스피에서 순이익 상위 20개 회사 뽑아줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성전자",
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "우리금융지주",
+    "기업은행",
+    "삼성생명"
+   ],
+   "must_exclude": [
+    "현대해상",
+    "삼성증권",
+    "케이뱅크"
+   ]
+  }
+ },
+ {
+  "id": "ranking-07",
+  "kind": "ranking",
+  "question": "매출 상위 20개 회사 알려줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성전자",
+    "현대자동차",
+    "기아"
+   ],
+   "must_exclude": [
+    "KB금융",
+    "신한지주",
+    "삼성생명",
+    "삼성화재해상보험"
+   ]
+  }
+ },
+ {
+  "id": "sector_search-01",
+  "kind": "sector_search",
+  "question": "은행 회사 뭐 있어?",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "기업은행",
+    "케이뱅크",
+    "제주은행"
+   ],
+   "must_exclude": [
+    "삼성전자",
+    "현대자동차",
+    "한전기술"
+   ]
+  }
+ },
+ {
+  "id": "sector_search-02",
+  "kind": "sector_search",
+  "question": "보험회사 중 영업이익 큰 곳 알려줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "삼성화재해상보험",
+    "삼성생명",
+    "DB손해보험",
+    "현대해상"
+   ],
+   "must_exclude": [
+    "진원생명과학",
+    "JW생명과학",
+    "삼성전자"
+   ]
+  }
+ },
+ {
+  "id": "sector_search-03",
+  "kind": "sector_search",
+  "question": "증권사 순이익 높은 순으로 보여줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "NH투자증권",
+    "삼성증권",
+    "미래에셋증권",
+    "키움증권"
+   ],
+   "must_exclude": [
+    "기업은행",
+    "삼성생명",
+    "삼성전자"
+   ]
+  }
+ },
+ {
+  "id": "sector_search-04",
+  "kind": "sector_search",
+  "question": "금융지주 회사들 찾아줘",
+  "companies": [],
+  "expect": {
+   "must_include": [
+    "KB금융",
+    "신한지주",
+    "하나금융지주",
+    "우리금융지주"
+   ],
+   "must_exclude": [
+    "삼성전자",
+    "현대자동차",
+    "에코프로"
+   ]
+  }
+ }
+]

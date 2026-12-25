@@ -4322,12 +4322,12 @@
  {
   "id": "reject-001",
   "category": "reject",
-  "question": "삼기 2024년 연결 매출액은?"
+  "question": "삼기 2022년 연결 매출액은?"
  },
  {
   "id": "reject-002",
   "category": "reject",
-  "question": "네오팜 2023년 영업이익 알려줘"
+  "question": "네오팜 2022년 영업이익 알려줘"
  },
  {
   "id": "reject-003",
@@ -4372,7 +4372,7 @@
  {
   "id": "reject-011",
   "category": "reject",
-  "question": "아세아시멘트 2025년 부채비율은?"
+  "question": "아세아시멘트 2025년 이자보상배율은?"
  },
  {
   "id": "reject-012",
@@ -4387,12 +4387,12 @@
  {
   "id": "reject-014",
   "category": "reject",
-  "question": "씨유메디칼 2025년 배당금은 얼마야?"
+  "question": "씨유메디칼 2025년 이자비용은 얼마야?"
  },
  {
   "id": "reject-015",
   "category": "reject",
-  "question": "영풍 2025년 직원 수는?"
+  "question": "영풍 2025년 시가총액은?"
  },
  {
   "id": "reject-016",
@@ -4422,7 +4422,7 @@
  {
   "id": "reject-021",
   "category": "reject",
-  "question": "유니트론텍 작년보다 매출이 얼마나 늘었어?"
+  "question": "유니트론텍 작년 4분기보다 매출이 얼마나 늘었어?"
  },
  {
   "id": "reject-022",
@@ -4447,12 +4447,12 @@
  {
   "id": "reject-026",
   "category": "reject",
-  "question": "GST 2024년 연결 매출액은?"
+  "question": "GST 2022년 연결 매출액은?"
  },
  {
   "id": "reject-027",
   "category": "reject",
-  "question": "NC 2023년 영업이익 알려줘"
+  "question": "NC 2022년 영업이익 알려줘"
  },
  {
   "id": "reject-028",
@@ -4497,7 +4497,7 @@
  {
   "id": "reject-036",
   "category": "reject",
-  "question": "에이프로젠바이오로직스 2025년 부채비율은?"
+  "question": "에이프로젠바이오로직스 2025년 이자보상배율은?"
  },
  {
   "id": "reject-037",
@@ -4512,12 +4512,12 @@
  {
   "id": "reject-039",
   "category": "reject",
-  "question": "성우테크론 2025년 배당금은 얼마야?"
+  "question": "성우테크론 2025년 이자비용은 얼마야?"
  },
  {
   "id": "reject-040",
   "category": "reject",
-  "question": "에스엔시스 2025년 직원 수는?"
+  "question": "에스엔시스 2025년 시가총액은?"
  },
  {
   "id": "reject-041",
@@ -4547,7 +4547,7 @@
  {
   "id": "reject-046",
   "category": "reject",
-  "question": "셀트리온 작년보다 매출이 얼마나 늘었어?"
+  "question": "셀트리온 작년 4분기보다 매출이 얼마나 늘었어?"
  },
  {
   "id": "reject-047",

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import csv
+import importlib.util
 import io
 import json
 import zipfile
@@ -11,10 +12,11 @@ from pathlib import Path
 import pytest
 
 from dart_agent.disclosures.filing_rag import load_manifests, save_index
+from dart_agent.disclosures.judgment_pool import apply_judgments, build_pool, read_pool, write_pool
 from dart_agent.disclosures.retrieval_evaluation import (
-    EvaluationError, evaluate_benchmark, export_review_csv, load_benchmark,
-    read_judgments, render_markdown,
+    EvaluationError, evaluate_benchmark, export_review_csv, load_benchmark, read_judgments, render_markdown,
 )
+
 
 R1 = "20260310002820"
 R2 = "20260317000635"
@@ -314,3 +316,66 @@ def test_invalid_metrics_top_k_and_methods(tmp_path):
         evaluate_benchmark(tmp_path, suite, methods=())
     with pytest.raises(EvaluationError):
         evaluate_benchmark(tmp_path, suite, methods=('lexical', 'lexical'))
+
+
+# 판정표 생성과 평가셋 반영 테스트
+
+def test_pool_round_trip(tmp_path):
+    suite = data(tmp_path)
+    rows = build_pool(tmp_path, suite)
+    assert len({(r["case_id"], r["chunk_id"]) for r in rows}) == len(rows)
+    sheet = tmp_path / "pool.csv"
+    write_pool(rows, sheet)
+    with pytest.raises(FileExistsError):
+        write_pool(rows, sheet)
+    judged = read_pool(sheet)
+    for row in judged:
+        row["relevant"] = "1"
+    result, report = apply_judgments(suite, judged, "테스트")
+    assert len(result["cases"]) == len(suite["cases"]) and not report["unjudged"]
+    evaluate_benchmark(tmp_path, result, top_k=3)
+
+
+def test_unjudged_and_negative_cases_are_excluded(tmp_path):
+    suite = data(tmp_path)
+    rows = build_pool(tmp_path, suite)
+    first, second = suite["cases"][0]["id"], suite["cases"][1]["id"]
+    for row in rows:
+        row["relevant"] = "" if row["case_id"] == first else "0" if row["case_id"] == second else "1"
+    result, report = apply_judgments(suite, rows, "테스트")
+    assert report["unjudged"] == [first] and report["no_positive"] == [second]
+    assert len(result["cases"]) == len(suite["cases"]) - 2
+    rows[0]["relevant"] = "yes"
+    with pytest.raises(EvaluationError):
+        apply_judgments(suite, rows, "테스트")
+
+
+# 표본 검수표 추출과 일치율 계산 테스트
+
+PATH = Path(__file__).resolve().parents[2] / "scripts" / "evaluation" / "sample_agreement.py"
+spec = importlib.util.spec_from_file_location("sample_agreement", PATH)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def _rows():
+    return [{"case_id": f"C{i % 5}", "chunk_id": str(i), "question": "질문", "text": "본문",
+             "section_path": "절", "ai_label": "1" if i < 10 else "0", "basis": "AI 직접 판정"}
+            for i in range(30)]
+
+
+def test_sample_is_blind_and_balanced():
+    sheet, key = module.draw_sample(_rows(), 5, seed=1)
+    assert [k["ai_label"] for k in key].count("1") == 5 and len(sheet) == 10
+    assert all("ai_label" not in row and row["human_label"] == "" for row in sheet)
+
+
+def test_agreement_requires_all_labels_and_scores():
+    sheet, key = module.draw_sample(_rows(), 5, seed=1)
+    with pytest.raises(ValueError):
+        module.agreement(sheet, key)
+    answers = {k["sample_id"]: k["ai_label"] for k in key}
+    for row in sheet:
+        row["human_label"] = answers[row["sample_id"]]
+    result = module.agreement(sheet, key)
+    assert result["weighted"] == pytest.approx(1.0) and result["kappa"] == pytest.approx(1.0)

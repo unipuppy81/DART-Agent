@@ -1,0 +1,3354 @@
+[
+ {
+  "id": "general-01",
+  "kind": "general",
+  "turns": [
+   "한화솔루션 한눈에 보여줘"
+  ],
+  "company": "한화솔루션",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2024",
+     "text": "-5.23%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "free_cash_flow",
+     "period": "2023",
+     "value": "-1872529000000"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "-7418000000"
+    },
+    {
+     "metric": "roa",
+     "period": "2023",
+     "value": "-0.36"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-02",
+  "kind": "general",
+  "turns": [
+   "미래에셋증권 어떤 회사인지 한눈에 정리해줘"
+  ],
+  "company": "미래에셋증권",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2023",
+     "value": "333238000000"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "1018.56"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "-405595000000"
+    }
+   ],
+   "basis": "CFS",
+   "employees": "3,310",
+   "events": {
+    "total": 4,
+    "latest_rcept_no": "20260617000504"
+   },
+   "holder_share": "33.22"
+  }
+ },
+ {
+  "id": "general-03",
+  "kind": "general",
+  "turns": [
+   "에쓰오일 요약 좀"
+  ],
+  "company": "S-Oil",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "흑자전환"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "+2171.30%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "104.25"
+    },
+    {
+     "metric": "roe",
+     "period": "2024",
+     "value": "-2.22"
+    }
+   ],
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "330"
+    },
+    {
+     "year": 2024,
+     "value": "125"
+    },
+    {
+     "year": 2023,
+     "value": "1,700"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-04",
+  "kind": "general",
+  "turns": [
+   "세아제강지주한눈에보여줘"
+  ],
+  "company": "세아제강지주",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "text": "-2.73%"
+    }
+   ],
+   "basis": "CFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "1,800"
+    },
+    {
+     "year": 2024,
+     "value": "1,800"
+    },
+    {
+     "year": 2023,
+     "value": "2,000"
+    }
+   ],
+   "values": [
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "15656"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "39786648116"
+    },
+    {
+     "metric": "roe",
+     "period": "2024",
+     "value": "4.40"
+    }
+   ],
+   "events": {
+    "total": 2
+   },
+   "holder_share": "64.62"
+  }
+ },
+ {
+  "id": "general-05",
+  "kind": "general",
+  "turns": [
+   "CJ 요약해줘"
+  ],
+  "company": "CJ",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "value": "2532252269000"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2024",
+     "value": "3485989415000"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "0.30"
+    }
+   ],
+   "basis": "CFS",
+   "employees": "64",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "-7.15%"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-06",
+  "kind": "general",
+  "turns": [
+   "넷마블 별도 기준으로 한눈에 보여줘"
+  ],
+  "company": "넷마블",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "209534295828"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2025",
+     "value": "22.28"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "2286481479"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "text": "흑자전환"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-07",
+  "kind": "general",
+  "turns": [
+   "삼지전자 딱 보게 정리해줘"
+  ],
+  "company": "삼지전자",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "text": "+47.57%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2024",
+     "value": "182.61"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2025",
+     "value": "145.15"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "-158216054130"
+    }
+   ],
+   "events": {
+    "total": 3,
+    "latest_rcept_no": "20260706000264"
+   }
+  }
+ },
+ {
+  "id": "general-08",
+  "kind": "general",
+  "turns": [
+   "유니드"
+  ],
+  "company": "유니드",
+  "expect": {
+   "route": "overview",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "2,000"
+    },
+    {
+     "year": 2024,
+     "value": "1,800"
+    },
+    {
+     "year": 2023,
+     "value": "1,600"
+    }
+   ],
+   "employees": "236",
+   "values": [
+    {
+     "metric": "eps",
+     "period": "2023",
+     "value": "2450"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "328977092126"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "4.28"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "적자전환"
+    }
+   ],
+   "holder_share": "45.56"
+  }
+ },
+ {
+  "id": "general-09",
+  "kind": "general",
+  "turns": [
+   "에이플러스에셋 한번에 훑어볼 수 있게 보여줘"
+  ],
+  "company": "에이플러스에셋",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2023",
+     "value": "96.72"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "15031163821"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "9.45"
+    }
+   ],
+   "basis": "CFS"
+  }
+ },
+ {
+  "id": "general-10",
+  "kind": "general",
+  "turns": [
+   "웅진 회사 개요 한눈에 부탁해"
+  ],
+  "company": "웅진",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "흑자전환"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "1554"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2024",
+     "value": "84165224937"
+    },
+    {
+     "metric": "roa",
+     "period": "2023",
+     "value": "-2.41"
+    }
+   ],
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20260326001350"
+   },
+   "holder_share": "32.01"
+  }
+ },
+ {
+  "id": "general-11",
+  "kind": "general",
+  "turns": [
+   "청담글로벌 요약"
+  ],
+  "company": "청담글로벌",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "value": "3269615509"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "213.88"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "2590487076"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "2.63"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "text": "-7.21%"
+    },
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "text": "흑자전환"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "적자전환"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-12",
+  "kind": "general",
+  "turns": [
+   "강원에너지는 어떤 회사야? 한눈에 보여줘"
+  ],
+  "company": "강원에너지",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2024",
+     "text": "+61.21%"
+    },
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "text": "+32.02%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "127.99"
+    },
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "-234"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "37254352981"
+    }
+   ],
+   "employees": "128"
+  }
+ },
+ {
+  "id": "general-13",
+  "kind": "general",
+  "turns": [
+   "이엔에프테크놀로지 간단히 요약해 줄래?"
+  ],
+  "company": "이엔에프테크놀로지",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2025",
+     "value": "117.81"
+    },
+    {
+     "metric": "roa",
+     "period": "2024",
+     "value": "4.11"
+    }
+   ],
+   "basis": "CFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "200"
+    },
+    {
+     "year": 2024,
+     "value": "150"
+    },
+    {
+     "year": 2023,
+     "value": "50"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-14",
+  "kind": "general",
+  "turns": [
+   "어보브반도체"
+  ],
+  "company": "어보브반도체",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "89.60"
+    },
+    {
+     "metric": "eps",
+     "period": "2023",
+     "value": "-761"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "1489493541"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "1.27"
+    }
+   ],
+   "basis": "CFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "200"
+    },
+    {
+     "year": 2024,
+     "value": "150"
+    },
+    {
+     "year": 2023,
+     "value": "100"
+    }
+   ],
+   "holder_share": "21.15"
+  }
+ },
+ {
+  "id": "general-15",
+  "kind": "general",
+  "turns": [
+   "메타케어 한눈에 볼래"
+  ],
+  "company": "메타케어",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2023",
+     "value": "17256901978"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2023",
+     "value": "-13392381321"
+    },
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "19448250006"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "text": "흑자전환"
+    }
+   ],
+   "employees": "32",
+   "events": {
+    "total": 4,
+    "latest_rcept_no": "20260629000090"
+   },
+   "holder_share": "37.28"
+  }
+ },
+ {
+  "id": "general-16",
+  "kind": "general",
+  "turns": [
+   "하나기술 전체적으로 한눈에 정리 부탁드려요"
+  ],
+  "company": "하나기술",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "93832555999"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2024",
+     "value": "93.36"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "145.13"
+    },
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "-726"
+    },
+    {
+     "metric": "roa",
+     "period": "2023",
+     "value": "-1.64"
+    }
+   ],
+   "basis": "CFS",
+   "employees": "258",
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20260213001049"
+   },
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "적자전환"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-17",
+  "kind": "general",
+  "turns": [
+   "아이즈비전 별도로 한눈에 보여줘"
+  ],
+  "company": "아이즈비전",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2023",
+     "value": "1472437928"
+    },
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "18017642566"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "text": "흑자전환"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-18",
+  "kind": "general",
+  "turns": [
+   "빛과전자 요약해줘"
+  ],
+  "company": "빛과전자",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "text": "+75.20%"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "적자 확대"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "-3595498981"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "7622659205"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "-33.38"
+    }
+   ]
+  }
+ },
+ {
+  "id": "general-19",
+  "kind": "general",
+  "turns": [
+   "큐리언트 핵심만 한눈에"
+  ],
+  "company": "큐리언트",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2024",
+     "text": "+1.64%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2025",
+     "value": "1323.17"
+    },
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "-880"
+    },
+    {
+     "metric": "roe",
+     "period": "2024",
+     "value": "-47.45"
+    }
+   ],
+   "holder_share": "10.82"
+  }
+ },
+ {
+  "id": "general-20",
+  "kind": "general",
+  "turns": [
+   "메드팩토 한 눈에 보여주세요"
+  ],
+  "company": "메드팩토",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2023",
+     "value": "13.49"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2023",
+     "value": "-26401694719"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "-3720163391"
+    },
+    {
+     "metric": "roa",
+     "period": "2024",
+     "value": "-33.13"
+    }
+   ],
+   "basis": "CFS",
+   "employees": "54",
+   "events": {
+    "total": 0
+   },
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "적자 축소"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ofs_only-01",
+  "kind": "ofs_only",
+  "turns": [
+   "엠앤씨솔루션 한눈에 보여줘"
+  ],
+  "company": "엠앤씨솔루션",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2023",
+     "value": "183449862293"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2025",
+     "value": "138.52"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025Q3",
+     "value": "9576945090"
+    }
+   ],
+   "basis": "OFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "2,491"
+    },
+    {
+     "year": 2024,
+     "value": "1,480"
+    },
+    {
+     "year": 2023,
+     "value": "2,185"
+    }
+   ],
+   "employees": "337"
+  }
+ },
+ {
+  "id": "ofs_only-02",
+  "kind": "ofs_only",
+  "turns": [
+   "코콤 요약해줘"
+  ],
+  "company": "코콤",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2023",
+     "value": "1911182143"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2024",
+     "value": "6523455071"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "38057541"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "+137.78%"
+    }
+   ],
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "150"
+    },
+    {
+     "year": 2024,
+     "value": "70"
+    },
+    {
+     "year": 2023,
+     "value": "70"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ofs_only-03",
+  "kind": "ofs_only",
+  "turns": [
+   "티디에스팜 어떤 회사인지 한눈에"
+  ],
+  "company": "티디에스팜",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "value": "3729663529"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2023",
+     "value": "48.05"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "739152526"
+    },
+    {
+     "metric": "roe",
+     "period": "2023",
+     "value": "20.43"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "-54.93%"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ofs_only-04",
+  "kind": "ofs_only",
+  "turns": [
+   "피델릭스"
+  ],
+  "company": "피델릭스",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "value": "-2206307623"
+    },
+    {
+     "metric": "eps",
+     "period": "2023",
+     "value": "32"
+    },
+    {
+     "metric": "roa",
+     "period": "2023",
+     "value": "1.85"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "-6.61"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "text": "적자 축소"
+    }
+   ],
+   "employees": "65",
+   "events": {
+    "total": 0
+   },
+   "holder_share": "30.5"
+  }
+ },
+ {
+  "id": "ofs_only-05",
+  "kind": "ofs_only",
+  "turns": [
+   "팬스타엔터프라이즈 딱 보게 정리"
+  ],
+  "company": "팬스타엔터프라이즈",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "value": "285290046"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "-319252885"
+    }
+   ],
+   "basis": "OFS",
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20250523000542"
+   },
+   "holder_share": "47.38"
+  }
+ },
+ {
+  "id": "ofs_only-06",
+  "kind": "ofs_only",
+  "turns": [
+   "디엔에프한눈에"
+  ],
+  "company": "디엔에프",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2023",
+     "value": "84232727799"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "606.21"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "21108640845"
+    },
+    {
+     "metric": "roa",
+     "period": "2023",
+     "value": "3.12"
+    }
+   ],
+   "basis": "OFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "100"
+    },
+    {
+     "year": 2024,
+     "value": "100"
+    },
+    {
+     "year": 2023,
+     "value": "200"
+    }
+   ]
+  }
+ },
+ {
+  "id": "financial_company-01",
+  "kind": "financial_company",
+  "turns": [
+   "하나금융지주 한눈에 보여줘"
+  ],
+  "company": "하나금융지주",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "text": "+3.45%"
+    }
+   ],
+   "basis": "CFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "4,105"
+    },
+    {
+     "year": 2024,
+     "value": "3,600"
+    },
+    {
+     "year": 2023,
+     "value": "3,400"
+    }
+   ],
+   "values": [
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "13954"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "1260947000000"
+    },
+    {
+     "metric": "total_assets",
+     "period": "2023",
+     "value": "591925995000000"
+    }
+   ],
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "financial_company-02",
+  "kind": "financial_company",
+  "turns": [
+   "기업은행 요약해줘"
+  ],
+  "company": "기업은행",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "text": "+1.71%"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "+2.67%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "1279.51"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "771207000000"
+    },
+    {
+     "metric": "total_liabilities",
+     "period": "2025",
+     "value": "463836597000000"
+    }
+   ],
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "financial_company-03",
+  "kind": "financial_company",
+  "turns": [
+   "현대해상 어떤 회사인지 한눈에 알려줘"
+  ],
+  "company": "현대해상",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2025",
+     "value": "877.79"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "275767132643"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025Q3",
+     "value": "629822288860"
+    },
+    {
+     "metric": "total_equity",
+     "period": "2025",
+     "value": "5157512762473"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "-66.61%"
+    }
+   ],
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "financial_company-04",
+  "kind": "financial_company",
+  "turns": [
+   "NH투자증권 한눈에"
+  ],
+  "company": "NH투자증권",
+  "expect": {
+   "route": "overview",
+   "employees": "3,137",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "521101000000"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "1.24"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "10.93"
+    },
+    {
+     "metric": "total_assets",
+     "period": "2024",
+     "value": "62427065000000"
+    }
+   ],
+   "basis": "CFS",
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "financial_company-05",
+  "kind": "financial_company",
+  "turns": [
+   "미래에셋생명 딱 보게 정리해줘"
+  ],
+  "company": "미래에셋생명",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "-3.92%"
+    }
+   ],
+   "basis": "CFS",
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20260304001680"
+   },
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "-43075299341"
+    },
+    {
+     "metric": "total_liabilities",
+     "period": "2023",
+     "value": "30076512345786"
+    }
+   ],
+   "holder_share": "60.28",
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "financial_company-06",
+  "kind": "financial_company",
+  "turns": [
+   "제주은행"
+  ],
+  "company": "제주은행",
+  "expect": {
+   "route": "overview",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "100"
+    },
+    {
+     "year": 2024,
+     "value": "100"
+    },
+    {
+     "year": 2023,
+     "value": "100"
+    }
+   ],
+   "values": [
+    {
+     "metric": "eps",
+     "period": "2024",
+     "value": "166"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "6373000000"
+    },
+    {
+     "metric": "roe",
+     "period": "2023",
+     "value": "0.95"
+    },
+    {
+     "metric": "total_equity",
+     "period": "2024",
+     "value": "590108000000"
+    }
+   ],
+   "basis": "CFS",
+   "contains": [
+    "해당 없음"
+   ],
+   "absent_metrics": [
+    "revenue",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "cfs_failed-01",
+  "kind": "cfs_failed",
+  "turns": [
+   "에코플라스틱 한눈에 보여줘"
+  ],
+  "company": "에코플라스틱",
+  "expect": {
+   "route": "overview",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "50"
+    },
+    {
+     "year": 2024,
+     "value": "60"
+    },
+    {
+     "year": 2023,
+     "value": "60"
+    }
+   ],
+   "employees": "625",
+   "events": {
+    "total": 5,
+    "latest_rcept_no": "20251224000545"
+   },
+   "holder_share": "31.84",
+   "absent_metrics": [
+    "revenue",
+    "operating_profit",
+    "net_income",
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "cfs_failed-02",
+  "kind": "cfs_failed",
+  "turns": [
+   "AJ네트웍스 요약해줘"
+  ],
+  "company": "AJ네트웍스",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 3,
+    "latest_rcept_no": "20261126000182"
+   },
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "327091110000"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "282563629000"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "+15.84%"
+    }
+   ],
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "cfs_failed-03",
+  "kind": "cfs_failed",
+  "turns": [
+   "펌텍코리아 한눈에 정리해줘"
+  ],
+  "company": "펌텍코리아",
+  "expect": {
+   "route": "overview",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "450"
+    },
+    {
+     "year": 2024,
+     "value": "420"
+    },
+    {
+     "year": 2023,
+     "value": "380"
+    }
+   ],
+   "employees": "665",
+   "events": {
+    "total": 0
+   },
+   "holder_share": "60.01",
+   "absent_metrics": [
+    "revenue",
+    "operating_profit",
+    "net_income",
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "cfs_failed-04",
+  "kind": "cfs_failed",
+  "turns": [
+   "클로봇 어떤 회사야 한눈에 보여줘"
+  ],
+  "company": "클로봇",
+  "expect": {
+   "route": "overview",
+   "employees": "161",
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20260811000472"
+   },
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "21727218901"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "810608689"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "+59.16%"
+    }
+   ],
+   "holder_share": "16.69",
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "cfs_failed-05",
+  "kind": "cfs_failed",
+  "turns": [
+   "글로벌에스엠 요약 좀 해줘"
+  ],
+  "company": "글로벌에스엠",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 0
+   },
+   "absent_metrics": [
+    "revenue",
+    "operating_profit",
+    "net_income",
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "no_data-01",
+  "kind": "no_data",
+  "turns": [
+   "글로벌테크놀로지 한눈에 보여줘"
+  ],
+  "company": "글로벌테크놀로지",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 0
+   },
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "-439296694"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025Q3",
+     "value": "-1159564275"
+    }
+   ],
+   "basis": "OFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "적자 축소"
+    }
+   ],
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "no_data-02",
+  "kind": "no_data",
+  "turns": [
+   "브릴스 요약해줘"
+  ],
+  "company": "브릴스",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 0
+   },
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "746498430"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "5492677462"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "+52.07%"
+    }
+   ],
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "no_data-03",
+  "kind": "no_data",
+  "turns": [
+   "코스모로보틱스 어떤 회사인지 한눈에"
+  ],
+  "company": "코스모로보틱스",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 0
+   },
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "1187054035"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "1886173766"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "text": "적자 확대"
+    }
+   ],
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "no_data-04",
+  "kind": "no_data",
+  "turns": [
+   "매드업"
+  ],
+  "company": "매드업",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 2,
+    "latest_rcept_no": "20261112000145"
+   },
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "18308334799"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025Q3",
+     "value": "12895779722"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "text": "+31.54%"
+    }
+   ],
+   "absent_metrics": [
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "no_data-05",
+  "kind": "no_data",
+  "turns": [
+   "피씨엘 한눈에 정리해줘"
+  ],
+  "company": "피씨엘",
+  "expect": {
+   "route": "overview",
+   "events": {
+    "total": 1,
+    "latest_rcept_no": "20250711000487"
+   },
+   "absent_metrics": [
+    "revenue",
+    "operating_profit",
+    "net_income",
+    "debt_ratio",
+    "current_ratio",
+    "roe",
+    "roa",
+    "eps",
+    "free_cash_flow"
+   ]
+  }
+ },
+ {
+  "id": "capital_impaired-01",
+  "kind": "capital_impaired",
+  "turns": [
+   "STX 한눈에 보여줘"
+  ],
+  "company": "STX",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "text": "적자 축소"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "80.65"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "32890000000"
+    },
+    {
+     "metric": "roa",
+     "period": "2024",
+     "value": "-7.09"
+    }
+   ],
+   "contains": [
+    "계산 불가"
+   ],
+   "absent": [
+    "-1032.60%",
+    "336.58%"
+   ]
+  }
+ },
+ {
+  "id": "capital_impaired-02",
+  "kind": "capital_impaired",
+  "turns": [
+   "다원시스 요약해줘"
+  ],
+  "company": "다원시스",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "text": "적자전환"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "101.93"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "188.01"
+    },
+    {
+     "metric": "eps",
+     "period": "2024",
+     "value": "306"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2024",
+     "value": "-71917289951"
+    }
+   ],
+   "contains": [
+    "계산 불가"
+   ],
+   "absent": [
+    "-219.45%",
+    "38.18%"
+   ]
+  }
+ },
+ {
+  "id": "capital_impaired-03",
+  "kind": "capital_impaired",
+  "turns": [
+   "디에이피 어떤 회사인지 딱 정리해줘"
+  ],
+  "company": "디에이피",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2024",
+     "text": "적자 확대"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "current_ratio",
+     "period": "2023",
+     "value": "72.54"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2023",
+     "value": "249.31"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "-3975683753"
+    }
+   ],
+   "contains": [
+    "계산 불가"
+   ],
+   "absent": [
+    "-2773.99%",
+    "311.85%"
+   ]
+  }
+ },
+ {
+  "id": "short_year-01",
+  "kind": "short_year",
+  "turns": [
+   "삼성에피스홀딩스 한눈에 보여줘"
+  ],
+  "company": "삼성에피스홀딩스",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "85313155522"
+    },
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "3433"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "-110077715174"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "1.11"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "1.44"
+    }
+   ],
+   "basis": "CFS"
+  }
+ },
+ {
+  "id": "short_year-02",
+  "kind": "short_year",
+  "turns": [
+   "한화비전 요약해줘"
+  ],
+  "company": "한화비전",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "42619753835"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2024",
+     "value": "187.93"
+    },
+    {
+     "metric": "debt_ratio",
+     "period": "2025",
+     "value": "108.88"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "2.36"
+    },
+    {
+     "metric": "roe",
+     "period": "2025",
+     "value": "4.92"
+    }
+   ],
+   "basis": "CFS",
+   "absent": [
+    "+263.03%",
+    "+2868.57%",
+    "+1227.39%"
+   ]
+  }
+ },
+ {
+  "id": "short_year-03",
+  "kind": "short_year",
+  "turns": [
+   "HS효성 한눈에 정리"
+  ],
+  "company": "HS효성",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "1409897041305"
+    },
+    {
+     "metric": "current_ratio",
+     "period": "2025",
+     "value": "139.14"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2025",
+     "value": "948302319"
+    }
+   ],
+   "basis": "CFS",
+   "dividend": [
+    {
+     "year": 2025,
+     "value": "1,000"
+    }
+   ],
+   "absent": [
+    "+95.32%",
+    "+117.14%",
+    "+743.13%"
+   ]
+  }
+ },
+ {
+  "id": "short_year-04",
+  "kind": "short_year",
+  "turns": [
+   "OCI 어떤 회사인지 한눈에 보여줘"
+  ],
+  "company": "OCI",
+  "expect": {
+   "route": "overview",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2023",
+     "value": "57451316000"
+    },
+    {
+     "metric": "eps",
+     "period": "2025",
+     "value": "-6994"
+    }
+   ],
+   "basis": "CFS",
+   "changes": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "text": "-99.60%"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "text": "적자전환"
+    }
+   ],
+   "dividend": [
+    {
+     "year": 2024,
+     "value": "2,200"
+    },
+    {
+     "year": 2023,
+     "value": "2,000"
+    }
+   ],
+   "absent": [
+    "+71.88%",
+    "+92.32%",
+    "+71.77%"
+   ]
+  }
+ },
+ {
+  "id": "followup-01",
+  "kind": "followup",
+  "turns": [
+   "대한유화 한눈에 보여줘",
+   "영업이익은?"
+  ],
+  "company": "대한유화",
+  "expect": {
+   "route": "financial",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "52668902480"
+    }
+   ]
+  }
+ },
+ {
+  "id": "followup-02",
+  "kind": "followup",
+  "turns": [
+   "LS네트웍스 요약해줘",
+   "노루페인트는?"
+  ],
+  "company": "노루페인트",
+  "expect": {
+   "route": "overview",
+   "changes": [
+    {
+     "metric": "revenue",
+     "period": "2024",
+     "text": "+1.73%"
+    }
+   ],
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "debt_ratio",
+     "period": "2024",
+     "value": "64.11"
+    },
+    {
+     "metric": "free_cash_flow",
+     "period": "2024",
+     "value": "33930886443"
+    },
+    {
+     "metric": "roa",
+     "period": "2025",
+     "value": "2.38"
+    }
+   ],
+   "employees": "780",
+   "holder_share": "52.15"
+  }
+ },
+ {
+  "id": "followup-03",
+  "kind": "followup",
+  "turns": [
+   "에코프로에이치엔 한눈에 보여줘",
+   "3분기는?"
+  ],
+  "company": "에코프로에이치엔",
+  "expect": {
+   "route": "financial",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "52825807408"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "11347621192"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "12181436102"
+    }
+   ]
+  }
+ },
+ {
+  "id": "followup-04",
+  "kind": "followup",
+  "turns": [
+   "HLB제넥스",
+   "2024년 순이익은?"
+  ],
+  "company": "HLB제넥스",
+  "expect": {
+   "route": "financial",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2024",
+     "value": "-17932729839"
+    }
+   ]
+  }
+ },
+ {
+  "id": "followup-05",
+  "kind": "followup",
+  "turns": [
+   "휴엠앤씨 딱 보게 정리해줘",
+   "텔콘RF제약은?",
+   "3분기는?"
+  ],
+  "company": "텔콘RF제약",
+  "expect": {
+   "route": "financial",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2026Q3",
+     "value": "27538199242"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "-3032752653"
+    },
+    {
+     "metric": "net_income",
+     "period": "2026Q3",
+     "value": "-5768881840"
+    }
+   ]
+  }
+ },
+ {
+  "id": "not_overview-01",
+  "kind": "not_overview",
+  "turns": [
+   "미코랑 SG글로벌 둘 다 한눈에 보여줘"
+  ],
+  "company": "미코",
+  "expect": {
+   "route": "refuse"
+  }
+ },
+ {
+  "id": "not_overview-02",
+  "kind": "not_overview",
+  "turns": [
+   "지어소프트 한눈에 보고 지금 사도 되는지 추천해줘"
+  ],
+  "company": "지어소프트",
+  "expect": {
+   "route": "refuse"
+  }
+ },
+ {
+  "id": "not_overview-03",
+  "kind": "not_overview",
+  "turns": [
+   "현대사료 2026년 3분기 영업이익은?"
+  ],
+  "company": "현대사료",
+  "expect": {
+   "route": "financial",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2026Q3",
+     "value": "-204002353"
+    }
+   ]
+  }
+ },
+ {
+  "id": "not_overview-04",
+  "kind": "not_overview",
+  "turns": [
+   "코어라인소프트 직원 몇 명이야?"
+  ],
+  "company": "코어라인소프트",
+  "expect": {
+   "route": "table",
+   "employees": "99"
+  }
+ },
+ {
+  "id": "not_overview-05",
+  "kind": "not_overview",
+  "turns": [
+   "이삭엔지니어링 종합 분석해줘"
+  ],
+  "company": "이삭엔지니어링",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "not_overview-06",
+  "kind": "not_overview",
+  "turns": [
+   "오가노이드사이언스 핵심 기술이 뭔지 공시에서 찾아줘"
+  ],
+  "company": "오가노이드사이언스",
+  "expect": {
+   "route": "filing"
+  }
+ },
+ {
+  "id": "phrase1-01",
+  "kind": "phrase",
+  "turns": [
+   "영원무역홀딩스 소개 좀 해줘"
+  ],
+  "company": "영원무역홀딩스",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "606455450562"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-02",
+  "kind": "phrase",
+  "turns": [
+   "TJ미디어 총정리"
+  ],
+  "company": "TJ미디어",
+  "expect": {
+   "route": "overview",
+   "employees": "228",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "3288098329"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-03",
+  "kind": "phrase",
+  "turns": [
+   "알파AI 기업 프로필 보여줘"
+  ],
+  "company": "알파AI",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-5724793401"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-6374041154"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-04",
+  "kind": "phrase",
+  "turns": [
+   "HDC 기본 정보 알려줘"
+  ],
+  "company": "HDC",
+  "expect": {
+   "route": "overview",
+   "employees": "13",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "6584797969627"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-05",
+  "kind": "phrase",
+  "turns": [
+   "에스팀 전반적인 현황 좀 보자"
+  ],
+  "company": "에스팀",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "35151802281"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-06",
+  "kind": "phrase",
+  "turns": [
+   "퀀타매트릭스 브리핑해줘"
+  ],
+  "company": "퀀타매트릭스",
+  "expect": {
+   "route": "overview",
+   "employees": "103",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-19460421098"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-07",
+  "kind": "phrase",
+  "turns": [
+   "일진전기에 대해 알려줘"
+  ],
+  "company": "일진전기",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "151226606000"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "2044552052000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-08",
+  "kind": "phrase",
+  "turns": [
+   "와이제이링크 한 장으로 정리해서 보여줄래?"
+  ],
+  "company": "와이제이링크",
+  "expect": {
+   "route": "overview",
+   "employees": "107",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-3472858128"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-09",
+  "kind": "phrase",
+  "turns": [
+   "성우전자 종목 정보 보여줘"
+  ],
+  "company": "성우전자",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "12084961675"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-10",
+  "kind": "phrase",
+  "turns": [
+   "DB하이텍 한눈에 ㄱㄱ"
+  ],
+  "company": "DB하이텍",
+  "expect": {
+   "route": "overview",
+   "employees": "2,221",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "1397233307039"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-11",
+  "kind": "phrase",
+  "turns": [
+   "SK 뭐 하는 회사고 실적은 어떤지 한번에 보여줘"
+  ],
+  "company": "SK",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "1818476000000"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "122703338000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-12",
+  "kind": "phrase",
+  "turns": [
+   "타임X AI 주요 내용만 추려서 보여줘"
+  ],
+  "company": "타임X AI",
+  "expect": {
+   "route": "overview",
+   "employees": "43",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-16938501622"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-13",
+  "kind": "phrase",
+  "turns": [
+   "대원제약 처음 들어보는데 어떤 회사인지 쭉 보여줘"
+  ],
+  "company": "대원제약",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "605434719615"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-14",
+  "kind": "phrase",
+  "turns": [
+   "현대자동차 전체 요약본 줘"
+  ],
+  "company": "현대자동차",
+  "expect": {
+   "route": "overview",
+   "employees": "72,598",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "11467851000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-15",
+  "kind": "phrase",
+  "turns": [
+   "AK홀딩스 대략적으로 훑어줘"
+  ],
+  "company": "AK홀딩스",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "3235721337340"
+    },
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-147853720731"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-16",
+  "kind": "phrase",
+  "turns": [
+   "도이치모터스총정리해줘"
+  ],
+  "company": "도이치모터스",
+  "expect": {
+   "route": "overview",
+   "employees": "1,351",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "2549096896332"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-17",
+  "kind": "phrase",
+  "turns": [
+   "안녕하세요, 경창산업 기업 정보를 한꺼번에 보고 싶습니다"
+  ],
+  "company": "경창산업",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "705339667803"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-18",
+  "kind": "phrase",
+  "turns": [
+   "무림페이퍼 살펴보고 싶어"
+  ],
+  "company": "무림페이퍼",
+  "expect": {
+   "route": "overview",
+   "employees": "447",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-23243968507"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-19",
+  "kind": "phrase",
+  "turns": [
+   "에스티오 회사 전체 그림 좀 보여줘"
+  ],
+  "company": "에스티오",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-1405598807"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-4795958757"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-20",
+  "kind": "phrase",
+  "turns": [
+   "제이씨현시스템 요약 정보 ㅂㅌ"
+  ],
+  "company": "제이씨현시스템",
+  "expect": {
+   "route": "overview",
+   "employees": "74",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "7700344786"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase1-21",
+  "kind": "phrase_other",
+  "turns": [
+   "푸드웰 영업이익이 왜 변했는지 요약해줘"
+  ],
+  "company": "푸드웰",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-22",
+  "kind": "phrase_other",
+  "turns": [
+   "농심 사업 위험 요인만 정리해줘"
+  ],
+  "company": "농심",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-23",
+  "kind": "phrase_other",
+  "turns": [
+   "더코디 배당 정책 요약해줘"
+  ],
+  "company": "더코디",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-24",
+  "kind": "phrase_other",
+  "turns": [
+   "태광산업 2025년 매출액 알려줘"
+  ],
+  "company": "태광산업",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-25",
+  "kind": "phrase_other",
+  "turns": [
+   "엠오티 주요 고객사가 어디인지 정리해줘"
+  ],
+  "company": "엠오티",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-26",
+  "kind": "phrase_other",
+  "turns": [
+   "그린플러스 연구개발 활동 요약해줘"
+  ],
+  "company": "그린플러스",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-27",
+  "kind": "phrase_other",
+  "turns": [
+   "HC보광산업 최대주주가 누구야?"
+  ],
+  "company": "HC보광산업",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-28",
+  "kind": "phrase_other",
+  "turns": [
+   "롯데렌탈 최근 3년 매출 추이 보여줘"
+  ],
+  "company": "롯데렌탈",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-29",
+  "kind": "phrase_other",
+  "turns": [
+   "에이비온 부채비율 한눈에 보여줘"
+  ],
+  "company": "에이비온",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase1-30",
+  "kind": "phrase_other",
+  "turns": [
+   "현대힘스 원재료 가격 변동 내용 정리해줘"
+  ],
+  "company": "현대힘스",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-01",
+  "kind": "phrase",
+  "turns": [
+   "샘표식품 좀 알아보려는데 정리된 거 있어?"
+  ],
+  "company": "샘표식품",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "24475787476"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-02",
+  "kind": "phrase",
+  "turns": [
+   "SJG세종 관련 자료 다 모아서 보여줘"
+  ],
+  "company": "SJG세종",
+  "expect": {
+   "route": "overview",
+   "employees": "617",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "85395320763"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-03",
+  "kind": "phrase",
+  "turns": [
+   "삼보모터스 어떤 기업이야?"
+  ],
+  "company": "삼보모터스",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "61729555951"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "1684582152379"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-04",
+  "kind": "phrase",
+  "turns": [
+   "SK디스커버리 뭐하는 데야"
+  ],
+  "company": "SK디스커버리",
+  "expect": {
+   "route": "overview",
+   "employees": "65",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "10164013989611"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-05",
+  "kind": "phrase",
+  "turns": [
+   "한울앤제주 궁금해"
+  ],
+  "company": "한울앤제주",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-4900577215"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-06",
+  "kind": "phrase",
+  "turns": [
+   "한국토지신탁 기업 분석 말고 그냥 현황만 쭉 보여줘"
+  ],
+  "company": "한국토지신탁",
+  "expect": {
+   "route": "overview",
+   "employees": "258",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "19428046138"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-07",
+  "kind": "phrase",
+  "turns": [
+   "한진 실적이랑 재무랑 배당 같은 거 한꺼번에 알려줘"
+  ],
+  "company": "한진",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "112195809190"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "984901814"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-08",
+  "kind": "phrase",
+  "turns": [
+   "금호타이어 정보 좀"
+  ],
+  "company": "금호타이어",
+  "expect": {
+   "route": "overview",
+   "employees": "5,463",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "575859298284"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-09",
+  "kind": "phrase",
+  "turns": [
+   "제이에스코퍼레이션 알려줘"
+  ],
+  "company": "제이에스코퍼레이션",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "85754295315"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-10",
+  "kind": "phrase",
+  "turns": [
+   "브레인즈컴퍼니 상황이 어떤지 숫자 위주로 보여줘"
+  ],
+  "company": "브레인즈컴퍼니",
+  "expect": {
+   "route": "overview",
+   "employees": "116",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "25086446300"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-11",
+  "kind": "phrase",
+  "turns": [
+   "한화오션 데이터 한번에 볼 수 있어?"
+  ],
+  "company": "한화오션",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "1245921538208"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "12783512278323"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-12",
+  "kind": "phrase",
+  "turns": [
+   "티앤알바이오팹 면접 보는데 회사 정보 정리해줘"
+  ],
+  "company": "티앤알바이오팹",
+  "expect": {
+   "route": "overview",
+   "employees": "82",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-31951045100"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-13",
+  "kind": "phrase",
+  "turns": [
+   "동일기연 간략하게 보여줘"
+  ],
+  "company": "동일기연",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "6539782517"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-14",
+  "kind": "phrase",
+  "turns": [
+   "일동홀딩스 기업 현황"
+  ],
+  "company": "일동홀딩스",
+  "expect": {
+   "route": "overview",
+   "employees": "84",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "14925169646"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-15",
+  "kind": "phrase",
+  "turns": [
+   "레이 리포트처럼 정리해줘"
+  ],
+  "company": "레이",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "-9787646631"
+    },
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "111322950252"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-16",
+  "kind": "phrase",
+  "turns": [
+   "아이티센피엔에스 공부하려고 하는데 기본적인 것부터 보여줘"
+  ],
+  "company": "아이티센피엔에스",
+  "expect": {
+   "route": "overview",
+   "employees": "83",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "269551291750"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-17",
+  "kind": "phrase",
+  "turns": [
+   "노타 보여줘"
+  ],
+  "company": "노타",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "-16629628581"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-18",
+  "kind": "phrase",
+  "turns": [
+   "디와이 회사 정보 부탁드립니다"
+  ],
+  "company": "디와이",
+  "expect": {
+   "route": "overview",
+   "employees": "64",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "30018364162"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-19",
+  "kind": "phrase",
+  "turns": [
+   "남화토건 재무랑 사업 내용 같이 정리해줘"
+  ],
+  "company": "남화토건",
+  "expect": {
+   "route": "overview",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "revenue",
+     "period": "2025",
+     "value": "72692437385"
+    },
+    {
+     "metric": "net_income",
+     "period": "2025",
+     "value": "11032098286"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-20",
+  "kind": "phrase",
+  "turns": [
+   "스톰테크 어떤 곳인지 간단하게 설명해줘"
+  ],
+  "company": "스톰테크",
+  "expect": {
+   "route": "overview",
+   "employees": "189",
+   "basis": "CFS",
+   "values": [
+    {
+     "metric": "operating_profit",
+     "period": "2025",
+     "value": "11939381803"
+    }
+   ]
+  }
+ },
+ {
+  "id": "phrase2-21",
+  "kind": "phrase_other",
+  "turns": [
+   "앤디포스 작년 영업이익률 얼마야"
+  ],
+  "company": "앤디포스",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-22",
+  "kind": "phrase_other",
+  "turns": [
+   "SK이노베이션 신사업 뭐 준비하는지 알려줘"
+  ],
+  "company": "SK이노베이션",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-23",
+  "kind": "phrase_other",
+  "turns": [
+   "엔피케이 유상증자한 적 있어?"
+  ],
+  "company": "엔피케이",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-24",
+  "kind": "phrase_other",
+  "turns": [
+   "우성 소송 걸린 거 있는지 보여줘"
+  ],
+  "company": "우성",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-25",
+  "kind": "phrase_other",
+  "turns": [
+   "피에스케이 공장이 어디 있는지 알려줘"
+  ],
+  "company": "피에스케이",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-26",
+  "kind": "phrase_other",
+  "turns": [
+   "SM C&C 현금흐름만 간단하게 보여줘"
+  ],
+  "company": "SM C&C",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-27",
+  "kind": "phrase_other",
+  "turns": [
+   "인성정보 직원 평균 연봉 알려줘"
+  ],
+  "company": "인성정보",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-28",
+  "kind": "phrase_other",
+  "turns": [
+   "롯데이노베이트 매출이 어느 사업에서 나오는지 보여줘"
+  ],
+  "company": "롯데이노베이트",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-29",
+  "kind": "phrase_other",
+  "turns": [
+   "대덕전자 3분기 순이익 작년이랑 비교해줘"
+  ],
+  "company": "대덕전자",
+  "expect": {
+   "route": "not_overview"
+  }
+ },
+ {
+  "id": "phrase2-30",
+  "kind": "phrase_other",
+  "turns": [
+   "한온시스템 경쟁사가 어디라고 써 있어?"
+  ],
+  "company": "한온시스템",
+  "expect": {
+   "route": "not_overview"
+  }
+ }
+]

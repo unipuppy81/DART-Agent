@@ -63,20 +63,3 @@ def test_injection_keeps_existing_html_and_is_idempotent():
     assert 'id="dart-catalog"' in result
     assert 'api/v1/company-catalog' in result
     assert inject_catalog(result) == result
-
-
-def test_installer_safe_repeated(tmp_path):
-    from importlib.util import spec_from_file_location, module_from_spec
-    from pathlib import Path
-    source = Path(__file__).resolve().parents[2] / 'tools' / 'install_company_catalog.py'
-    spec = spec_from_file_location('install_company_catalog', source)
-    module = module_from_spec(spec)
-    spec.loader.exec_module(module)
-    f = tmp_path / 'apps' / 'api' / 'financial_app.py'
-    f.parent.mkdir(parents=True)
-    original = 'from fastapi import FastAPI\napp = FastAPI()\n_PAGE="<body></body>"\n'
-    f.write_text(original, encoding='utf-8')
-    assert '완료' in module.install(tmp_path)
-    assert '이미 설치' in module.install(tmp_path)
-    assert f.read_text(encoding='utf-8').count(module.MARKER) == 1
-    assert f.with_suffix('.py.bak_company_catalog').read_text(encoding='utf-8') == original

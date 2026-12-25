@@ -63,6 +63,18 @@ def _load_policy(path: Path) -> dict[str, Any]:
     return policy
 
 
+CONFIRMED_NAMES_PATH = Path("configs/listing_confirmed_names.json")
+
+
+def _confirmed_names(path: Path) -> frozenset[tuple[str, str]]:
+    """법인등록번호까지 같아 동일 회사로 확인한 목록"""
+
+    if not path.is_file():
+        return frozenset()
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return frozenset((row["corp_code"], row["stock_code"]) for row in rows)
+
+
 def select(
     data_dir: Path,
     base_date: str,
@@ -82,6 +94,7 @@ def select(
         rows, previous, base_date,
         include_provisional=include_provisional,
         policy_version=policy["policy_version"],
+        confirmed_names=_confirmed_names(CONFIRMED_NAMES_PATH),
     )
     output = data_dir / "manifests" / "listings" / base_date / "selection"
     write_csv(output / "type_candidate_details.csv", TYPE_DETAIL_COLUMNS, details)

@@ -49,7 +49,7 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def local_snapshot(data_dir: Path, as_of: str, year: int) -> tuple[dict[tuple[str, str], tuple[str, str]], Counter[str], int, dict[str, dict[str, str]]]:
+def local_snapshot(data_dir: Path, as_of: str, year: int, report_code: str = REPORT_CODE) -> tuple[dict[tuple[str, str], tuple[str, str]], Counter[str], int, dict[str, dict[str, str]]]:
     """선정된 전 기업의 검증 보고서 상태/해시/지표 건수를 확인."""
     companies = load_collection_queue(data_dir, as_of)
     snapshot: dict[tuple[str, str], tuple[str, str]] = {}
@@ -63,10 +63,10 @@ def local_snapshot(data_dir: Path, as_of: str, year: int) -> tuple[dict[tuple[st
         lookup[stock_code] = company
         for basis in BASES:
             path = (data_dir / "manifests" / "financial_validation" / str(year)
-                    / REPORT_CODE / company["corp_code"] / f"{basis}.json")
+                    / report_code / company["corp_code"] / f"{basis}.json")
             report = _read_json(path)
             for field, expected in (("corp_code", company["corp_code"]),
-                                    ("bsns_year", year), ("reprt_code", REPORT_CODE),
+                                    ("bsns_year", year), ("reprt_code", report_code),
                                     ("fs_div", basis)):
                 if report.get(field) != expected:
                     raise VerificationError(f"{path}: {field} 불일치")
@@ -99,25 +99,27 @@ def compare_snapshot(local: dict[tuple[str, str], tuple[str, str]],
 def compare_metric_rows(csv_rows: list[dict[str, str]],
                         db_rows: list[dict[str, Any]], *, label: str) -> None:
     """통화/금액/출처 행 해시 포함, 양방향 CSV↔DB 일치 검증."""
-    expected: dict[str, dict[str, str]] = {}
-    actual: dict[str, dict[str, Any]] = {}
+    expected: dict[tuple[str, str], dict[str, str]] = {}
+    actual: dict[tuple[str, str], dict[str, Any]] = {}
     for row in csv_rows:
         code = row.get("metric_code", "")
-        if not code or code in expected:
+        key = (code, row.get("period_basis", ""))
+        if not code or key in expected:
             raise VerificationError(f"{label}: CSV 지표 중복/누락 {code}")
-        expected[code] = row
+        expected[key] = row
     for row in db_rows:
         code = row.get("metric_code", "")
-        if not code or code in actual:
+        key = (code, row.get("period_basis", ""))
+        if not code or key in actual:
             raise VerificationError(f"{label}: DB 지표 중복/누락 {code}")
-        actual[code] = row
+        actual[key] = row
     if set(expected) != set(actual):
         raise VerificationError(
             f"{label}: 지표 목록 불일치: CSV만 {sorted(set(expected)-set(actual))}, "
             f"DB만 {sorted(set(actual)-set(expected))}"
         )
-    for code, row in expected.items():
-        target = actual[code]
+    for key, row in expected.items():
+        code, target = key[0], actual[key]
         for field in COMPARE_FIELDS:
             if row.get(field, "") != str(target.get(field) or ""):
                 raise VerificationError(f"{label}/{code}: {field} 값 불일치")
@@ -142,11 +144,11 @@ def _count(connection: Any, sql: str, args: tuple[Any, ...]) -> int:
 
 
 def verify(connection: Any, data_dir: Path, as_of: str, year: int,
-           stock_codes: list[str]) -> None:
+           stock_codes: list[str], report_code: str = REPORT_CODE) -> None:
     """읽기 전용으로 상태 스냅샷, 조회 격리, 대표기업 CSV 일치 검사."""
-    local, statuses, expected_metrics, companies = local_snapshot(data_dir, as_of, year)
+    local, statuses, expected_metrics, companies = local_snapshot(data_dir, as_of, year, report_code)
     base = datetime.strptime(as_of, "%Y%m%d").date()
-    scope = (base, year, REPORT_CODE)
+    scope = (base, year, report_code)
     rows = _get_rows(connection, """
         SELECT corp_code, fs_div, status, validation_sha256
         FROM dart.financial_quality
@@ -223,9 +225,9 @@ def verify(connection: Any, data_dir: Path, as_of: str, year: int,
             if status != "pass":
                 raise VerificationError(f"{label}: 상태가 pass가 아님 ({status})")
             csv_path = (data_dir / "curated" / "standardized_financials" / str(year)
-                        / REPORT_CODE / corp_code / f"{basis}.csv")
+                        / report_code / corp_code / f"{basis}.csv")
             validation_path = (data_dir / "manifests" / "financial_validation" / str(year)
-                               / REPORT_CODE / corp_code / f"{basis}.json")
+                               / report_code / corp_code / f"{basis}.json")
             digest = _read_json(validation_path).get("standardized_csv_sha256")
             if not csv_path.is_file() or _sha256(csv_path) != digest:
                 raise VerificationError(f"{label}: 표준 CSV 해시 불일치")
@@ -240,7 +242,9 @@ def verify(connection: Any, data_dir: Path, as_of: str, year: int,
                   AND corp_code = %s AND fs_div = %s
             """, (*scope, corp_code, basis))
             compare_metric_rows(csv_rows, db_rows, label=label)
-            values = {row["metric_code"]: Decimal(str(row["amount"])) for row in db_rows}
+            # 분기 손익은 누적 금액을 표시
+            values = {row["metric_code"]: Decimal(str(row["amount"])) for row in db_rows
+                      if row["period_basis"] != "quarter"}
             revenue = f"{int(values['revenue']):,}원" if "revenue" in values else "미제공"
             op = f"{int(values['operating_profit']):,}원" if "operating_profit" in values else "미제공"
             print(f"[PASS] {label}: {len(db_rows)}개 지표 CSV=DB 일치")
@@ -253,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="DART 재무지표 PostgreSQL 적재/조회 검증(읽기 전용)")
     parser.add_argument("--as-of", required=True, help="상장기업 기준일 YYYYMMDD")
     parser.add_argument("--year", required=True, type=int, help="사업연도")
+    parser.add_argument("--report-code", default=REPORT_CODE, choices=("11011", "11014"))
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--stock-codes", nargs="+", default=["005930", "000660"],
                         help="CSV와 직접 대조할 종목코드 (기본 삼성전자, SK하이닉스)")
@@ -269,7 +274,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     try:
         with psycopg.connect(dsn, autocommit=True, options="-c default_transaction_read_only=on") as connection:
-            verify(connection, args.data_dir, args.as_of, args.year, args.stock_codes)
+            verify(connection, args.data_dir, args.as_of, args.year, args.stock_codes,
+                   args.report_code)
     except (VerificationError, OSError, ValueError, psycopg.Error) as exc:
         print(f"[FAIL] PostgreSQL 검증 실패: {exc}", file=sys.stderr)
         return 1

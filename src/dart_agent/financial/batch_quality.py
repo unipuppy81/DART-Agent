@@ -11,20 +11,17 @@ from typing import Any
 
 from dart_agent.core.hashing import sha256
 from dart_agent.financial.account_mapping import MAPPING_VERSION
-from dart_agent.financial.standardization import STANDARD_COLUMNS, standardize_annual_financials
+from dart_agent.financial.standardization import (
+    STANDARD_COLUMNS,
+    SUPPORTED_REPORTS,
+    standardize_annual_financials,
+)
 from dart_agent.financial.validation import validate_annual_financials
 from dart_agent.processing.full_financials import normalize_full_financials
-from dart_agent.storage.files import write_csv, write_json
+from dart_agent.storage.files import read_csv, write_csv, write_json
 
 
 PIPELINE_VERSION = "1"
-
-
-def _read_csv(path: Path) -> list[dict[str, str]]:
-    """CSV 행 조회"""
-
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
 
 
 def _read_json(path: Path) -> dict[str, Any] | None:
@@ -104,8 +101,8 @@ def process_financial_quality(data_dir: Path, company: dict[str, str],
                               year: int, report_code: str, basis: str) -> dict[str, Any]:
     """수집 완료 재무제표의 표준화·검증 및 결과 게시"""
 
-    if report_code != "11011":
-        raise ValueError("표준화·정합성 검증은 연간 사업보고서(11011)만 지원")
+    if report_code not in SUPPORTED_REPORTS:
+        raise ValueError("표준화·정합성 검증은 사업보고서(11011)·3분기보고서(11014)만 지원")
     paths = _paths(data_dir, company, year, report_code, basis)
     source = _read_json(paths["source_manifest"])
     if not source or source.get("status") not in ("ok", "no_data"):
@@ -140,7 +137,7 @@ def process_financial_quality(data_dir: Path, company: dict[str, str],
     if not paths["full"].is_file():
         raise FileNotFoundError(f"전체 재무제표 CSV 없음: {paths['full']}")
     source_csv_sha256 = sha256(paths["full"].read_bytes())
-    rows = _read_csv(paths["full"])
+    rows = read_csv(paths["full"])
     try:
         raw_payload = json.loads(raw_bytes)
     except (ValueError, UnicodeDecodeError) as exc:
@@ -193,7 +190,7 @@ def process_quality_batch(
     touched: set[str] = set()
     previews: list[dict[str, str]] = []
 
-    if report_code != "11011":
+    if report_code not in SUPPORTED_REPORTS:
         return {"status": "unsupported_report", "counts": {"unsupported_report": len(tasks)},
                 "touched_companies": 0, "preview": []}
 

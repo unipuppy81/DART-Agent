@@ -21,11 +21,16 @@ MAX_SENTENCES = 7
 TERM_BONUS = 0.05
 SHARE_SMOOTHING = 3
 _ABOUT = re.compile(r"(?:당사|회사|연결실체|지배기업)(?:는|의)[^.]*(?:영위|전문|주요\s*(?:사업|제품)|주력|설립)")
+# '당사는 ~ 사업을 영위', '주요 제품은 ~'처럼 하는 일을 밝힌 문장
+_STATES = re.compile(r"(?:당사|회사|연결실체|지배기업)(?:는|의)[^.]*(?:영위|주요\s*(?:사업|제품)|주력|주된|주\s*목적|주\s*사업|전문)|"
+                     r"(?:전문\s*(?:기업|회사|업체)|업체|기업|회사|소재사|제조사)(?:입니다|로서|로써|이며)")
 # 글자 수로 잘려 낱말 중간에서 시작하는 문장
 _CUT = re.compile(r"[a-z)\],.]|(?:니다|습니다|은|는|을|를|의|에)[\s.]")
 OWN_BUSINESS = re.compile(
     r"당사|회사는|회사의|연결회사|연결실체|종속회사|사업부문|영위|주력|주요\s*(?:제품|사업|서비스|매출)|"
     r"(?:생산|제조|판매|공급|개발|서비스)(?:하고|하여|하는|합니다|ㆍ|·|,)")
+# 결합할 순위의 깊이
+RANK_DEPTH = 240
 RRF_K = 10
 _SCHEMA = """CREATE TABLE IF NOT EXISTS profiles (
     chunk_id TEXT PRIMARY KEY, corp_code TEXT, corp_name TEXT, stock_code TEXT, year INTEGER,
@@ -52,6 +57,8 @@ class Candidate:
     sentences: tuple[str, ...]
     matches: tuple[bool, ...]
     mentions: int
+    # 자기 사업이라고 밝힌 문장에 주제가 나오는지 여부
+    stated: bool = False
 
 
 def is_profile_section(section_path: str) -> bool:
@@ -126,7 +133,8 @@ class CompanyIndex:
         for i, profile in enumerate(self.profiles):
             self._by_company.setdefault(profile.corp_code, []).append(i)
 
-    def search(self, theme: str, *, keywords: tuple[str, ...] = (), limit: int = 20) -> list[Candidate]:
+    def search(self, theme: str, *, keywords: tuple[str, ...] = (), limit: int = 20,
+               names: re.Pattern[str] | None = None) -> list[Candidate]:
         """뜻이 가까운 순위와 자기 사업으로 언급한 횟수·비중 순위를 결합."""
         embedder = Embedder(SEARCH_MODEL, self._cache_path)
         try:
@@ -136,13 +144,17 @@ class CompanyIndex:
         mentioned = self._matcher(theme, keywords)
         best: dict[str, tuple[float, int]] = {}
         mentions: dict[str, int] = {}
+        stated: set[str] = set()
         for i, (profile, vector) in enumerate(zip(self.profiles, self._vectors)):
             score = _dot(query, vector)
             if mentioned(profile.text):
                 score += TERM_BONUS
-                own = sum(mentioned(s) and bool(OWN_BUSINESS.search(s)) for s in split_sentences(profile.text))
+                own = [s for s in split_sentences(profile.text) if mentioned(s)
+                       and (OWN_BUSINESS.search(s) or profile.corp_name in s)]
                 if own:
-                    mentions[profile.corp_code] = mentions.get(profile.corp_code, 0) + own
+                    mentions[profile.corp_code] = mentions.get(profile.corp_code, 0) + len(own)
+                    if any(_STATES.search(s) for s in own):
+                        stated.add(profile.corp_code)
             if profile.corp_code not in best or score > best[profile.corp_code][0]:
                 best[profile.corp_code] = (score, i)
         # 설명이 짧은 회사도 드러나도록 문단 수 대비 언급 비중을 함께 사용
@@ -153,16 +165,27 @@ class CompanyIndex:
                     sorted(share, key=lambda code: (-share[code], code)))
         fused: dict[str, float] = {}
         for ranking in rankings:
-            for rank, code in enumerate(ranking[:limit * 2], 1):
+            for rank, code in enumerate(ranking[:RANK_DEPTH], 1):
                 fused[code] = fused.get(code, 0.0) + 1 / (RRF_K + rank)
         ordered = sorted(fused, key=lambda code: (-fused[code], code))[:limit]
-        return [self._candidate(self.profiles[best[code][1]], mentions.get(code, 0), mentioned)
+        # 순위 밖이라도 자기 사업으로 밝힌 회사는 뒤에 붙임
+        ordered += [code for code in rankings[1] if code in stated and code not in set(ordered)]
+        # 업종이 이름에 드러나는 회사는 순위와 관계없이 포함
+        if names:
+            chosen = set(ordered)
+            ordered += [p.corp_code for p in {p.corp_code: p for p in self.profiles}.values()
+                        if names.search(p.corp_name) and p.corp_code not in chosen]
+        return [self._candidate(self.profiles[best[code][1]], mentions.get(code, 0), mentioned, code in stated)
                 for code in ordered]
 
     def _matcher(self, theme: str, keywords: tuple[str, ...]) -> Callable[[str], bool]:
         """주제 낱말이 모두 있거나 비슷한말이 있는 글인지 검사."""
         words = theme_terms(theme)
         similar = [k.replace(" ", "") for k in keywords]
+        # '친환경유기농'의 경유처럼 짧은 낱말과 영문은 다른 낱말 안에서 세지 않음
+        short = [k for k in similar if len(k) <= 2 or k.isascii()]
+        bounded = re.compile("|".join(rf"(?<![가-힣A-Za-z0-9]){re.escape(k)}(?![A-Za-z])" for k in short)) if short else None
+        long = [k for k in similar if k not in short]
         # '조선내화'처럼 회사명에 든 주제어는 언급으로 세지 않음
         names = sorted((n for n in {p.corp_name for p in self.profiles}
                         if any(w in n for w in (*words, *similar))), key=len, reverse=True)
@@ -172,20 +195,24 @@ class CompanyIndex:
             plain = masked.sub(" ", text) if masked else text
             if words and all(w in plain for w in words):
                 return True
+            if bounded and bounded.search(plain):
+                return True
             compact = plain.replace(" ", "")
-            return any(k in compact for k in similar)
+            return any(k in compact for k in long)
 
         return mentioned
 
-    def _candidate(self, profile: Profile, mentions: int, mentioned: Callable[[str], bool]) -> Candidate:
+    def _candidate(self, profile: Profile, mentions: int, mentioned: Callable[[str], bool],
+                   stated: bool = False) -> Candidate:
         """회사 소개 문장과 주제가 나오는 자기 사업 문장."""
         pool = [s.strip() for i in self._by_company[profile.corp_code]
                 for s in split_sentences(self.profiles[i].text)
                 if len(s.strip()) >= 15 and not _CUT.match(s.strip())]
         about = [s for s in pool if _ABOUT.search(s)][:2]
-        rated = sorted(pool, key=lambda s: -(2 * mentioned(s) + bool(OWN_BUSINESS.search(s))))
+        rated = sorted(pool, key=lambda s: -(2 * mentioned(s) + bool(OWN_BUSINESS.search(s))
+                                             + (mentioned(s) and bool(_STATES.search(s)))))
         sentences = tuple(dict.fromkeys([*about, *rated[:MAX_SENTENCES]]))[:MAX_SENTENCES]
-        return Candidate(profile, sentences, tuple(mentioned(s) for s in sentences), mentions)
+        return Candidate(profile, sentences, tuple(mentioned(s) for s in sentences), mentions, stated)
 
 
 _GENERIC = frozenset({"만드는", "파는", "하는", "제조", "제조하는", "판매하는", "생산하는", "운영하는",

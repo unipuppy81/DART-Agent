@@ -1,4 +1,4 @@
--- 연간 재무데이터 품질 상태와 게시 허용 범위 분리
+-- 재무데이터 품질 상태와 게시 허용 범위 분리
 CREATE SCHEMA IF NOT EXISTS dart;
 
 CREATE TABLE IF NOT EXISTS dart.financial_quality (
@@ -35,18 +35,40 @@ CREATE TABLE IF NOT EXISTS dart.financial_metrics (
     metric_name TEXT NOT NULL,
     amount NUMERIC(40, 0) NOT NULL,
     currency VARCHAR(3) NOT NULL CHECK (currency = 'KRW'),
-    period_basis TEXT NOT NULL CHECK (period_basis = 'annual'),
+    period_basis TEXT NOT NULL CONSTRAINT financial_metrics_period_basis_check
+      CHECK (period_basis IN ('annual', 'quarter', 'cumulative', 'period_end')),
     rcept_no VARCHAR(14) NOT NULL,
     sj_div VARCHAR(3) NOT NULL,
     account_id TEXT NOT NULL,
     account_nm TEXT NOT NULL,
     row_sha256 CHAR(64) NOT NULL,
     source_sha256 CHAR(64) NOT NULL,
-    PRIMARY KEY (as_of_date, bsns_year, reprt_code, corp_code, fs_div, metric_code),
+    PRIMARY KEY (as_of_date, bsns_year, reprt_code, corp_code, fs_div, metric_code, period_basis),
+    CONSTRAINT financial_metrics_report_period_check
+      CHECK ((reprt_code = '11011') = (period_basis = 'annual')),
     FOREIGN KEY (as_of_date, bsns_year, reprt_code, corp_code, fs_div)
       REFERENCES dart.financial_quality (as_of_date, bsns_year, reprt_code, corp_code, fs_div)
       ON DELETE CASCADE
 );
+
+-- 연간 전용으로 만들어진 기존 테이블의 제약 전환
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'dart.financial_metrics'::regclass
+          AND conname = 'financial_metrics_report_period_check'
+    ) THEN
+        ALTER TABLE dart.financial_metrics
+            DROP CONSTRAINT financial_metrics_period_basis_check,
+            DROP CONSTRAINT financial_metrics_pkey,
+            ADD CONSTRAINT financial_metrics_period_basis_check
+              CHECK (period_basis IN ('annual', 'quarter', 'cumulative', 'period_end')),
+            ADD CONSTRAINT financial_metrics_report_period_check
+              CHECK ((reprt_code = '11011') = (period_basis = 'annual')),
+            ADD PRIMARY KEY (as_of_date, bsns_year, reprt_code, corp_code, fs_div, metric_code, period_basis);
+    END IF;
+END $$;
 
 -- 경고 승인은 검증 보고서 해시와 연결하여 보고서 갱신 시 자동 무효화
 CREATE TABLE IF NOT EXISTS dart.financial_warning_approval (

@@ -164,3 +164,39 @@ class DartClient:
         if status == "000" and not isinstance(payload.get("list"), list):
             raise DartAPIError("정상 응답에 전체 재무제표 목록이 없습니다.")
         return DartResponse(payload=payload, raw_bytes=content)
+
+    def _get_list(self, endpoint: str, params: dict[str, str]) -> dict[str, Any]:
+        """목록형 응답 조회. 자료 없음(013)은 빈 목록"""
+
+        try:
+            payload = json.loads(self._get(endpoint, params))
+        except (ValueError, UnicodeDecodeError):
+            raise DartAPIError(f"OpenDART 응답 JSON을 파싱할 수 없습니다. 엔드포인트: {endpoint}") from None
+        if not isinstance(payload, dict):
+            raise DartAPIError("OpenDART 응답이 JSON 객체가 아닙니다.")
+        status = str(payload.get("status", "알 수 없음"))
+        if status == "013":
+            return {"list": []}
+        self._raise_status(status, str(payload.get("message", "설명 없음")))
+        if not isinstance(payload.get("list"), list):
+            raise DartAPIError("정상 응답에 목록이 없습니다.")
+        return payload
+
+    def get_filing_list(self, start: str, end: str, filing_type: str, market: str, page: int) -> dict[str, Any]:
+        """기간·공시유형·시장별 공시 목록 한 쪽"""
+
+        return self._get_list("list.json", {"bgn_de": start, "end_de": end, "pblntf_ty": filing_type,
+                                            "corp_cls": market, "page_no": str(page), "page_count": "100"})
+
+    def get_document(self, receipt_no: str) -> bytes:
+        """공시 원문 ZIP"""
+
+        content = self._get("document.xml", {"rcept_no": receipt_no})
+        if not zipfile.is_zipfile(io.BytesIO(content)):
+            raise DartAPIError(f"공시 원문을 받지 못했습니다. 접수번호: {receipt_no}")
+        return content
+
+    def get_event_details(self, endpoint: str, corp_code: str, start: str, end: str) -> dict[str, Any]:
+        """주요사항보고서 한 종류의 상세. 기간은 최초접수일 기준"""
+
+        return self._get_list(f"{endpoint}.json", {"corp_code": corp_code, "bgn_de": start, "end_de": end})

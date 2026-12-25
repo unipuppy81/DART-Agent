@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
-import json
 from pathlib import Path
 
-from dart_agent.disclosures.filing_rag import save_index
 
 
 def load_batch():

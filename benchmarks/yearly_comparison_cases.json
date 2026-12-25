@@ -1,0 +1,1127 @@
+[
+ {
+  "id": "yearly-001",
+  "category": "numeric",
+  "question": "파인테크닉스 2024년 매출액은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00755739",
+    "metric": "revenue",
+    "value": "57768466076",
+    "rcept_no": "20260327001240",
+    "values": {
+     "2024": "57768466076"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-002",
+  "category": "numeric",
+  "question": "디와이피엔에프 2023년 영업이익 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00602136",
+    "metric": "operating_profit",
+    "value": "8325039533",
+    "rcept_no": "20260323001743",
+    "values": {
+     "2023": "8325039533"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-003",
+  "category": "numeric",
+  "question": "클리오 작년보다 당기순이익이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00957735",
+    "metric": "net_income",
+    "value": "13222646363",
+    "rcept_no": "20260323001466",
+    "values": {
+     "2024": "27155971328",
+     "2025": "13222646363"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-004",
+  "category": "numeric",
+  "question": "나노신소재 최근 3년 자산총계 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00439965",
+    "metric": "total_assets",
+    "value": "455376186202",
+    "rcept_no": "20260320001026",
+    "values": {
+     "2023": "430041532929",
+     "2024": "442216673054",
+     "2025": "455376186202"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-005",
+  "category": "numeric",
+  "question": "고바이오랩 2024년 부채총계은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01399071",
+    "metric": "total_liabilities",
+    "value": "46618414365",
+    "rcept_no": "20260319000024",
+    "values": {
+     "2024": "46618414365"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-006",
+  "category": "numeric",
+  "question": "대원 2023년 자본총계 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00111838",
+    "metric": "total_equity",
+    "value": "299536869081",
+    "rcept_no": "20260319001150",
+    "values": {
+     "2023": "299536869081"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-007",
+  "category": "numeric",
+  "question": "금양 작년보다 영업활동현금흐름이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00106119",
+    "metric": "operating_cash_flow",
+    "value": "-43201410312",
+    "rcept_no": "20260608000226",
+    "values": {
+     "2024": "-20344818738",
+     "2025": "-43201410312"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-008",
+  "category": "numeric",
+  "question": "액스비스 최근 3년 투자활동현금흐름 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01554508",
+    "metric": "investing_cash_flow",
+    "value": "-7161452694",
+    "rcept_no": "20260318000683",
+    "values": {
+     "2023": "-11279260401",
+     "2024": "-852518399",
+     "2025": "-7161452694"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-009",
+  "category": "numeric",
+  "question": "플라즈맵 2024년 재무활동현금흐름은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01575839",
+    "metric": "financing_cash_flow",
+    "value": "8010000861",
+    "rcept_no": "20260319000954",
+    "values": {
+     "2024": "8010000861"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-010",
+  "category": "numeric",
+  "question": "농심홀딩스 2023년 영업이익률 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00459871",
+    "metric": "operating_margin",
+    "value": "9.786900664056804073919274618",
+    "rcept_no": "20261116001583",
+    "values": {
+     "2023": "9.786900664056804073919274618"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-011",
+  "category": "numeric",
+  "question": "빅솔론 작년보다 순이익률이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00478900",
+    "metric": "net_margin",
+    "value": "13.72610620375027136801194281",
+    "rcept_no": "20260703000506",
+    "values": {
+     "2024": "11.70440690121399076870964039",
+     "2025": "13.72610620375027136801194281"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-012",
+  "category": "numeric",
+  "question": "스튜디오미르 최근 3년 매출액 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01139965",
+    "metric": "revenue",
+    "value": "16391297221",
+    "rcept_no": "20260330001828",
+    "values": {
+     "2023": "23161814202",
+     "2024": "17570718243",
+     "2025": "16391297221"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-013",
+  "category": "numeric",
+  "question": "ES큐브 2024년 영업이익은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00175623",
+    "metric": "operating_profit",
+    "value": "-3743000293",
+    "rcept_no": "20260701000629",
+    "values": {
+     "2024": "-3743000293"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-014",
+  "category": "numeric",
+  "question": "NICE 2023년 당기순이익 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00158316",
+    "metric": "net_income",
+    "value": "19000281399",
+    "rcept_no": "20260323000907",
+    "values": {
+     "2023": "19000281399"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-015",
+  "category": "numeric",
+  "question": "누보 작년보다 자산총계이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01394669",
+    "metric": "total_assets",
+    "value": "84952926772",
+    "rcept_no": "20260320000512",
+    "values": {
+     "2024": "78743060575",
+     "2025": "84952926772"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-016",
+  "category": "numeric",
+  "question": "티에스이 최근 3년 부채총계 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00372226",
+    "metric": "total_liabilities",
+    "value": "143461680793",
+    "rcept_no": "20260318000738",
+    "values": {
+     "2023": "95297803409",
+     "2024": "119709051858",
+     "2025": "143461680793"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-017",
+  "category": "numeric",
+  "question": "포니링크 2024년 자본총계은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00392691",
+    "metric": "total_equity",
+    "value": "198249734782",
+    "rcept_no": "20260318000966",
+    "values": {
+     "2024": "198249734782"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-018",
+  "category": "numeric",
+  "question": "비피도 2023년 영업활동현금흐름 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01109070",
+    "metric": "operating_cash_flow",
+    "value": "2848624329",
+    "rcept_no": "20260311003760",
+    "values": {
+     "2023": "2848624329"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-019",
+  "category": "numeric",
+  "question": "HRS 작년보다 투자활동현금흐름이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00230911",
+    "metric": "investing_cash_flow",
+    "value": "-10278306580",
+    "rcept_no": "20260318000227",
+    "values": {
+     "2024": "-6644692317",
+     "2025": "-10278306580"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-020",
+  "category": "numeric",
+  "question": "블랙야크아이앤씨 최근 3년 재무활동현금흐름 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01718407",
+    "metric": "financing_cash_flow",
+    "value": "32733195012",
+    "rcept_no": "20260324000048",
+    "values": {
+     "2023": "-1639622466",
+     "2024": "3393352223",
+     "2025": "32733195012"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-021",
+  "category": "numeric",
+  "question": "에이치피오 2024년 영업이익률은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01068737",
+    "metric": "operating_margin",
+    "value": "3.291399866899102794052856293",
+    "rcept_no": "20260323001535",
+    "values": {
+     "2024": "3.291399866899102794052856293"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-022",
+  "category": "numeric",
+  "question": "한세실업 2023년 순이익률 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00728638",
+    "metric": "net_margin",
+    "value": "6.556533085939142438225548727",
+    "rcept_no": "20260318001459",
+    "values": {
+     "2023": "6.556533085939142438225548727"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-023",
+  "category": "numeric",
+  "question": "POSCO홀딩스 작년보다 매출액이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00155319",
+    "metric": "revenue",
+    "value": "69094886192787",
+    "rcept_no": "20260311004517",
+    "values": {
+     "2024": "72688143160111",
+     "2025": "69094886192787"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-024",
+  "category": "numeric",
+  "question": "쿠쿠홀딩스 최근 3년 영업이익 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00132354",
+    "metric": "operating_profit",
+    "value": "114008891071",
+    "rcept_no": "20260316001353",
+    "values": {
+     "2023": "86632975985",
+     "2024": "103233744707",
+     "2025": "114008891071"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-025",
+  "category": "numeric",
+  "question": "NAVER 2024년 당기순이익은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00266961",
+    "metric": "net_income",
+    "value": "1931976372953",
+    "rcept_no": "20260313001021",
+    "values": {
+     "2024": "1931976372953"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-026",
+  "category": "numeric",
+  "question": "한샘 2023년 자산총계 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00161693",
+    "metric": "total_assets",
+    "value": "1051517418790",
+    "rcept_no": "20260319001167",
+    "values": {
+     "2023": "1051517418790"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-027",
+  "category": "numeric",
+  "question": "오뚜기 작년보다 부채총계이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00141529",
+    "metric": "total_liabilities",
+    "value": "1438289345393",
+    "rcept_no": "20260318000621",
+    "values": {
+     "2024": "1415871492212",
+     "2025": "1438289345393"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-028",
+  "category": "numeric",
+  "question": "이연제약 최근 3년 자본총계 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00145598",
+    "metric": "total_equity",
+    "value": "220272877525",
+    "rcept_no": "20260320001314",
+    "values": {
+     "2023": "248624544580",
+     "2024": "249941078898",
+     "2025": "220272877525"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-029",
+  "category": "numeric",
+  "question": "드림어스컴퍼니 2024년 영업활동현금흐름은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00364467",
+    "metric": "operating_cash_flow",
+    "value": "31955177639",
+    "rcept_no": "20260319000743",
+    "values": {
+     "2024": "31955177639"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-030",
+  "category": "numeric",
+  "question": "아이티센피엔에스 2023년 투자활동현금흐름 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01113499",
+    "metric": "investing_cash_flow",
+    "value": "-4241644563",
+    "rcept_no": "20260318001634",
+    "values": {
+     "2023": "-4241644563"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-031",
+  "category": "numeric",
+  "question": "케이엠더블유 작년보다 재무활동현금흐름이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00226352",
+    "metric": "financing_cash_flow",
+    "value": "1158162477",
+    "rcept_no": "20260319000852",
+    "values": {
+     "2024": "32998502313",
+     "2025": "1158162477"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-032",
+  "category": "numeric",
+  "question": "SKC 최근 3년 영업이익률 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00139889",
+    "metric": "operating_margin",
+    "value": "-16.57714178589661390950299303",
+    "rcept_no": "20260610000521",
+    "values": {
+     "2023": "-14.27574678271015636482950978",
+     "2024": "-16.05188260601247200814132493",
+     "2025": "-16.57714178589661390950299303"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-033",
+  "category": "numeric",
+  "question": "테라젠이텍스 2024년 순이익률은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00249894",
+    "metric": "net_margin",
+    "value": "-15.73585573580895498249494832",
+    "rcept_no": "20260319001163",
+    "values": {
+     "2024": "-15.73585573580895498249494832"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-034",
+  "category": "numeric",
+  "question": "NH농우바이오 2023년 매출액 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00176835",
+    "metric": "revenue",
+    "value": "135843611785",
+    "rcept_no": "20260320000311",
+    "values": {
+     "2023": "135843611785"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-035",
+  "category": "numeric",
+  "question": "DH오토리드 작년보다 영업이익이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01182578",
+    "metric": "operating_profit",
+    "value": "21921482734",
+    "rcept_no": "20260331004980",
+    "values": {
+     "2024": "16539456188",
+     "2025": "21921482734"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-036",
+  "category": "numeric",
+  "question": "미스토홀딩스 최근 3년 당기순이익 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00195229",
+    "metric": "net_income",
+    "value": "348617792581",
+    "rcept_no": "20260318000916",
+    "values": {
+     "2023": "153056827039",
+     "2024": "207722009422",
+     "2025": "348617792581"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-037",
+  "category": "numeric",
+  "question": "비트컴퓨터 2024년 자산총계은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00231707",
+    "metric": "total_assets",
+    "value": "79599021559",
+    "rcept_no": "20260318000396",
+    "values": {
+     "2024": "79599021559"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-038",
+  "category": "numeric",
+  "question": "비엠티 2023년 부채총계 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00524786",
+    "metric": "total_liabilities",
+    "value": "128065256246",
+    "rcept_no": "20260320000579",
+    "values": {
+     "2023": "128065256246"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-039",
+  "category": "numeric",
+  "question": "HD건설기계 작년보다 자본총계이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01205842",
+    "metric": "total_equity",
+    "value": "1930295930000",
+    "rcept_no": "20260602000456",
+    "values": {
+     "2024": "1793830435000",
+     "2025": "1930295930000"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-040",
+  "category": "numeric",
+  "question": "진시스템 최근 3년 영업활동현금흐름 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01437858",
+    "metric": "operating_cash_flow",
+    "value": "-6883494028",
+    "rcept_no": "20260324000016",
+    "values": {
+     "2023": "-7811516343",
+     "2024": "-7336768138",
+     "2025": "-6883494028"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-041",
+  "category": "numeric",
+  "question": "한화시스템 2024년 투자활동현금흐름은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00339391",
+    "metric": "investing_cash_flow",
+    "value": "-442015641879",
+    "rcept_no": "20260513000644",
+    "values": {
+     "2024": "-442015641879"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-042",
+  "category": "numeric",
+  "question": "에스트래픽 2023년 재무활동현금흐름 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01014055",
+    "metric": "financing_cash_flow",
+    "value": "-1900219799",
+    "rcept_no": "20260316001065",
+    "values": {
+     "2023": "-1900219799"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-043",
+  "category": "numeric",
+  "question": "좋은사람들 작년보다 영업이익률이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00205003",
+    "metric": "operating_margin",
+    "value": "-8.379650542966083605384074654",
+    "rcept_no": "20260320000913",
+    "values": {
+     "2024": "1.438332534898918503866917129",
+     "2025": "-8.379650542966083605384074654"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-044",
+  "category": "numeric",
+  "question": "에스티팜 최근 3년 순이익률 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00871833",
+    "metric": "net_margin",
+    "value": "16.45011268964764682659271037",
+    "rcept_no": "20260602000343",
+    "values": {
+     "2023": "6.148745345302827164113367397",
+     "2024": "11.85887877341818412100688565",
+     "2025": "16.45011268964764682659271037"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-045",
+  "category": "numeric",
+  "question": "에스폴리텍 2024년 매출액은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00340272",
+    "metric": "revenue",
+    "value": "80163188870",
+    "rcept_no": "20260323000252",
+    "values": {
+     "2024": "80163188870"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-046",
+  "category": "numeric",
+  "question": "F&F 홀딩스 2023년 영업이익 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00126487",
+    "metric": "operating_profit",
+    "value": "514391689043",
+    "rcept_no": "20260318001442",
+    "values": {
+     "2023": "514391689043"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-047",
+  "category": "numeric",
+  "question": "기신정기 작년보다 당기순이익이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00106614",
+    "metric": "net_income",
+    "value": "3113404250",
+    "rcept_no": "20250612000335",
+    "values": {
+     "2024": "1715138867",
+     "2025": "3113404250"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-048",
+  "category": "numeric",
+  "question": "버넥트 최근 3년 자산총계 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01605529",
+    "metric": "total_assets",
+    "value": "46263184805",
+    "rcept_no": "20260320001235",
+    "values": {
+     "2023": "56827234639",
+     "2024": "43766338243",
+     "2025": "46263184805"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-049",
+  "category": "numeric",
+  "question": "이노인스트루먼트 2024년 부채총계은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01065679",
+    "metric": "total_liabilities",
+    "value": "35921364465",
+    "rcept_no": "20260323001699",
+    "values": {
+     "2024": "35921364465"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-050",
+  "category": "numeric",
+  "question": "지역난방공사 2023년 자본총계 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00159698",
+    "metric": "total_equity",
+    "value": "2093244000000",
+    "rcept_no": "20260313000652",
+    "values": {
+     "2023": "2093244000000"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-051",
+  "category": "numeric",
+  "question": "티비씨 작년보다 영업활동현금흐름이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00204642",
+    "metric": "operating_cash_flow",
+    "value": "7902572295",
+    "rcept_no": "20260319000683",
+    "values": {
+     "2024": "10600621174",
+     "2025": "7902572295"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-052",
+  "category": "numeric",
+  "question": "에스와이스틸텍 최근 3년 투자활동현금흐름 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01135084",
+    "metric": "investing_cash_flow",
+    "value": "-18247171238",
+    "rcept_no": "20260318001671",
+    "values": {
+     "2023": "-6385349767",
+     "2024": "-9242592800",
+     "2025": "-18247171238"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-053",
+  "category": "numeric",
+  "question": "경동인베스트 2024년 재무활동현금흐름은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00143527",
+    "metric": "financing_cash_flow",
+    "value": "-13860488462",
+    "rcept_no": "20260323001615",
+    "values": {
+     "2024": "-13860488462"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-054",
+  "category": "numeric",
+  "question": "캐프 2023년 영업이익률 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00876643",
+    "metric": "operating_margin",
+    "value": "2.510938584984056274631539711",
+    "rcept_no": "20260311004383",
+    "values": {
+     "2023": "2.510938584984056274631539711"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-055",
+  "category": "numeric",
+  "question": "인피니트헬스케어 작년보다 순이익률이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00435969",
+    "metric": "net_margin",
+    "value": "26.12804712838907271808790311",
+    "rcept_no": "20260320001365",
+    "values": {
+     "2024": "40.20554532983175182240460143",
+     "2025": "26.12804712838907271808790311"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-056",
+  "category": "numeric",
+  "question": "CJ프레시웨이 최근 3년 매출액 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00127954",
+    "metric": "revenue",
+    "value": "3481081567935",
+    "rcept_no": "20260319000895",
+    "values": {
+     "2023": "3074242286759",
+     "2024": "3224779013185",
+     "2025": "3481081567935"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-057",
+  "category": "numeric",
+  "question": "화승알앤에이 2024년 영업이익은?",
+  "year": 2024,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01532603",
+    "metric": "operating_profit",
+    "value": "31346348764",
+    "rcept_no": "20260323000996",
+    "values": {
+     "2024": "31346348764"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-058",
+  "category": "numeric",
+  "question": "HLB바이오스텝 2023년 당기순이익 알려줘",
+  "year": 2023,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01189438",
+    "metric": "net_income",
+    "value": "-54238693",
+    "rcept_no": "20260318001696",
+    "values": {
+     "2023": "-54238693"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-059",
+  "category": "numeric",
+  "question": "에이프로젠 작년보다 자산총계이 늘었어?",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "00152385",
+    "metric": "total_assets",
+    "value": "717264630402",
+    "rcept_no": "20260323001476",
+    "values": {
+     "2024": "609968261404",
+     "2025": "717264630402"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yearly-060",
+  "category": "numeric",
+  "question": "다이나믹솔루션 최근 3년 부채총계 추이",
+  "year": 2025,
+  "basis": "CFS",
+  "expected": [
+   {
+    "corp_code": "01246034",
+    "metric": "total_liabilities",
+    "value": "24613637515",
+    "rcept_no": "20260317000506",
+    "values": {
+     "2023": "40262629468",
+     "2024": "34104049972",
+     "2025": "24613637515"
+    }
+   }
+  ]
+ }
+]

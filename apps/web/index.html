@@ -38,7 +38,9 @@
     .send { border:0; border-radius:10px; padding:12px 20px; color:white; background:#1b58bf; cursor:pointer; min-width:68px; }
     .send:disabled { opacity:.45; cursor:default; }
     .note { color:#7b8798; font-size:11px; margin:10px 2px 0; line-height:1.5; }
-    @media (max-width:580px) { header,.conversation { padding:16px; } .message { max-width:98%; } .intro { margin-top:4vh; } .pill { font-size:10px; } }
+    /* 오른쪽 위에 고정된 종목 검색 버튼 자리 */
+    @media (max-width:1220px) { header { padding-right:150px; } }
+    @media (max-width:580px) { header { flex-wrap:wrap; } header,.conversation { padding:16px; } header { padding-right:125px; } .message { max-width:98%; } .intro { margin-top:4vh; } .pill { font-size:10px; } }
   </style>
 
 <style id="dart-company-catalog-css">
@@ -105,7 +107,7 @@
 </section>
 <div class="shell">
   <header>
-    <div><h1>DART 재무 채팅</h1><p class="sub">2025년 사업보고서 · 연결/별도 재무분석</p></div>
+    <div><h1>DART 재무 채팅</h1><p class="sub">2025년 사업보고서·2026년 3분기 · 재무와 공시</p></div>
     <div style="display:flex;align-items:center;gap:8px"><button id="reset" class="reset" type="button">새 대화</button><span class="pill">PASS 검증 자료만 사용</span></div>
   </header>
   <main class="conversation" id="conversation" aria-live="polite">
@@ -113,10 +115,13 @@
       <h2>상장기업의 재무와 공시를 질문하세요</h2>
       <p>수치는 검증된 DB에서, 공시 내용은 사업보고서 원문에서 찾습니다. 실제 공시 링크가 함께 제공됩니다.</p>
       <div class="examples">
+        <button class="example" type="button" data-question="삼성전자 한눈에 보여줘">종목 한눈에 보기</button>
         <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 영업이익은?">삼성전자 실적</button>
         <button class="example" type="button" data-question="삼성전자와 SK하이닉스의 2025년 연결 영업이익률을 비교해줘">기업 비교</button>
         <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 별도 매출액의 차이는?">연결·별도 차이</button>
         <button class="example" type="button" data-question="삼성전자, SK하이닉스, LG전자 2025년 연결 매출 순위를 알려줘">기업 순위</button>
+        <button class="example" type="button" data-question="부채비율 100% 이하이고 매출 늘어난 회사를 영업이익 큰 순으로 10개">조건으로 회사 찾기</button>
+        <button class="example" type="button" data-question="올해 자사주 많이 산 회사 10곳">증자·사채·자사주</button>
         <button class="example" type="button" data-question="방산 관련 회사 대표 5개 매출은?">주제로 회사 찾기</button>
         <button class="example" type="button" data-question="대성에너지 가스 요금은 왜 바뀌어?">공시 내용</button>
         <button class="example" type="button" data-question="기아 2025년 수익성과 안정성을 분석해줘">재무 분석</button>
@@ -125,7 +130,7 @@
   </main>
   <footer>
     <div class="controls">
-      <span>2025년 사업보고서 · 기준일 2026-12-21 · 질문에 맞는 방식을 자동으로 고릅니다</span>
+      <span>2025년 사업보고서·2026년 3분기 · 기준일 2026-12-21 · 질문에 맞는 방식을 자동으로 고릅니다</span>
     </div>
     <form class="composer" id="form">
       <textarea id="question" rows="1" maxlength="300" minlength="3" required placeholder="예: 삼성전자 2025년 연결 영업이익은?" aria-label="재무 질문"></textarea>

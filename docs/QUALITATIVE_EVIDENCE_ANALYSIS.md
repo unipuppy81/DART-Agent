@@ -9,23 +9,14 @@
 5. **추적·검증**: 공시 ZIP 해시, 색인 해시, 개별 문단 ID·본문 일치 여부, 인용 부분 문자열 및 근거 ID를 재검증합니다. 결과 JSON의 `audit`에 검증 건수와 실패 건수를 기록합니다.
 6. **제한적 원문 색인 확대**: DB의 PASS 대상만 선택하고 API 호출은 명시적으로 허용했을 때만 진행합니다. 기본 10종목, 최대 50종목. 손상된 색인은 건너뛰지 않고 재다운로드 대상으로 표시합니다.
 
-## 기존 환경에 한 번에 적용
-
-압축파일의 폴더 구조를 **`C:\Projects\DART-Agent`**에 그대로 압축 해제하세요. 이미 설치된 종합 분석 Agent가 있어야 합니다. 기존 설치 스크립트를 다시 실행할 필요가 없습니다. `data/`와 PostgreSQL을 변경하는 파일은 패치에 없습니다.
-
-이미 활성화된 **VS Code PowerShell 터미널 하나**에서 실행합니다.
+## 검증
 
 ```powershell
-python tools/verify_integrated_analysis.py
+python -m pytest -q
+python scripts/agent/run_integrated_analysis.py "삼성전자와 SK하이닉스 2025년 수익성 재무건전성 사업구조 위험요인 비교" --output data/reports/integrated_analysis/verified_comparison.md --json-output data/reports/integrated_analysis/verified_comparison.json
 ```
 
-위 **명령 한 번**으로 다음을 수행합니다.
-
-- `python -m pytest -q tests/unit` 전체 실행
-- 삼성전자와 SK하이닉스 2025년 PASS 재무분석 및 공시 원문 검색 실행
-- 근거 인용 수 및 출처 일치 여부 확인
-- `data/reports/integrated_analysis/verified_comparison.md` 생성
-- `data/reports/integrated_analysis/verified_comparison.json` 생성
+결과 JSON의 `audit`에서 근거 인용 수와 출처 일치 여부를 확인합니다.
 
 기존에 수집한 두 종목의 사업보고서 색인을 사용하므로 자동 다운로드하지 않습니다. Qwen3 호출 없이 먼저 기능을 테스트합니다.
 

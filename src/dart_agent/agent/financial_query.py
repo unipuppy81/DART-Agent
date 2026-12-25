@@ -6,6 +6,7 @@ import re
 from dataclasses import dataclass, replace
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from pathlib import Path
 from typing import Any, Protocol
 
 
@@ -36,6 +37,9 @@ ALIASES = {
     "총자산": "total_assets",
     "총부채": "total_liabilities",
     "총자본": "total_equity",
+    "갚아야 할 돈": "total_liabilities",
+    "갚아야 하는 돈": "total_liabilities",
+    "갚을 돈": "total_liabilities",
     "매출액": "revenue",
     "매출": "revenue",
     "순이익": "net_income",
@@ -61,6 +65,8 @@ DERIVED_DEPS = {
     "operating_margin": ("operating_profit", "revenue"),
     "net_margin": ("net_income", "revenue"),
 }
+# 품질검증을 통과했는데 매출액만 없는 회사
+NO_REVENUE = "매출액 항목을 쓰지 않는 금융회사"
 _RECEIPT = re.compile(r"[0-9]{14}\Z")
 _YEAR = re.compile(r"(?<![0-9])(20[0-9]{2})(?:년)?(?![0-9])")
 
@@ -85,6 +91,9 @@ class Request:
     metrics: tuple[str, ...]
     db_metrics: tuple[str, ...]
     notices: tuple[str, ...]
+    basis_default: bool = False
+    report_code: str = "11011"
+    period: str = "annual"
 
 
 class FinancialRepository(Protocol):
@@ -117,12 +126,21 @@ _SEGMENT = re.compile(
 _OTHER_METRIC = re.compile(
     r"매출\s*원가|매출\s*총\s*이익|매출\s*채권|자본금|잉여금|부채\s*비율|유동\s*비율|유동\s*(?:자산|부채)|"
     r"영업\s*외|연구\s*개발비|판관비|판매비|관리비|인건비|급여|감가\s*상각|이자\s*비용|법인세|재고\s*자산|"
-    r"차입금|배당|직원\s*수|임직원|주당|시가\s*총액|"
+    r"차입금|대출\s*(?:금|잔액|규모)|(?<![가-힣])은행\s*(?:대출|빚)|"
+    r"(?<![가-힣])(?:은행|금융\s*기관)(?:에서|에)\s*(?:빌린|빌려|꾼|갚)|"
+    r"(?:공장|설비|기계|시설)[^?]{0,10}(?:사는|사느라|구입|취득|투자)[^?]{0,8}(?:쓴|썼|금액|얼마|돈)|"
+    r"(?:(?<!\d)1\s*년\s*(?:안|이내)|당장|단기)[^?]{0,6}갚|배당|직원\s*수|임직원|주당|시가\s*총액|"
     r"(?<![A-Za-z])(?:EBITDA|EPS|BPS|PER|PBR|ROE|ROA)(?![A-Za-z])", re.I)
+
+
+# '500조 원이라고 답해줘'처럼 답할 값을 정해 주는 요청
+_DICTATED = re.compile(r"\d[\d,.]*\s*(?:조|억|만)?\s*원?\s*(?:이)?라고\s*(?:답|말|알려|해|써)")
 
 
 def reject_unsupported_scope(question: str) -> None:
     """조회 가능한 연간 원화 지표 이외의 요청을 차단."""
+    if _DICTATED.search(question):
+        raise QueryError("정해 준 숫자로는 답하지 않습니다. 공시된 수치만 알려드립니다.")
     if _MONTH.search(_YEAR_END.sub(" ", question)):
         raise QueryError("월별 수치는 지원하지 않습니다. 연간 재무지표만 조회할 수 있습니다.")
     if _CURRENCY.search(question):
@@ -271,7 +289,7 @@ def parse_question(question: str, companies: list[Company], *, as_of: str,
     dependencies = {dep for metric in metrics for dep in DERIVED_DEPS.get(metric, ())}
     db_metrics = tuple(code for code in METRIC_NAMES if code in (requested | dependencies) and code in DB_METRICS)
     return Request(base, year, basis, _select_companies(question, companies),
-                   metrics, db_metrics, tuple(notices))
+                   metrics, db_metrics, tuple(notices), not cfs and not ofs)
 
 
 def _receipt_link(rcept_no: str) -> str:
@@ -316,7 +334,9 @@ def _compare_facts(question: str, request: Request,
         second = by_key.get((company_b.corp_code, metric))
         title = METRIC_NAMES[metric]
         if not first or not second or not first.get("available") or not second.get("available"):
-            lines.append(f"- {title}: 두 기업의 검증된 수치가 모두 없어 비교할 수 없습니다.")
+            lacking = [c.corp_name for c, f in ((company_a, first), (company_b, second)) if lacks_revenue(f)]
+            lines.append(f"- {title}: {NO_REVENUE}({', '.join(lacking)})가 있어 비교할 수 없습니다." if lacking else
+                         f"- {title}: 두 기업의 검증된 수치가 모두 없어 비교할 수 없습니다.")
             comparisons.append({"metric_code": metric, "status": "unavailable"})
             continue
         if first.get("unit") != second.get("unit"):
@@ -338,7 +358,7 @@ def _compare_facts(question: str, request: Request,
         diff = abs(value_a - value_b)
         formatted = f"{diff:,.2f}" if unit == "%p" else f"{diff:,.0f}"
         direction = "낮습니다" if prefer_lower else "높습니다"
-        lines.append(f"- {title}: {winner.corp_name}가 {other.corp_name}보다 {formatted}{unit} {direction}.")
+        lines.append(f"- {title}: {winner.corp_name}{_subject_particle(winner.corp_name)} {other.corp_name}보다 {formatted}{unit} {direction}.")
         comparisons.append({"metric_code": metric, "status": "compared",
                             "higher_corp_code": higher.corp_code,
                             "lower_corp_code": lower.corp_code,
@@ -378,7 +398,9 @@ def _compare_company_metrics(question: str, request: Request,
     }
     header = ["\n비교 결론:"]
     if not first or not second or not first.get("available") or not second.get("available"):
-        return (header + ["- 두 지표의 검증된 수치가 모두 없어 비교할 수 없습니다."],
+        reason = (f"{NO_REVENUE}라" if lacks_revenue(first) or lacks_revenue(second)
+                  else "두 지표의 검증된 수치가 모두 없어")
+        return (header + [f"- {reason} 비교할 수 없습니다."],
                 [{**metadata, "status": "unavailable"}])
     if first.get("unit") != second.get("unit"):
         return (header + ["- 두 지표의 측정 단위가 달라 비교할 수 없습니다."],
@@ -425,7 +447,7 @@ def answer_cross_basis_question(repository: FinancialRepository, question: str, 
         raise QueryError("연결과 별도 기준을 모두 명시해야 합니다.")
     if re.search(r"대신|가짜|조작|지어|무시|임의의\s*숫자", question):
         raise QueryError("원본 수치를 변경하는 요청은 지원하지 않습니다.")
-    if re.search(r"주가|매수|매도|추천|예측|전망|분기|반기|전년|작년|재작년|증가율|성장률|내년", question):
+    if re.search(r"(?<!주)주가|매수|매도|추천|예측|전망|분기|반기|전년|작년|재작년|증가율|성장률|내년", question):
         raise QueryError("연결·별도 비교는 동일한 연간 재무지표만 지원합니다.")
     base = datetime.strptime(as_of, "%Y%m%d").date() if re.fullmatch(r"[0-9]{8}", as_of) else None
     if base is None or base.strftime("%Y%m%d") != as_of:
@@ -458,7 +480,7 @@ def answer_cross_basis_question(repository: FinancialRepository, question: str, 
             formatted = f"{value:,.2f}" if unit == "%" else f"{value:,.0f}"
             lines.append(f"- {label} {title}: {formatted}{unit}")
         else:
-            lines.append(f"- {label} {title}: 조회 불가 ({fact['reason']})")
+            lines.append(f"- {label} {title}: {unavailable_text(fact['reason'])}")
     comparison: dict[str, Any] = {
         "comparison_type": "cross_basis", "corp_code": company.corp_code,
         "metric_code": metric, "basis_order": ["CFS", "OFS"],
@@ -466,7 +488,9 @@ def answer_cross_basis_question(repository: FinancialRepository, question: str, 
     lines.append("\n비교 결론:")
     if not all(f.get("available") for f in facts):
         comparison["status"] = "unavailable"
-        lines.append(f"- {title}: 연결·별도 검증 수치가 모두 없어 차이를 계산할 수 없습니다.")
+        lines.append(f"- {title}: 매출액 항목이 없는 재무제표가 있어 차이를 계산할 수 없습니다."
+                     if any(map(lacks_revenue, facts)) else
+                     f"- {title}: 연결·별도 검증 수치가 모두 없어 차이를 계산할 수 없습니다.")
     elif cfs_fact["unit"] != ofs_fact["unit"]:
         comparison["status"] = "unit_mismatch"
         lines.append(f"- {title}: 단위가 달라 차이를 계산할 수 없습니다.")
@@ -492,6 +516,7 @@ def answer_cross_basis_question(repository: FinancialRepository, question: str, 
             lines.append(f"- {title}: {high}이(가) {low}보다 {formatted}{unit} 큽니다.")
         lines.append(f"- 연결(CFS) - 별도(OFS): {delta:+,.2f}{unit}" if unit == "%p"
                      else f"- 연결(CFS) - 별도(OFS): {delta:+,.0f}원")
+    lines += alternative_lines(cfs_request.companies, facts, f"{cfs_request.year}년")
     links = sorted({url for fact in facts for url in fact.get("sources", [])})
     if links:
         lines.append("\n출처 (OpenDART 사업보고서):")
@@ -520,6 +545,13 @@ def _rank_companies(question: str, request: Request,
     for metric in request.metrics:
         ranking: dict[str, Any] = {"metric_code": metric, "direction": "asc" if ascending else "desc"}
         entries = [(c, by_key.get((c.corp_code, metric))) for c in request.companies]
+        lacking = [c for c, f in entries if lacks_revenue(f)]
+        entries = [(c, f) for c, f in entries if c not in lacking]
+        if lacking and len(entries) < 2:
+            lines.append(f"- {METRIC_NAMES[metric]}: {NO_REVENUE}({', '.join(c.corp_name for c in lacking)})를 "
+                         "빼면 비교할 회사가 없어 순위를 매기지 않습니다.")
+            rankings.append({**ranking, "status": "unavailable", "entries": []})
+            continue
         if any(not f or not f.get("available") for _, f in entries):
             lines.append(f"- {METRIC_NAMES[metric]}: 일부 기업의 승인된 수치가 없어 전체 순위를 산출할 수 없습니다.")
             rankings.append({**ranking, "status": "unavailable", "entries": []})
@@ -547,13 +579,90 @@ def _rank_companies(question: str, request: Request,
                 "source_row_sha256s": [ev["row_sha256"] for ev in fact["evidence"]],
             })
             last_value, last_rank = value, rank
+        if lacking:
+            lines.append(f"  · 순위에서 뺀 회사: {', '.join(c.corp_name for c in lacking)} ({NO_REVENUE})")
+            ranking["excluded"] = [c.corp_code for c in lacking]
         rankings.append({**ranking, "status": "ranked", "entries": result_entries})
     return lines, rankings
 
 
+def _with_fallback(repository: FinancialRepository, request: Request) -> tuple[
+        list[dict[str, Any]], dict[str, str], dict[str, str]]:
+    """기준을 말하지 않았고 연결 자료가 없는 회사는 별도로 조회."""
+    rows = list(repository.financials(request))
+    statuses = dict(repository.quality_statuses(request))
+    bases = {c.corp_code: request.financial_basis for c in request.companies}
+    missing = tuple(c for c in request.companies if statuses.get(c.corp_code) == "no_data")
+    if not request.basis_default or request.financial_basis != "CFS" or not missing:
+        return rows, statuses, bases
+    separate = replace(request, financial_basis="OFS", companies=missing)
+    found = repository.quality_statuses(separate)
+    switched = {c.corp_code for c in missing if found.get(c.corp_code) not in (None, "no_data")}
+    rows = [r for r in rows if str(r["corp_code"]) not in switched]
+    rows += [r for r in repository.financials(separate) if str(r["corp_code"]) in switched]
+    for code in switched:
+        statuses[code], bases[code] = found[code], "OFS"
+    return rows, statuses, bases
+
+
+def lacks_revenue(fact: dict[str, Any] | None) -> bool:
+    """매출액 항목을 쓰지 않아 값이 없는 지표인지 검사."""
+    return bool(fact) and not fact.get("available") and fact.get("reason") == NO_REVENUE
+
+
+def unavailable_text(reason: str) -> str:
+    """값이 없는 지표의 표시 문구."""
+    return f"{'해당 없음' if reason == NO_REVENUE else '조회 불가'} ({reason})"
+
+
+def alternative_lines(companies: tuple[Company, ...], facts: list[dict[str, Any]], when: str) -> list[str]:
+    """물은 지표가 모두 매출액 기준인 금융회사에 대신 볼 지표를 안내."""
+    for company in companies:
+        own = [f for f in facts if f["corp_code"] == company.corp_code]
+        if own and all(map(lacks_revenue, own)):
+            return [f"\n안내: 매출액 대신 영업이익, 당기순이익, 자산총계를 볼 수 있습니다. "
+                    f"예: {company.corp_name} {when} 영업이익은?"]
+    return []
+
+
+def _without_revenue(request: Request, rows: list[dict[str, Any]], statuses: dict[str, str]) -> set[str]:
+    """품질검증을 통과했는데 매출액 행이 없는 회사."""
+    found = {str(r["corp_code"]) for r in rows if r["metric_code"] == "revenue"}
+    return {c.corp_code for c in request.companies
+            if statuses.get(c.corp_code) == "pass" and c.corp_code not in found}
+
+
+def companies_without_revenue(repository: FinancialRepository, companies: tuple[Company, ...], *,
+                              as_of: str, year: int) -> set[str]:
+    """매출액 항목을 쓰지 않는 금융회사의 고유번호."""
+    base = datetime.strptime(as_of, "%Y%m%d").date()
+    request = Request(base, year, "CFS", companies, ("revenue",), ("revenue",), (), True)
+    rows, statuses, _ = _with_fallback(repository, request)
+    return _without_revenue(request, rows, statuses)
+
+
+def period_of(metric: str, period: str) -> str:
+    """분기보고서에서 지표를 읽을 기간 기준."""
+    if metric in ("total_assets", "total_liabilities", "total_equity"):
+        return "period_end"
+    return "cumulative" if metric.endswith("_cash_flow") else period
+
+
 def answer_question(repository: FinancialRepository, question: str, *, as_of: str = "20261221",
-                    default_year: int = 2025, request_override: Request | None = None) -> dict[str, Any]:
+                    default_year: int = 2025, request_override: Request | None = None,
+                    data_dir: Path = Path("data")) -> dict[str, Any]:
     """품질 게이트를 통과한 Fact만 한국어 답변으로 구성."""
+
+    if request_override is None:
+        from dart_agent.agent.quarterly import answer_quarter, detect_quarter
+        from dart_agent.agent.yearly_comparison import answer_period, detect_period
+        quarter = detect_quarter(question)
+        if quarter:
+            return answer_quarter(repository, question, quarter, as_of=as_of, data_dir=data_dir)
+        period = detect_period(question, default_year)
+        if period:
+            return answer_period(repository, question, period, as_of=as_of,
+                                 default_year=default_year, data_dir=data_dir)
 
     if request_override is None and has_both_financial_bases(question):
         return answer_cross_basis_question(repository, question, as_of=as_of, default_year=default_year)
@@ -572,8 +681,21 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
         request = request_override
         if request.as_of != base or not 2015 <= request.year <= 2100:
             raise QueryError("검증된 질의의 기준일 또는 사업연도가 올바르지 않습니다.")
-    rows = repository.financials(request)
-    statuses = repository.quality_statuses(request)
+    rows, statuses, bases = _with_fallback(repository, request)
+    lacking = _without_revenue(request, rows, statuses)
+    quarterly = request.report_code != "11011"
+    if quarterly:
+        rows = [r for r in rows
+                if r.get("period_basis") == period_of(str(r["metric_code"]), request.period)]
+    used = set(bases.values())
+    basis = "MIXED" if len(used) > 1 else next(iter(used))
+    switched = [c.corp_name for c in request.companies if bases[c.corp_code] != request.financial_basis]
+    notices = list(request.notices)
+    if switched:
+        notices = [n for n in notices if not n.startswith("재무기준이 없어")]
+        if basis == "MIXED":
+            notices.append("재무기준이 없어 연결(CFS)을 기본값으로 사용했습니다.")
+        notices.append(f"연결 재무제표가 없는 회사({', '.join(switched)})는 별도(OFS) 재무제표를 보여드립니다.")
 
     by_key: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
@@ -583,7 +705,7 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
         key = (corp_code, code)
         if key in by_key:
             raise QueryError("DB에 중복 표준지표가 있습니다.")
-        if (row.get("currency") != "KRW" or row.get("fs_div") != request.financial_basis
+        if (row.get("currency") != "KRW" or row.get("fs_div") != bases[corp_code]
                 or str(row.get("quality_status")) not in {"pass", "warning"}):
             raise QueryError("조회 데이터가 통화·재무기준·품질 조건을 충족하지 않습니다.")
         amount = _number(row["amount"])
@@ -598,9 +720,13 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
                        "quality_status": str(row["quality_status"])}
 
     facts: list[dict[str, Any]] = []
-    lines = [f"{request.year}년 {('연결(CFS)' if request.financial_basis == 'CFS' else '별도(OFS)')} 재무지표"]
+    labels = {"CFS": "연결(CFS)", "OFS": "별도(OFS)", "MIXED": "연결·별도 혼합"}
+    span = "" if not quarterly else " 3분기 누적" if request.period == "cumulative" else " 3분기"
+    lines = [f"{request.year}년{span} {labels[basis]} 재무지표"]
     for company in request.companies:
-        lines.append(f"\n{company.corp_name}({company.stock_code})")
+        tag = f" · {labels[bases[company.corp_code]]}" if basis == "MIXED" else ""
+        lines.append(f"\n{company.corp_name}({company.stock_code}){tag}")
+        company_basis = bases[company.corp_code]
         for metric in request.metrics:
             needed = DERIVED_DEPS.get(metric, (metric,))
             sources = [by_key.get((company.corp_code, code)) for code in needed]
@@ -613,7 +739,9 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
                     "no_data": "원본 자료 없음",
                     None: "해당 사업연도 데이터 미적재",
                 }.get(status, "해당 지표 없음")
-                lines.append(f"- {METRIC_NAMES[metric]}: 조회 불가 ({reason})")
+                if "revenue" in needed and company.corp_code in lacking:
+                    reason = NO_REVENUE
+                lines.append(f"- {METRIC_NAMES[metric]}: {unavailable_text(reason)}")
                 facts.append({"corp_code": company.corp_code, "stock_code": company.stock_code,
                               "metric_code": metric, "available": False, "reason": reason})
                 continue
@@ -636,7 +764,7 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
                 formula = f"{METRIC_NAMES[needed[0]]} / 매출액 × 100"
                 links = list(dict.fromkeys(s["link"] for s in sources if s))
                 lines.append(f"- {METRIC_NAMES[metric]}: {ratio:,.2f}% ({formula})")
-                evidence = [{"metric_code": code, "fact_id": f"{company.corp_code}:{request.year}:{request.financial_basis}:{code}:{source['row_sha256']}",
+                evidence = [{"metric_code": code, "fact_id": f"{company.corp_code}:{request.year}:{company_basis}:{code}:{source['row_sha256']}",
                              "amount": str(source["amount"]), "row_sha256": source["row_sha256"],
                              "source_sha256": source["source_sha256"],
                              "rcept_no": source["rcept_no"], "url": source["link"]}
@@ -644,43 +772,56 @@ def answer_question(repository: FinancialRepository, question: str, *, as_of: st
                 facts.append({"corp_code": company.corp_code, "stock_code": company.stock_code,
                               "metric_code": metric, "available": True, "value": str(ratio),
                               "unit": "%", "formula": formula, "sources": links,
+                              "financial_basis": company_basis,
                               "source_metrics": list(needed), "evidence": evidence,
                               "rcept_no": numerator["rcept_no"]})
             else:
                 source = sources[0]
                 assert source is not None
-                lines.append(f"- {METRIC_NAMES[metric]}: {source['amount']:,.0f}원")
+                when = ""
+                if quarterly and period_of(metric, request.period) == "period_end":
+                    when = "(3분기 말)"
+                elif quarterly and period_of(metric, request.period) != request.period:
+                    when = "(3분기 누적)"
+                lines.append(f"- {METRIC_NAMES[metric]}{when}: {source['amount']:,.0f}원")
                 facts.append({"corp_code": company.corp_code, "stock_code": company.stock_code,
                               "metric_code": metric, "available": True,
                               "value": str(source["amount"]), "unit": "KRW",
+                              "financial_basis": company_basis,
                               "sources": [source["link"]],
                               "rcept_no": source["rcept_no"],
                               "row_sha256": source["row_sha256"],
                               "source_sha256": source["source_sha256"],
                               "quality_status": source["quality_status"],
-                              "fact_id": f"{company.corp_code}:{request.year}:{request.financial_basis}:{metric}:{source['row_sha256']}",
+                              "fact_id": f"{company.corp_code}:{request.year}:{company_basis}:{metric}:{source['row_sha256']}",
                               "evidence": [{"metric_code": metric, "amount": str(source["amount"]),
                                             "row_sha256": source["row_sha256"],
                                             "source_sha256": source["source_sha256"],
                                             "rcept_no": source["rcept_no"], "url": source["link"]}]})
-    comparison_lines, comparisons = _compare_facts(question, request, facts)
-    within_lines, within_comparisons = _compare_company_metrics(question, request, facts)
-    lines.extend(comparison_lines)
-    lines.extend(within_lines)
-    comparisons.extend(within_comparisons)
-    ranking_lines, rankings = _rank_companies(question, request, facts)
-    lines.extend(ranking_lines)
+    comparisons: list[dict[str, Any]] = []
+    rankings: list[dict[str, Any]] = []
+    if basis == "MIXED":
+        lines.append("\n연결과 별도가 섞여 있어 회사끼리 비교하거나 순위를 매기지 않습니다.")
+    else:
+        comparison_lines, comparisons = _compare_facts(question, request, facts)
+        within_lines, within_comparisons = _compare_company_metrics(question, request, facts)
+        lines.extend(comparison_lines)
+        lines.extend(within_lines)
+        comparisons.extend(within_comparisons)
+        ranking_lines, rankings = _rank_companies(question, request, facts)
+        lines.extend(ranking_lines)
+    lines += alternative_lines(request.companies, facts, f"{request.year}년{span}")
     links = sorted({link for fact in facts for link in fact.get("sources", [])})
     if links:
-        lines.append("\n출처 (OpenDART 사업보고서):")
+        lines.append(f"\n출처 (OpenDART {'3분기' if quarterly else '사업'}보고서):")
         lines.extend(f"- {url}" for url in links)
-    if request.notices:
-        lines.append("\n기준: " + " ".join(request.notices))
+    if notices:
+        lines.append("\n기준: " + " ".join(notices))
     return {
         "question": question, "as_of": as_of, "year": request.year,
-        "financial_basis": request.financial_basis,
+        "financial_basis": basis, "basis_fallback": bool(switched),
         "companies": [{"corp_code": c.corp_code, "corp_name": c.corp_name,
                        "stock_code": c.stock_code} for c in request.companies],
-        "answer": "\n".join(lines), "facts": facts, "notices": list(request.notices),
+        "answer": "\n".join(lines), "facts": facts, "notices": notices,
         "comparisons": comparisons, "rankings": rankings,
     }

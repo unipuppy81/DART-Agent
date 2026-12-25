@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from datetime import datetime
 from typing import Any
 
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+
+from dart_agent.clients.public_data import validate_base_date
 
 
 KRX_BASE_URL = "https://data-dbg.krx.co.kr/svc/apis/sto"
@@ -26,18 +27,6 @@ class KrxResponse:
 
     rows: list[dict[str, Any]]
     raw_bytes: bytes
-
-
-def validate_base_date(base_date: str) -> str:
-    """기준일 형식 검사"""
-
-    if len(base_date) != 8 or not base_date.isascii() or not base_date.isdigit():
-        raise ValueError("기준일은 YYYYMMDD 형식이어야 합니다.")
-    try:
-        datetime.strptime(base_date, "%Y%m%d")
-    except ValueError:
-        raise ValueError("유효하지 않은 기준일입니다.") from None
-    return base_date
 
 
 class KrxClient:

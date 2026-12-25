@@ -10,7 +10,7 @@ from dart_agent.core.hashing import sha256
 from dart_agent.processing.amounts import normalize_amount
 from dart_agent.processing.company_codes import parse_companies
 from dart_agent.processing.major_accounts import normalize_financials
-from dart_agent.storage.files import save_original, write_csv
+from dart_agent.storage.files import save_original
 
 
 def _make_archive() -> bytes:

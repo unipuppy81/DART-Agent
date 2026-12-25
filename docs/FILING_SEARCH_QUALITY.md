@@ -11,14 +11,15 @@
 ## 1회 실행 (프로젝트 루트의 PowerShell)
 
 ```powershell
-python tools/verify_filing_search_quality.py
+python -m pytest -q
+python scripts/evaluation/evaluate_filing_search.py --review-out data/evaluation/filing_search_review.csv
 ```
 
-위 명령은 **전체 단위 테스트 → 색인 2개에 대한 12문항 평가 → Markdown·JSON 보고서 생성**까지 실행합니다.
+위 두 명령은 **전체 단위 테스트 → 색인 2개에 대한 12문항 평가 → Markdown·JSON 보고서 생성**까지 실행합니다.
 
 - `data/reports/filing_search_quality/evaluation.md`: 검색 성능 표 및 실패·순위 하락 사례.
 - `data/reports/filing_search_quality/evaluation.json`: 문항별 점수·검색된 문단·분류 정보.
-- `data/evaluation/filing_search_review.csv`: 검색 결과를 직접 판정할 때 사용할 CSV. 이미 존재하면 덮어쓰지 않습니다.
+- `data/evaluation/filing_search_review.csv`: 검색 결과를 직접 판정할 때 사용할 CSV. 이미 있으면 덮어쓰지 않으므로 `--review-out`을 빼고 실행합니다.
 
 별도로 검색 품질만 다시 측정:
 

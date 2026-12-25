@@ -1,0 +1,973 @@
+{
+ "dev": [
+  {
+   "question": "영업이익 상위 20개 회사",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": false,
+   "descending": true,
+   "limit": 20,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "부채비율 100% 이하이고 매출 늘어난 회사",
+   "conditions": [
+    [
+     "debt_ratio",
+     "value",
+     "<=",
+     100
+    ],
+    [
+     "revenue",
+     "growth",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "매출 1조 이상인 코스닥 회사 알려줘",
+   "conditions": [
+    [
+     "revenue",
+     "value",
+     ">=",
+     1000000000000
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "ROE 높은 회사 10개",
+   "conditions": [],
+   "sort": "roe",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "ROE가 15% 넘고 부채비율이 50% 미만인 코스피 종목 찾아줘",
+   "conditions": [
+    [
+     "roe",
+     "value",
+     ">",
+     15
+    ],
+    [
+     "debt_ratio",
+     "value",
+     "<",
+     50
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "영업이익 흑자전환한 회사",
+   "conditions": [
+    [
+     "operating_profit",
+     "turn",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "3년 연속 적자인 회사",
+   "conditions": [
+    [
+     "net_income",
+     "streak_sign",
+     "<",
+     3
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "매출이 3년 연속 늘어난 기업은?",
+   "conditions": [
+    [
+     "revenue",
+     "streak",
+     ">",
+     3
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "매출 증가율 높은 순으로 15개 회사",
+   "conditions": [],
+   "sort": "revenue",
+   "by_growth": true,
+   "descending": true,
+   "limit": 15,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "빚이 적은 회사는?",
+   "conditions": [],
+   "sort": "debt_ratio",
+   "by_growth": false,
+   "descending": false,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "2024년 매출 상위 5개 회사",
+   "conditions": [],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "",
+   "year": 2024,
+   "basis": ""
+  },
+  {
+   "question": "매출 100억~500억인 회사",
+   "conditions": [
+    [
+     "revenue",
+     "value",
+     ">=",
+     10000000000
+    ],
+    [
+     "revenue",
+     "value",
+     "<=",
+     50000000000
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "잉여현금흐름 많은 회사 top 10",
+   "conditions": [],
+   "sort": "free_cash_flow",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "시가총액 상위 10개 회사",
+   "refuse": true
+  },
+  {
+   "question": "PER 낮은 회사",
+   "refuse": true
+  }
+ ],
+ "fresh": [
+  {
+   "question": "코스닥에서 영업이익 제일 큰 회사 5곳만 보여줘",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "순이익이 1조 원을 넘는 기업 목록",
+   "conditions": [
+    [
+     "net_income",
+     "value",
+     ">",
+     1000000000000
+    ]
+   ],
+   "sort": "net_income",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "영업이익률이 30%를 넘는 회사들",
+   "conditions": [
+    [
+     "operating_margin",
+     "value",
+     ">",
+     30
+    ]
+   ],
+   "sort": "operating_margin",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "매출이 줄었는데 영업이익은 늘어난 회사 찾아줘",
+   "conditions": [
+    [
+     "revenue",
+     "growth",
+     "<",
+     0
+    ],
+    [
+     "operating_profit",
+     "growth",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "작년에 적자였다가 흑자로 돌아선 회사",
+   "conditions": [
+    [
+     "net_income",
+     "turn",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "순이익 많이 낸 회사 순위",
+   "conditions": [],
+   "sort": "net_income",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "매출 5천억 이상 코스피 회사 중에 영업이익률 가장 높은 데는?",
+   "conditions": [
+    [
+     "revenue",
+     "value",
+     ">=",
+     500000000000
+    ]
+   ],
+   "sort": "operating_margin",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "유동비율 300% 이상이면서 부채비율 30% 이하인 기업",
+   "conditions": [
+    [
+     "current_ratio",
+     "value",
+     ">=",
+     300
+    ],
+    [
+     "debt_ratio",
+     "value",
+     "<=",
+     30
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "영업활동현금흐름이 마이너스인 코스피 기업",
+   "conditions": [
+    [
+     "operating_cash_flow",
+     "value",
+     "<",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "자산총계 10조 이상인 상장사는 몇 곳이야?",
+   "conditions": [
+    [
+     "total_assets",
+     "value",
+     ">=",
+     10000000000000
+    ]
+   ],
+   "sort": "total_assets",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "EPS 만원 이상인 종목",
+   "conditions": [
+    [
+     "eps",
+     "value",
+     ">=",
+     10000
+    ]
+   ],
+   "sort": "eps",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "매출 두 배 넘게 성장한 회사",
+   "conditions": [
+    [
+     "revenue",
+     "growth",
+     ">",
+     100
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "영업이익 50% 이상 증가한 코스닥 종목",
+   "conditions": [
+    [
+     "operating_profit",
+     "growth",
+     ">=",
+     50
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "총자산이익률 상위 7개",
+   "conditions": [],
+   "sort": "roa",
+   "by_growth": false,
+   "descending": true,
+   "limit": 7,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "별도 기준 매출 상위 3개 회사",
+   "conditions": [],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 3,
+   "market": "",
+   "year": 2025,
+   "basis": "OFS"
+  },
+  {
+   "question": "당기순이익 하위 5곳",
+   "conditions": [],
+   "sort": "net_income",
+   "by_growth": false,
+   "descending": false,
+   "limit": 5,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "영업이익 1000억원 이상이고 전년보다 늘어난 회사",
+   "conditions": [
+    [
+     "operating_profit",
+     "value",
+     ">=",
+     100000000000
+    ],
+    [
+     "operating_profit",
+     "growth",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "돈 많이 버는 코스닥 회사 10군데",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "부채비율 높은 순으로 상장사 5개",
+   "conditions": [],
+   "sort": "debt_ratio",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "매출액 영업이익률 순위 상위 10개 기업",
+   "conditions": [],
+   "sort": "operating_margin",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "영업이익 감소율이 큰 회사",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": true,
+   "descending": false,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "코스피에서 순이익 100억 이하 흑자 기업",
+   "conditions": [
+    [
+     "net_income",
+     "value",
+     ">",
+     0
+    ],
+    [
+     "net_income",
+     "value",
+     "<=",
+     10000000000
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "부채가 자산보다 많은 회사",
+   "refuse": true
+  },
+  {
+   "question": "매출이 꾸준히 는 회사",
+   "refuse": true
+  },
+  {
+   "question": "시총 1조 넘는 회사",
+   "refuse": true
+  },
+  {
+   "question": "외국인이 많이 산 종목",
+   "refuse": true
+  },
+  {
+   "question": "PBR 1배 이하 회사 찾아줘",
+   "refuse": true
+  },
+  {
+   "question": "망하지 않을 회사",
+   "refuse": true
+  },
+  {
+   "question": "직원 1000명 이상인 회사",
+   "refuse": true
+  },
+  {
+   "question": "매출 상위 10개 회사 2분기 기준",
+   "refuse": true
+  },
+  {
+   "question": "5년 연속 흑자 기업",
+   "refuse": true
+  },
+  {
+   "question": "영업이익 상위 10개 추천해줘",
+   "refuse": true
+  }
+ ],
+ "fresh2": [
+  {
+   "question": "매출 상위 30위까지 보여줘 전체 상장사",
+   "conditions": [],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 30,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "영업손실 난 코스피 회사",
+   "conditions": [
+    [
+     "operating_profit",
+     "value",
+     "<",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "순이익률이 25% 이상인 코스닥 업체",
+   "conditions": [
+    [
+     "net_margin",
+     "value",
+     ">=",
+     25
+    ]
+   ],
+   "sort": "net_margin",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "매출은 늘고 영업이익은 줄어든 기업",
+   "conditions": [
+    [
+     "revenue",
+     "growth",
+     ">",
+     0
+    ],
+    [
+     "operating_profit",
+     "growth",
+     "<",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "부채비율이 200%가 넘는 코스피 회사 부채비율 높은 순",
+   "conditions": [
+    [
+     "debt_ratio",
+     "value",
+     ">",
+     200
+    ]
+   ],
+   "sort": "debt_ratio",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "자본총계 상위 8개 기업",
+   "conditions": [],
+   "sort": "total_equity",
+   "by_growth": false,
+   "descending": true,
+   "limit": 8,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "ROA 10% 이상 회사",
+   "conditions": [
+    [
+     "roa",
+     "value",
+     ">=",
+     10
+    ]
+   ],
+   "sort": "roa",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "2024년 영업이익 순위 상위 5곳",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "",
+   "year": 2024,
+   "basis": ""
+  },
+  {
+   "question": "영업이익이 작년보다 두 배 이상 늘어난 코스피 회사",
+   "conditions": [
+    [
+     "operating_profit",
+     "growth",
+     ">=",
+     100
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSPI",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "영업이익 적자전환한 코스닥 기업 알려줘",
+   "conditions": [
+    [
+     "operating_profit",
+     "turn",
+     "<",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "2년 연속 영업이익 흑자인 회사 중 매출 상위 5곳",
+   "conditions": [
+    [
+     "operating_profit",
+     "streak_sign",
+     ">",
+     2
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "잉여현금흐름이 1조 이상인 회사",
+   "conditions": [
+    [
+     "free_cash_flow",
+     "value",
+     ">=",
+     1000000000000
+    ]
+   ],
+   "sort": "free_cash_flow",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "매출 1000억 미만이면서 순이익 100억 이상인 회사",
+   "conditions": [
+    [
+     "revenue",
+     "value",
+     "<",
+     100000000000
+    ],
+    [
+     "net_income",
+     "value",
+     ">=",
+     10000000000
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "현금흐름이 좋은 회사",
+   "refuse": true
+  },
+  {
+   "question": "영업이익률 개선된 회사",
+   "conditions": [
+    [
+     "operating_margin",
+     "growth",
+     ">",
+     0
+    ]
+   ],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": "",
+   "explicit_sort": false
+  },
+  {
+   "question": "이익이 가장 많은 상장사는 어디야",
+   "conditions": [],
+   "sort": "operating_profit",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "매출 규모 1위 기업",
+   "conditions": [],
+   "sort": "revenue",
+   "by_growth": false,
+   "descending": true,
+   "limit": 1,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "부채총계가 100조 넘는 곳",
+   "conditions": [
+    [
+     "total_liabilities",
+     "value",
+     ">",
+     100000000000000
+    ]
+   ],
+   "sort": "total_liabilities",
+   "by_growth": false,
+   "descending": true,
+   "limit": 10,
+   "market": "",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "코스닥 ROE 상위 5",
+   "conditions": [],
+   "sort": "roe",
+   "by_growth": false,
+   "descending": true,
+   "limit": 5,
+   "market": "KOSDAQ",
+   "year": 2025,
+   "basis": ""
+  },
+  {
+   "question": "영업이익률이 매출 성장률보다 높은 회사",
+   "refuse": true
+  },
+  {
+   "question": "상장한 지 얼마 안 된 회사",
+   "refuse": true
+  },
+  {
+   "question": "주가 많이 오른 종목",
+   "refuse": true
+  },
+  {
+   "question": "삼성 계열사 매출 순위",
+   "refuse": true
+  },
+  {
+   "question": "서울에 있는 회사 매출 순위",
+   "refuse": true
+  },
+  {
+   "question": "내년에 매출 늘어날 회사",
+   "refuse": true
+  },
+  {
+   "question": "배당성향 30% 이상 기업",
+   "refuse": true
+  }
+ ]
+}

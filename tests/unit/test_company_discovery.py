@@ -1,7 +1,6 @@
 """주제로 기업 찾기: 주제 추출, 판정 결과 구성, 색인 검색."""
 import sqlite3
 from array import array
-from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -23,7 +22,7 @@ CANDIDATES = [Candidate(Profile(c.corp_code, c.corp_name, c.stock_code, "사업�
 
 
 class FakeIndex:
-    def search(self, theme, *, keywords, limit):
+    def search(self, theme, *, keywords, limit, names=None):
         return CANDIDATES
 
 
@@ -62,6 +61,7 @@ class FakeRepo:
     ("1위 회사는 뭐 만드는 곳이야?", None),
     ("두 번째 회사 매출은?", None),
     ("우선주는?", None),
+    ("기아 최대주주 지분율은?", None),
     ("이번 주 날씨", None),
     ("맥주 매출은?", None),
     ("이익률이 높은 회사는?", None),
@@ -131,7 +131,7 @@ def test_no_evidence_means_not_related():
 
 
 def test_rejects_advice_other_year_and_no_match():
-    for question in ("메모리 관련 종목 추천해줘", "메모리 관련 회사 2023년 매출"):
+    for question in ("메모리 관련 종목 추천해줘", "메모리 관련 회사 2022년 매출"):
         with pytest.raises(QueryError):
             _answer(question)
     with pytest.raises(QueryError):
@@ -177,3 +177,28 @@ def test_index_combines_meaning_and_words(tmp_path, monkeypatch):
 
     monkeypatch.setattr(company_index, "Embedder", FakeEmbedder)
     assert [c.profile.corp_code for c in CompanyIndex(tmp_path).search("메모리 관련")] == ["1", "2"]
+
+
+def test_changed_companies_are_filtered(monkeypatch):
+    """늘어난 회사를 물으면 줄어든 회사는 제외."""
+    past = {"1": Decimal(1), "2": Decimal(9_999_999_999_999)}
+    monkeypatch.setattr("dart_agent.agent.company_discovery.history_of",
+                        lambda fact, basis, year, data_dir: {2025: Decimal(fact["value"]),
+                                                             2024: past[fact["corp_code"]]})
+    grew = _answer("메모리 관련 회사 중 작년보다 매출 늘어난 곳")
+    assert [c["corp_code"] for c in grew["companies"]] == ["1"]
+    assert "2곳 중 1곳" in grew["answer"]
+    fell = _answer("메모리 회사 중 매출 줄어든 곳")
+    assert [c["corp_code"] for c in fell["companies"]] == ["2"]
+
+
+def test_condition_is_not_a_theme():
+    assert parse_theme("배당 많이 주는 회사 찾아줘", ROSTER) is None
+    assert parse_theme("직원 많은 회사 알려줘", ROSTER) is None
+
+
+def test_broad_keywords_are_dropped(monkeypatch, tmp_path):
+    monkeypatch.setattr("dart_agent.agent.company_discovery.SYNONYM_PATH", tmp_path / "none.json")
+    monkeypatch.setattr("dart_agent.agent.company_discovery._request_json", lambda *a, **k: {
+        "full_name": "반도체 생산", "other_names": ["공정"], "products": ["메모리", "파운드리"]})
+    assert expand_keywords("반도체") == ("메모리", "파운드리")

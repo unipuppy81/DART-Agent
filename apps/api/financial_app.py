@@ -6,6 +6,7 @@ import os
 import secrets
 import threading
 import time
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
@@ -15,7 +16,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from dart_agent.agent.financial_query import QueryError, _select_companies, answer_question
+from dart_agent.agent.financial_query import (
+    QueryError, _select_companies, answer_question, companies_without_revenue, has_metric_alias,
+)
+from dart_agent.agent.yearly_comparison import mentions_past, strip_when
 from dart_agent.agent.conversation_context import (ConversationContext, context_from_result, expand_followup)
 from dart_agent.agent.llm_financial import LLMServiceError
 from dart_agent.agent.local_llm_financial import answer_with_local_llm
@@ -23,18 +27,29 @@ from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 from dart_agent.agent.analysis_orchestrator import run_analysis_agent
 from dart_agent.agent.company_discovery import (
     MARGIN_NOTE, answer_company_discovery, answer_free_cash_flow, answer_list_followup, parse_theme,
+    sector_pattern,
 )
 from dart_agent.agent.conversation_memory import (
-    ConversationStore, load_aliases, remember, replace_aliases, resolve,
+    ConversationStore, load_aliases, reject_unknown_company, remember, replace_aliases, resolve,
+)
+from dart_agent.agent.company_overview import Overview, answer_overview, plan_overview, read_basis
+from dart_agent.agent.event_search import (
+    EventPlan, answer_company_events, answer_event_search, company_events, event_evidence, heading, plan_events,
+    read_kinds,
 )
 from dart_agent.agent.free_cash_flow import mentions_fcf
 from dart_agent.agent.integrated_analysis import run_integrated_analysis
+from dart_agent.agent.screening import (
+    Plan, answer_company_ratios, answer_screen, company_ratios, plan_screen,
+)
 from dart_agent.agent.question_router import (
-    GUIDE, ROUTE_NAMES, names_company, reject_advice, route_question,
+    GUIDE, ROUTE_NAMES, names_company, reject_advice, route_question, table_item,
 )
 from dart_agent.disclosures.filing_answer import answer_from_filing
 from dart_agent.disclosures.filing_rag import FilingRagError
+from dart_agent.disclosures.table_search import answer_from_tables, table_topic
 from dart_agent.disclosures.vector_search import combined_retriever
+from dart_agent.storage.postgres_events import Coverage, find_events, read_coverage
 
 
 app = FastAPI(title="DART 재무 채팅", version="0.3.0", docs_url=None, redoc_url=None)
@@ -91,6 +106,13 @@ class PassOnlyFinancialRepository(PostgresFinancialRepository):
         return [row for row in super().financials(request)
                 if row.get("quality_status") == "pass"]
 
+    def event_coverage(self):
+        """증자·사채·자사주 공시를 모은 기간."""
+        return read_coverage(self.connection)
+
+    def events(self, kinds, start, end, corp_codes=None):
+        return find_events(self.connection, kinds, start, end, corp_codes)
+
 
 class AskBody(BaseModel):
     question: str = Field(min_length=3, max_length=300)
@@ -118,45 +140,136 @@ def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session
     roster = repository.list_companies(base)
     options = {"as_of": body.as_of, "year": body.default_year}
     session_id, memory = _MEMORY.get(session_id)
-    asked = replace_aliases(question, roster, load_aliases(ALIAS_PATH))
+    aliases = load_aliases(ALIAS_PATH)
+    reject_unknown_company(question, roster, aliases)
+    asked = replace_aliases(question, roster, aliases)
 
-    theme = parse_theme(asked, roster)
+    coverage = repository.event_coverage() if memory.event or read_kinds(asked)[0] else None
+    event = plan_events(asked, roster, coverage, memory)
+    if event is not None:
+        reject_advice(asked)
+        result = _answer_events(repository, asked, event, coverage, roster, options)
+        named = ", ".join(c.corp_name for c in event.companies)
+        expanded = asked if not named or names_company(asked, roster) else f"{named} {asked}"
+        remember(memory, expanded, "event", {**result, "event_plan": event}, roster)
+        for key in ("found", "pool", "screen", "within"):
+            result.pop(key, None)
+        return _route_result(result, "event", session_id, question, expanded)
+
+    plan = plan_screen(asked, roster, memory, year=body.default_year)
+    if plan is not None:
+        reject_advice(asked)
+        result = _answer_plan(repository, asked, plan, roster, options)
+        remember(memory, asked, "screen", result, roster)
+        for key in ("found", "pool", "screen", "within"):
+            result.pop(key, None)
+        return _route_result(result, "screen", session_id, question, asked)
+
+    # 증감 표현이 주제어에 섞이지 않게 제거
+    compared = has_metric_alias(asked) and mentions_past(asked)
+    whole = plan_overview(asked, roster) is not None
+    theme = None if whole else parse_theme(strip_when(asked) if compared else asked, roster)
     if theme is not None:
         result, route, expanded = answer_company_discovery(
             repository, asked, theme, roster, **options), "discovery", asked
     else:
         reject_advice(asked)
-        resolved = resolve(asked, memory, roster)
+        resolved = resolve(asked, memory, roster,
+                           lambda companies: companies_without_revenue(repository, companies, **options))
         expanded = resolved.question
         if len(expanded) > 300:
             raise QueryError("앞 대화를 포함한 질문이 300자를 넘었습니다. 질문을 짧게 적어 주세요.")
         if resolved.on_list:
             result, route = answer_list_followup(
-                repository, expanded, memory.theme, memory.found, roster, **options), "discovery"
+                repository, expanded, memory.theme, memory.found, roster,
+                related=not memory.screened, **options), "discovery"
         elif not names_company(expanded, roster):
             raise QueryError(GUIDE)
+        elif overview := plan_overview(expanded, roster):
+            result, route = answer_overview(repository, expanded, overview, **options), "overview"
         elif mentions_fcf(expanded):
             result, route = answer_free_cash_flow(
                 repository, expanded, _select_companies(expanded, roster), **options), "financial"
+        elif ratios := company_ratios(expanded):
+            result, route = answer_company_ratios(
+                repository, expanded, _select_companies(expanded, roster), ratios, **options), "financial"
         else:
             route = route_question(expanded, roster)
-            result = _run_route(repository, body, route, expanded)
+            if route == "overview":
+                overview = Overview(_select_companies(expanded, roster)[0], read_basis(expanded))
+                result = answer_overview(repository, expanded, overview, **options)
+            else:
+                result = _run_route(repository, body, route, expanded, roster)
+                route = result.pop("route", route)
     remember(memory, expanded, route, result, roster)
     result.pop("found", None)
     return _route_result(result, route, session_id, question, expanded)
 
 
-def _run_route(repository: PassOnlyFinancialRepository, body: AskBody, route: str, question: str) -> dict:
-    if route == "filing":
-        return answer_from_filing(DATA_DIR, question, year=body.default_year,
-                                  retriever=combined_retriever(DATA_DIR))
+def _answer_events(repository: PassOnlyFinancialRepository, question: str, plan: EventPlan, coverage: Coverage,
+                   roster: list, options: dict) -> dict:
+    """회사별 사건, 전체 검색, 사건이 있는 회사의 재무 순위 중 알맞은 답."""
+    if plan.companies:
+        return answer_company_events(repository, question, plan, coverage)
+    if plan.theme:
+        found = answer_company_discovery(repository, f"{plan.theme} 관련 회사", plan.theme, roster, **options)["found"]
+        inside = {item.corp_code for item in found} & set(plan.within or (c.corp_code for c in roster))
+        plan = replace(plan, within=tuple(inside), theme="", scope=f"'{plan.theme}' 관련 회사")
+    if plan.screen is None:
+        return answer_event_search(repository, question, plan, roster, coverage)
+    evidence = event_evidence(company_events(repository, plan), roster)
+    if not evidence:
+        raise QueryError(f"{heading(plan)}가 없습니다. ({plan.start}~{plan.end})")
+    screen = replace(plan.screen, notes=(*plan.screen.notes, *plan.notes))
+    result = answer_screen(repository, question, screen, roster, within=tuple(evidence), evidence=evidence,
+                           label=heading(plan), **options)
+    return {**result, "answer": f"{result['answer']}\n- 사건 자료는 {plan.start}~{plan.end}에 결정해 공시한 계획입니다."}
+
+
+def _answer_plan(repository: PassOnlyFinancialRepository, question: str, plan: Plan, roster: list,
+                 options: dict) -> dict:
+    """전체 상장사, 앞의 목록, 주제로 찾은 회사 중 정해진 범위에서 순위·조건 검색."""
+    if not plan.theme:
+        return answer_screen(repository, question, plan.screen, roster, within=plan.within, **options)
+    found = answer_company_discovery(repository, f"{plan.theme} 관련 회사", plan.theme, roster, **options)["found"]
+    if sector_pattern(plan.theme):
+        found = [item for item in found if item.relation == "core"] or found
+    evidence = {item.corp_code: item for item in found}
+    result = answer_screen(repository, question, plan.screen, roster, within=tuple(evidence), theme=plan.theme,
+                           evidence=evidence, **options)
+    return {**result, "searched_theme": True}
+
+
+def _answer_document(body: AskBody, route: str, question: str, roster: list) -> dict:
+    """표와 본문 중 한쪽에서 답을 못 찾으면 다른 쪽에서 검색. 답한 방식을 route로 표시."""
+    options = {"year": body.default_year}
+    known = table_topic(question) is not None
+    if route == "table":
+        result = answer_from_tables(DATA_DIR, question, item=None if known else table_item(question, roster),
+                                    **options)
+        if result["answered"]:
+            return {**result, "route": "table"}
+    text = answer_from_filing(DATA_DIR, question, retriever=combined_retriever(DATA_DIR), **options)
+    if route == "filing" and not text["answered"] and not known:
+        item = table_item(question, roster)
+        result = answer_from_tables(DATA_DIR, question, item=item, **options) if item else None
+        if result and result["answered"]:
+            return {**result, "route": "table"}
+    return {**text, "route": "filing"}
+
+
+def _run_route(repository: PassOnlyFinancialRepository, body: AskBody, route: str, question: str,
+               roster: list) -> dict:
+    if route in ("filing", "table"):
+        return _answer_document(body, route, question, roster)
     if route == "integrated":
         return run_integrated_analysis(repository, question, as_of=body.as_of,
                                        default_year=body.default_year, data_dir=DATA_DIR, use_llm=False)
     if route == "analysis":
         return run_analysis_agent(repository, question, as_of=body.as_of,
-                                  default_year=body.default_year, use_llm=True)
-    result = answer_with_local_llm(repository, question, as_of=body.as_of, default_year=body.default_year)
+                                  default_year=body.default_year, use_llm=True, data_dir=DATA_DIR)
+    result = answer_with_local_llm(repository, question, as_of=body.as_of, default_year=body.default_year,
+                                   data_dir=DATA_DIR)
     if any(f.get("metric_code") == "operating_margin" and f.get("available") and float(f["value"]) > 100
            for f in result.get("facts") or []):
         result = {**result, "answer": f"{result['answer']}\n\n※ {MARGIN_NOTE}"}

@@ -13,6 +13,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
+from dart_agent.financial.standardization import SUPPORTED_REPORTS, statement_periods
 from dart_agent.ingestion.batch_full_financials import load_collection_queue
 
 
@@ -67,22 +68,25 @@ def _read_metrics(path: Path, company: dict[str, str], year: int, report_code: s
     """게시할 표준 지표의 범위·통화·금액 확인"""
 
     metrics: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     try:
         with path.open(encoding="utf-8-sig", newline="") as file:
             for row in csv.DictReader(file):
                 for field, expected in (
                     ("corp_code", company["corp_code"]), ("stock_code", company["stock_code"]),
                     ("bsns_year", str(year)), ("reprt_code", report_code), ("fs_div", basis),
-                    ("source_sha256", source_hash), ("period_basis", "annual"),
+                    ("source_sha256", source_hash),
                     ("currency", "KRW"),
                 ):
                     if row.get(field) != expected:
                         raise ValueError(f"{path}: {field} 불일치")
+                period_basis = row.get("period_basis", "")
+                if period_basis not in dict(statement_periods(report_code, row.get("sj_div", ""))):
+                    raise ValueError(f"{path}: period_basis 불일치")
                 code = row.get("metric_code", "")
-                if not code or code in seen:
+                if not code or (code, period_basis) in seen:
                     raise ValueError(f"{path}: 지표 중복 또는 누락: {code}")
-                seen.add(code)
+                seen.add((code, period_basis))
                 if not row.get("rcept_no") or not row.get("row_sha256"):
                     raise ValueError(f"{path}: 출처 정보 누락")
                 try:
@@ -93,7 +97,7 @@ def _read_metrics(path: Path, company: dict[str, str], year: int, report_code: s
                     raise ValueError(f"{path}: KRW 금액의 정수성 오류")
                 metrics.append({
                     "metric_code": code, "metric_name": row.get("metric_name", ""),
-                    "amount": amount, "currency": "KRW", "period_basis": "annual",
+                    "amount": amount, "currency": "KRW", "period_basis": period_basis,
                     "rcept_no": row["rcept_no"], "sj_div": row.get("sj_div", ""),
                     "account_id": row.get("account_id", ""),
                     "account_nm": row.get("account_nm", ""),
@@ -188,8 +192,8 @@ def prepare_tasks(data_dir: Path, as_of: str, year: int,
                   report_code: str = "11011") -> list[QualityTask]:
     """전체 수집 대기열 사전검사 후 적재 대상 구성"""
 
-    if report_code != "11011" or not 2015 <= year <= 2100:
-        raise ValueError("연간 사업보고서(11011)와 유효한 사업연도만 지원")
+    if report_code not in SUPPORTED_REPORTS or not 2015 <= year <= 2100:
+        raise ValueError("사업보고서(11011)·3분기보고서(11014)와 유효한 사업연도만 지원")
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()
     except ValueError as exc:

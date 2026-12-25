@@ -28,8 +28,10 @@ QUEUE_COLUMNS = (
 )
 
 PREFERRED_SUFFIX = re.compile(r"(?:\d+우[A-D]?|우[A-D]?|우선주)$", re.IGNORECASE)
-SPAC_TOKEN = re.compile(r"스팩|기업인수목적|\bSPAC\b", re.IGNORECASE)
-REIT_TOKEN = re.compile(r"리츠|부동산투자회사|\bREIT(?:S)?\b", re.IGNORECASE)
+# '아인스팩씨엔에스', '메리츠금융지주'처럼 이름에 글자만 든 일반 회사는 제외
+SPAC_TOKEN = re.compile(r"기업인수목적|스팩(?=\s|$)|스팩\s*\d+\s*호|\d+\s*호\s*스팩|\bSPAC\b", re.IGNORECASE)
+REIT_TOKEN = re.compile(r"부동산투자회사|리츠(?=\s|$)|\bREIT(?:S)?\b", re.IGNORECASE)
+NAME_ONLY_CANDIDATES = {"SPAC_CANDIDATE", "REIT_CANDIDATE"}
 ETF_ETN_TOKEN = re.compile(r"\bETF\b|\bETN\b|상장지수펀드|상장지수증권", re.IGNORECASE)
 VALID_MARKETS = {"KOSPI", "KOSDAQ"}
 VALID_MATCH_STATUSES = {
@@ -53,12 +55,17 @@ def classify_listing(row: dict[str, str]) -> tuple[str, str, str, str]:
     share_kind = row.get("share_kind", "")
     security_group = row.get("security_group", "")
     names = _names(row)
+    if special in NAME_ONLY_CANDIDATES:
+        # 이름만 보고 붙인 후보 표시는 아래에서 다시 판단
+        special = ""
 
     if share_type not in VALID_SHARE_TYPES:
         raise ValueError(f"잘못된 주식종류: {share_type!r}")
     if share_type == "PREFERRED" and ("우선" in share_kind or "KRX_KIND_STKCERT" in source):
         return "PREFERRED", "CONFIRMED", "KRX 주식종류", "EXCLUDE_SECURITY"
-    if share_type == "PREFERRED" or any(PREFERRED_SUFFIX.search(name.strip()) for name in (row.get("isu_nm", ""), row.get("isu_abbrv", "")) if name):
+    # 보통주는 종목코드가 0으로 끝남
+    common_code = row.get("stock_code", "").endswith("0")
+    if share_type == "PREFERRED" or not common_code and any(PREFERRED_SUFFIX.search(name.strip()) for name in (row.get("isu_nm", ""), row.get("isu_abbrv", "")) if name):
         return "PREFERRED", "CANDIDATE", "종목명 우선주 표기", "HOLD_TYPE"
 
     if "부동산투자회사" in security_group or (special == "REIT" and "KRX_SECUGRP" in source):
@@ -107,8 +114,12 @@ def select_listing_companies(
     *,
     include_provisional: bool = False,
     policy_version: str = "2026-12-22.v1",
+    confirmed_names: frozenset[tuple[str, str]] = frozenset(),
 ) -> tuple[list[dict[str, str]], list[dict[str, str]], list[dict[str, str]], list[dict[str, str]], dict[str, Any]]:
-    """종목 1개씩 검토하고 기업당 대표 종목 1개 선정"""
+    """종목 1개씩 검토하고 기업당 대표 종목 1개 선정
+
+    confirmed_names는 표기는 달라도 같은 회사로 확인한 (고유번호, 종목코드).
+    """
 
     _validate_rows(rows, base_date)
     keyed_rows = {(r["market"], r["stock_code"]): r for r in rows}
@@ -154,7 +165,7 @@ def select_listing_companies(
         securities.sort(key=lambda r: (r["market"], r["stock_code"]))
         primary_options = [
             r for r in securities
-            if r["match_status"] == "matched"
+            if (r["match_status"] == "matched" or (corp_code, r["stock_code"]) in confirmed_names)
             and classified[(r["market"], r["stock_code"])][0] in {"COMMON", "UNKNOWN"}
         ]
         confirmed = [

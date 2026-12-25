@@ -15,7 +15,7 @@ def main() -> None:
     parser.add_argument("--as-of", required=True, help="상장기업 기준일")
     parser.add_argument("--year", required=True, type=int, help="사업연도")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
-    parser.add_argument("--report-code", default="11011", choices=("11011",))
+    parser.add_argument("--report-code", default="11011", choices=("11011", "11014"))
     parser.add_argument("--max-companies", type=int, default=20)
     parser.add_argument("--retry-failed", action="store_true")
     parser.add_argument("--execute", action="store_true", help="기본은 미리보기")

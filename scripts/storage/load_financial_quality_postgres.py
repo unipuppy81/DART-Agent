@@ -18,11 +18,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="검증 보고서 기반 PostgreSQL 재무지표 적재")
     parser.add_argument("--as-of", required=True, help="상장기업 기준일 YYYYMMDD")
     parser.add_argument("--year", required=True, type=int, help="사업연도")
+    parser.add_argument("--report-code", default="11011", choices=("11011", "11014"))
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--execute", action="store_true", help="실제 DB 반영(기본 미리보기)")
     args = parser.parse_args()
     try:
-        tasks = prepare_tasks(args.data_dir, args.as_of, args.year)
+        tasks = prepare_tasks(args.data_dir, args.as_of, args.year, args.report_code)
     except (ValueError, OSError) as exc:
         print(f"DB 적재 사전검사 실패: {exc}", file=sys.stderr)
         return 1

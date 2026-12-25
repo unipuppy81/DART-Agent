@@ -4,19 +4,17 @@
 
 검색 하이브리드 기본 전환, 즉시 복귀 옵션, PASS 기업 사업보고서 대량 수집의 안전한 재개, 검색 품질 및 종합분석 통합 검증.
 
-## 적용
+## 실행
 
-기존 패치들이 설치된 `C:\Projects\DART-Agent`에 이 ZIP의 **프로젝트 상대 경로 그대로** 덮어씁니다. DB 스키마와 기존 data/는 변경하지 않습니다. 설치 스크립트를 다시 실행할 필요는 없습니다.
-
-### 1. 한 번에 전체 검증
+### 1. 검증
 
 ```powershell
-python tools/verify_bigstep.py
+python -m pytest -q
+python scripts/evaluation/evaluate_filing_search.py --benchmark benchmarks/filing_search_extended.json --methods lexical section_aware hybrid --output-dir data/reports/filing_search_quality/bigstep
+python scripts/ingestion/collect_filing_archive_all.py --max-companies 50
 ```
 
-이 명령은 전체 unit 테스트, 기존 24문항 3검색기 비교, 인간 판정 재평가(기존 검색 결과 CSV가 있을 때), 신규 10개 기업 탐색, 실제 DB+공시 종합분석, 수집 대상 미리보기를 실행합니다. **다운로드는 하지 않습니다.**
-
-핵심 결과는 `data/reports/integrated_analysis/bigstep_comparison.md`, 같은 경로 `.json`, `data/reports/filing_search_quality/bigstep/`에 저장됩니다. API 키는 출력하지 않습니다.
+전체 테스트, 24문항 검색기 비교, 수집 대상 미리보기입니다. **다운로드는 하지 않습니다.**
 
 ### 2. 사업보고서 수집 확대
 
@@ -54,4 +52,4 @@ python scripts/agent/run_integrated_analysis.py "삼성전자와 SK하이닉스�
 
 ## 회귀 기준
 
-신규 패치 관련 격리 테스트: 108개 통과. 사용자의 434개 이상 전체 테스트와 실제 DB/원문 연동 확인은 `python tools/verify_bigstep.py` 실행 결과를 기준으로 판단해야 합니다.
+전체 테스트와 위의 검색 평가, 종합분석 결과로 판단합니다.

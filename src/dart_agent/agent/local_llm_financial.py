@@ -6,6 +6,7 @@ import json
 import os
 import re
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlsplit
 
@@ -13,6 +14,8 @@ from dart_agent.agent.financial_query import (
     Company, FinancialRepository, METRIC_NAMES, QueryError, _YEAR, _select_companies, answer_question, answer_cross_basis_question, has_both_financial_bases,
     has_metric_alias, reject_unsupported_scope,
 )
+from dart_agent.agent.quarterly import answer_quarter, detect_quarter
+from dart_agent.agent.yearly_comparison import answer_period, detect_period
 from dart_agent.agent.llm_financial import (
     LLMServiceError, PROMPT, SCHEMA, UNSUPPORTED, validate_plan,
     reject_ambiguous_metric_question,
@@ -187,18 +190,38 @@ def answer_with_local_llm(
     model: str | None = None, base_url: str | None = None,
     transport_post: Callable[..., Any] | None = None,
     transport_get: Callable[..., Any] | None = None,
+    data_dir: Path = Path("data"),
 ) -> dict[str, Any]:
     """로컬 LLM 해석 후 검증된 SQL 도구만 사용."""
 
     if not 3 <= len(question.strip()) <= 300:
         raise QueryError("질문은 3~300자 사이여야 합니다.")
+    quarter = detect_quarter(question)
+    if quarter:
+        reject_ambiguous_metric_question(question)
+        choose = lambda text, companies: request_local_metrics(
+            text, companies, model=model, base_url=base_url,
+            transport_post=transport_post, transport_get=transport_get)
+        result = answer_quarter(repository, question, quarter, as_of=as_of,
+                                data_dir=data_dir, choose=choose)
+        result["interpreter"] = "deterministic_quarter"
+        return result
     if UNSUPPORTED.search(question):
         raise QueryError("지원 범위 밖의 질문입니다.")
     reject_unsupported_scope(question)
     reject_ambiguous_metric_question(question)
-    if has_both_financial_bases(question):
+    if has_both_financial_bases(question) and not detect_period(question, default_year):
         result = answer_cross_basis_question(repository, question, as_of=as_of, default_year=default_year)
         result["interpreter"] = "deterministic_cross_basis"
+        return result
+    period = detect_period(question, default_year)
+    if period:
+        choose = lambda text, companies: request_local_metrics(
+            text, companies, model=model, base_url=base_url,
+            transport_post=transport_post, transport_get=transport_get)
+        result = answer_period(repository, question, period, as_of=as_of, default_year=default_year,
+                               data_dir=data_dir, choose=choose)
+        result["interpreter"] = "deterministic_period"
         return result
     # Local explicit-metric fast path: validated deterministic query.
     # 원본 질문에 지표가 명시된 경우 추측이 필요 없으므로 Ollama 호출을 생략한다.

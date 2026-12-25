@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import io
-import json
 import zipfile
 from pathlib import Path
 
@@ -10,7 +9,7 @@ import pytest
 
 from dart_agent.clients.opendart import DartLimitError, DartAPIError
 from dart_agent.disclosures.filing_rag import (
-    FilingRagError, _zip_members, get_document_archive, load_manifests,
+    FilingRagError, get_document_archive, load_manifests,
     parse_archive, resolve_company, save_index, search_index, search_chunks,
 )
 
@@ -181,30 +180,6 @@ def test_web_route_without_db_or_ollama(tmp_path, monkeypatch):
         assert yes.json()['matches']
         assert yes.json()['retrieval_method'] == 'lexical'
         assert '단어 검색 결과' in yes.json()['answer']
-
-
-def test_install_is_idempotent_and_does_not_replace_existing_chat(tmp_path):
-    import importlib.util
-    loader_path = Path(__file__).resolve().parents[2] / 'tools' / 'install_filing_rag.py'
-    spec = importlib.util.spec_from_file_location('install_filing_rag_test', loader_path)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    (tmp_path / 'apps' / 'api').mkdir(parents=True)
-    (tmp_path / 'apps' / 'web').mkdir(parents=True)
-    api = tmp_path / 'apps' / 'api' / 'financial_app.py'
-    web = tmp_path / 'apps' / 'web' / 'index.html'
-    api.write_text('# API\nmount_catalog(app)\n# stable\n', encoding='utf-8')
-    web.write_text('<select><option value="analysis">재무분석 Agent</option></select>\n'
-                   "const response = await fetch('/api/v1/financial-chat', {\n"
-                   '# stable web\n', encoding='utf-8')
-    assert '완료' in module.install(tmp_path)
-    assert '완료' in module.install(tmp_path)
-    assert api.read_text(encoding='utf-8').count('mount_filing_search(app)') == 1
-    assert web.read_text(encoding='utf-8').count('value="filing"') == 1
-    assert '# stable' in api.read_text(encoding='utf-8')
-    assert '# stable web' in web.read_text(encoding='utf-8')
-    assert (tmp_path / 'apps' / 'api' / 'financial_app.py.bak_filing_rag').exists()
 
 
 def test_db_read_only_query_uses_pass_filter(monkeypatch):

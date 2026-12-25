@@ -3,7 +3,7 @@ import pytest
 
 from dart_agent.agent.company_discovery import Found
 from dart_agent.agent.conversation_memory import (
-    Conversation, ConversationStore, Turn, replace_aliases, resolve,
+    Conversation, ConversationStore, Turn, reject_unknown_company, replace_aliases, resolve,
 )
 from dart_agent.agent.financial_query import Company, QueryError
 
@@ -76,3 +76,58 @@ def test_store_separates_and_expires_conversations():
     assert store.get("모르는 값")[1].last is None
     store._ttl = -1
     assert store.get(first)[1].last is None
+
+
+@pytest.mark.parametrize("question", [
+    "매출 늘어난 회사 찾아줘", "영업이익 큰 회사 알려줘", "배당 많이 주는 회사 찾아줘",
+])
+def test_company_search_does_not_reuse_previous_company(question):
+    roster = [Company("00126380", "삼성전자", "005930")]
+    memory = Conversation()
+    memory.add(Turn("삼성전자 매출은?", "financial", (roster[0],), ("revenue",)))
+    with pytest.raises(QueryError, match="주제"):
+        resolve(question, memory, roster)
+
+
+@pytest.mark.parametrize("question", [
+    "매출은?", "이 회사 매출이 늘었어?", "주요 고객 회사 알려줘", "뭐 하는 회사야?",
+])
+def test_followup_still_reuses_previous_company(question):
+    roster = [Company("00126380", "삼성전자", "005930")]
+    memory = Conversation()
+    memory.add(Turn("삼성전자 매출은?", "financial", (roster[0],), ("revenue",)))
+    assert resolve(question, memory, roster).question.startswith("삼성전자")
+
+
+LISTED = [Company("1", "KB금융", "105560"), Company("2", "신한지주", "055550"), Company("3", "삼성생명", "032830")]
+
+
+@pytest.mark.parametrize("question, message", [
+    ("동양생명 순이익은?", "동양생명"), ("그럼 신한카드는?", "신한지주의 자료"), ("국민은행 영업이익은?", "KB금융의 자료"),
+    ("메리츠화재 순이익은?", "메리츠화재"), ("가나다증권 매출은?", "가나다증권"),
+])
+def test_unknown_company_is_not_replaced_by_the_last_one(question, message):
+    with pytest.raises(QueryError, match=message):
+        reject_unknown_company(question, LISTED, {"삼성생보": "삼성생명", "신한금융지주": "신한지주"})
+
+
+@pytest.mark.parametrize("question", [
+    "삼성생명 순이익은?", "신용카드 매출은?", "생명보험 비중은?", "은행 회사 뭐 있어?", "증권사 순이익 순위", "영업이익은?",
+    "저축은행 중 ROE 높은 곳", "KB금융과 신한지주 비교", "신한금융지주 순이익은?",
+])
+def test_ordinary_words_are_not_companies(question):
+    reject_unknown_company(question, LISTED, {"삼성생보": "삼성생명", "신한금융지주": "신한지주"})
+
+
+def test_short_alias_needs_a_particle():
+    aliases = {"신한": "신한지주"}
+    assert replace_aliases("신한 순이익은?", LISTED, aliases) == "신한지주 순이익은?"
+    assert replace_aliases("신한은 어때?", LISTED, aliases) == "신한지주은 어때?"
+    assert replace_aliases("신한울 원전", LISTED, aliases) == "신한울 원전"
+
+
+def test_two_companies_asked_one_by_one_are_compared():
+    memory = Conversation(turns=[Turn("신한지주 순이익은?", "financial", (LISTED[1],), ("net_income",)),
+                                 Turn("KB금융 순이익은?", "financial", (LISTED[0],), ("net_income",))])
+    question = resolve("둘이 순이익 비교해줘", memory, LISTED).question
+    assert "신한지주" in question and "KB금융" in question

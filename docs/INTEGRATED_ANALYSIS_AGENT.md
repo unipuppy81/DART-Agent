@@ -9,13 +9,11 @@
 - Ollama 모드는 선택 사항입니다. 모델은 허용된 **근거 문단 ID**만 선택하며 재무 금액, 새로운 사실, 위험 등급을 생성하지 않습니다.
 - 원문에 해당되는 문단이 없다면 결과에 근거 없음이라고 명시합니다. 표의 재무 수치는 원문 검색에서 제외한 기존 파서 정책을 유지합니다.
 
-## 한 번에 설치 및 테스트
+## 실행
 
-ZIP을 `C:\Projects\DART-Agent`에 압축 해제합니다. 기존 `tools/install_filing_rag.py` 적용과 사업보고서 색인이 선행되어 있어야 합니다. 설치 시 기존 API/화면 백업은 Git에서 제외되는 `data/backups/integrated_analysis/`에 생성됩니다.
+사업보고서 색인이 먼저 있어야 합니다.
 
 ```powershell
-python tools/install_integrated_analysis.py
-python -m pytest -q tests/unit
 python scripts/agent/run_integrated_analysis.py "삼성전자와 SK하이닉스 2025년 수익성 사업구조 위험요인 비교" --output data/reports/integrated_analysis/company_comparison.md
 ```
 

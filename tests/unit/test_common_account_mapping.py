@@ -52,7 +52,7 @@ def test_verified_account_id_handles_company_labels(account_id, name, statement,
     assert output[0]["metric_code"] == metric
     assert output[0]["mapping_method"] == "account_id"
     assert manifest["name_fallback_metrics"] == []
-    assert MAPPING_VERSION == "2.0.0"
+    assert MAPPING_VERSION == "2.1.0"
 
 
 @pytest.mark.parametrize("label", [

@@ -11,15 +11,17 @@
 
 ## 최초 또는 반복 통합 검증 (PowerShell)
 
-프로젝트 루트 `C:\Projects\DART-Agent`에서 실행:
+프로젝트 루트에서 실행:
 
 ```powershell
-python tools/verify_filing_search_upgrade.py
+python -m pytest -q
+python scripts/evaluation/evaluate_filing_search.py --benchmark benchmarks/filing_search_extended.json --methods lexical section_aware hybrid --output-dir data/reports/filing_search_quality/extended
+python scripts/evaluation/probe_filing_search.py --output-dir data/reports/filing_search_quality/probes
 ```
 
 작업:
 
-1. 모든 단위 테스트 실행
+1. 전체 테스트 실행
 2. 24개 질문에 대해 `lexical`, `section_aware`, `hybrid` 검색 비교
 3. 신규 수집 기업 10곳에 대해 정답 미판정 사업·위험 관련 질문 탐색
 
@@ -34,7 +36,7 @@ python tools/verify_filing_search_upgrade.py
 - `data/evaluation/filing_search_review_extended.csv` — 24문항 결과의 사람 판정용 CSV
 - `data/evaluation/filing_search_probe_review.csv` — 새 10개 기업 문단의 사람 판정용 CSV
 
-**기존 `data/evaluation/filing_search_review.csv`는 건드리지 않는다.** CSV가 이미 있으면 새로운 파일도 자동 덮어쓰지 않는다. 보고서 JSON/Markdown은 재실행 시 갱신된다.
+판정용 CSV는 `--review-out 경로`를 붙였을 때만 만들며, 이미 있는 파일은 덮어쓰지 않는다. 보고서 JSON/Markdown은 재실행 시 갱신된다.
 
 ## 일반 검색과 개선 검색을 터미널에서 비교
 

@@ -267,7 +267,7 @@ def run_integrated_analysis(repository: FinancialRepository, question: str, *,
     # 다른 제한은 기존 재무분석 계획 검증을 그대로 통과해야 한다.
     financial_question = re.sub(r"공시\s*본문", "공시 근거", question)
     financial = run_analysis_agent(repository, financial_question, as_of=as_of,
-                                   default_year=default_year, use_llm=False)
+                                   default_year=default_year, use_llm=False, data_dir=Path(data_dir))
     year = financial["plan"]["year"]
     selected_topics = _topics(question)
     manifests = load_manifests(Path(data_dir))

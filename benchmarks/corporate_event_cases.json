@@ -1,0 +1,1226 @@
+[
+ {
+  "id": "company-01",
+  "kind": "company",
+  "question": "삼성전자 올해 자사주 얼마나 샀어?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20260821000616",
+     "amount": 14999999992000,
+     "shares": 53285968,
+     "date": "2026-08-21"
+    },
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20260318001062",
+     "amount": 7174300000000,
+     "shares": 37000000,
+     "date": "2026-03-18"
+    },
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20260129000003",
+     "amount": 3572800000000,
+     "shares": 22000000,
+     "date": "2026-01-28"
+    },
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20260107000715",
+     "amount": 2500200000000,
+     "shares": 18000000,
+     "date": "2026-01-07"
+    }
+   ],
+   "event_count": 4,
+   "total": 28247299992000
+  }
+ },
+ {
+  "id": "company-02",
+  "kind": "company",
+  "question": "삼전 작년에 자사주 판 거 내역 좀",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20251030000502",
+     "amount": 481395000,
+     "shares": 4790
+    },
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20250725000794",
+     "amount": 51356858500,
+     "shares": 779315
+    },
+    {
+     "corp_code": "00126380",
+     "rcept_no": "20250523000601",
+     "amount": 287545592500,
+     "shares": 5256775
+    }
+   ],
+   "event_count": 3
+  }
+ },
+ {
+  "id": "company-03",
+  "kind": "company",
+  "question": "하이닉스 유상증자 규모가 얼마고 신주는 몇 주 찍는 거야?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00164779",
+     "rcept_no": "20260710000008",
+     "amount": 40023070290000,
+     "shares": 17790000
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-04",
+  "kind": "company",
+  "question": "HD현대 교환사채 교환가액 얼마로 정해졌나요?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01205709",
+     "rcept_no": "20261027000277",
+     "price": 247000,
+     "amount": 588667443000
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-05",
+  "kind": "company",
+  "question": "엘앤에프 전환사채 전환가 알려주세요",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00398701",
+     "rcept_no": "20261202000450",
+     "price": 86020,
+     "amount": 266740000000
+    },
+    {
+     "corp_code": "00398701",
+     "rcept_no": "20261126000731",
+     "price": 72496,
+     "amount": 4000000000
+    },
+    {
+     "corp_code": "00398701",
+     "rcept_no": "20261126000724",
+     "price": 72496,
+     "amount": 16000000000
+    },
+    {
+     "corp_code": "00398701",
+     "rcept_no": "20261126000706",
+     "price": 78937,
+     "amount": 30300000000
+    },
+    {
+     "corp_code": "00398701",
+     "rcept_no": "20261119000274",
+     "price": 78937,
+     "amount": 121200000000
+    }
+   ],
+   "event_count": 5
+  }
+ },
+ {
+  "id": "company-06",
+  "kind": "company",
+  "question": "카카오 CB 찍은 적 있음? 전환가는?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00258801",
+     "rcept_no": "20250527000422",
+     "price": 37527,
+     "amount": 50182840320,
+     "date": "2025-05-22"
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-07",
+  "kind": "company",
+  "question": "루닛 유무상증자 언제 결정했어",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01397620",
+     "rcept_no": "20260420000223",
+     "date": "2026-01-30",
+     "amount": 211507328000
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-08",
+  "kind": "company",
+  "question": "알테오젠 무상증자로 새로 나오는 주식이 몇 주야?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00989619",
+     "rcept_no": "20260720000129",
+     "shares": 16190827,
+     "date": "2026-07-16"
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-09",
+  "kind": "company",
+  "question": "F&F 자사주 신탁계약 해지한 거 언제 언제야",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01568413",
+     "rcept_no": "20251106000388",
+     "date": "2025-11-06",
+     "amount": 10000000000
+    },
+    {
+     "corp_code": "01568413",
+     "rcept_no": "20250219001581",
+     "date": "2025-02-19",
+     "amount": 10000000000
+    }
+   ],
+   "event_count": 2
+  }
+ },
+ {
+  "id": "company-10",
+  "kind": "company",
+  "question": "케이씨씨가 교환사채 얼마어치 발행했지?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00105271",
+     "rcept_no": "20250704000050",
+     "amount": 882765000000,
+     "shares": 2054614
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-11",
+  "kind": "company",
+  "question": "HMM 자사주 매입 규모 알려줘",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00164645",
+     "rcept_no": "20250814003240",
+     "amount": 2143199981200,
+     "shares": 81801526,
+     "date": "2025-08-14"
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-12",
+  "kind": "company",
+  "question": "에코프로비엠 유증하면 주식 몇 주 늘어나나",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01160363",
+     "rcept_no": "20261013000198",
+     "shares": 9900990,
+     "amount": 886138605000
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-13",
+  "kind": "company",
+  "question": "두산퓨얼셀 신주인수권부사채 행사가액이랑 금액",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01412725",
+     "rcept_no": "20261111000278",
+     "price": 43704,
+     "amount": 100000000000
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-14",
+  "kind": "company",
+  "question": "LG화학 자사주 산 적 있나요?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00356361",
+     "rcept_no": "20261028000304",
+     "amount": 300000000000,
+     "date": "2026-10-28"
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-15",
+  "kind": "company",
+  "question": "메리츠금융지주 올해 자사주 신탁계약 체결 몇 번 했고 총 얼마야?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00860332",
+     "rcept_no": "20260828001650",
+     "amount": 500000000000,
+     "date": "2026-08-28"
+    },
+    {
+     "corp_code": "00860332",
+     "rcept_no": "20260326000277",
+     "amount": 700000000000,
+     "date": "2026-03-26"
+    },
+    {
+     "corp_code": "00860332",
+     "rcept_no": "20260209000461",
+     "amount": 200000000000,
+     "date": "2026-02-09"
+    }
+   ],
+   "event_count": 3,
+   "total": 1400000000000
+  }
+ },
+ {
+  "id": "company-16",
+  "kind": "company",
+  "question": "STX 감자 비율이 몇 프로야?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00138297",
+     "rcept_no": "20261013000426",
+     "percent": 99.14,
+     "date": "2026-09-16"
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-17",
+  "kind": "company",
+  "question": "현대차 2026년 10월에 자사주 얼마치 처분했어?",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00164742",
+     "rcept_no": "20261029000247",
+     "amount": 271545960000,
+     "shares": 917385
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-18",
+  "kind": "company",
+  "question": "태영건설 올해 유상증자 도대체 몇 번이나 했냐",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00153861",
+     "rcept_no": "20261223000698",
+     "amount": 30013245570,
+     "date": "2026-12-23"
+    },
+    {
+     "corp_code": "00153861",
+     "rcept_no": "20261130001433",
+     "amount": 38032505280,
+     "date": "2026-11-30"
+    },
+    {
+     "corp_code": "00153861",
+     "rcept_no": "20261029000415",
+     "amount": 27147170820,
+     "date": "2026-10-29"
+    },
+    {
+     "corp_code": "00153861",
+     "rcept_no": "20260930000687",
+     "amount": 23449995030,
+     "date": "2026-09-30"
+    },
+    {
+     "corp_code": "00153861",
+     "rcept_no": "20260827000833",
+     "amount": 50503666290,
+     "date": "2026-08-27"
+    }
+   ],
+   "event_count": 5
+  }
+ },
+ {
+  "id": "company-19",
+  "kind": "company",
+  "question": "SK이노베이션 전환사채 발행금액하고 전환가격 부탁드립니다",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00631518",
+     "rcept_no": "20251022000248",
+     "amount": 600009437500,
+     "price": 123642
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "company-20",
+  "kind": "company",
+  "question": "심텍이 올해 발행한 전환사채랑 신주인수권부사채 보여줘",
+  "expect": {
+   "events": [
+    {
+     "corp_code": "01095722",
+     "rcept_no": "20261126000721",
+     "amount": 150000000000,
+     "price": 106390
+    },
+    {
+     "corp_code": "01095722",
+     "rcept_no": "20261126000689",
+     "amount": 150000000000,
+     "price": 106390
+    }
+   ],
+   "event_count": 2
+  }
+ },
+ {
+  "id": "company-21",
+  "kind": "company",
+  "question": "네이버 전환사채 발행한 거 있어?",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "company-22",
+  "kind": "company",
+  "question": "대한항공 작년이나 올해 유상증자 했나요",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "company-23",
+  "kind": "company",
+  "question": "LG에너지솔루션 유증 공시 나온 적 있음?",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "company-24",
+  "kind": "company",
+  "question": "삼성전자 올해 감자 결정했어?",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "company-25",
+  "kind": "company",
+  "question": "두산로보틱스 자사주 취득 공시 있어?",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "list-01",
+  "kind": "list",
+  "question": "최근에 무상증자 발표한 회사들 알려줘",
+  "expect": {
+   "event_count": 13,
+   "company_count": 13,
+   "must_include": [
+    "한국피아이엠",
+    "케이피항공산업",
+    "넥스틴"
+   ]
+  }
+ },
+ {
+  "id": "list-02",
+  "kind": "list",
+  "question": "이번 달에 자사주 사겠다고 공시한 데 어디야?",
+  "expect": {
+   "event_count": 49,
+   "company_count": 49,
+   "must_include": [
+    "그린플러스",
+    "한국가구",
+    "일신바이오"
+   ]
+  }
+ },
+ {
+  "id": "list-03",
+  "kind": "list",
+  "question": "지난달 무상증자 결정한 종목",
+  "expect": {
+   "event_count": 4,
+   "company_count": 4,
+   "must_include": [
+    "슈피겐코리아",
+    "액트로",
+    "핑거스토리"
+   ]
+  }
+ },
+ {
+  "id": "list-04",
+  "kind": "list",
+  "question": "요즘 감자하는 회사 뭐 있어?",
+  "expect": {
+   "event_count": 11,
+   "company_count": 10,
+   "must_include": [
+    "형지글로벌",
+    "KD",
+    "롯데손해보험"
+   ]
+  }
+ },
+ {
+  "id": "list-05",
+  "kind": "list",
+  "question": "올해 BW 발행 결정한 회사 목록",
+  "expect": {
+   "event_count": 18,
+   "company_count": 16,
+   "must_include": [
+    "삼천당제약",
+    "심텍",
+    "다스코"
+   ]
+  }
+ },
+ {
+  "id": "list-06",
+  "kind": "list",
+  "question": "작년에 유무상증자 같이 한 회사들",
+  "expect": {
+   "event_count": 9,
+   "company_count": 9,
+   "must_include": [
+    "한국첨단소재",
+    "라온피플",
+    "에이비온"
+   ]
+  }
+ },
+ {
+  "id": "list-07",
+  "kind": "list",
+  "question": "최근 3개월 교환사채 발행 공시 보여주세요",
+  "expect": {
+   "event_count": 7,
+   "company_count": 5,
+   "must_include": [
+    "PS일렉트로닉스",
+    "코오롱",
+    "모트렉스"
+   ]
+  }
+ },
+ {
+  "id": "list-08",
+  "kind": "list",
+  "question": "2025년 하반기에 신주인수권부사채 찍은 기업은?",
+  "expect": {
+   "event_count": 17,
+   "company_count": 17,
+   "must_include": [
+    "젬백스",
+    "오텍",
+    "서울바이오시스"
+   ]
+  }
+ },
+ {
+  "id": "list-09",
+  "kind": "list",
+  "question": "최근 자사주 신탁계약 해지한 곳 알려줘",
+  "expect": {
+   "event_count": 77,
+   "company_count": 74,
+   "must_include": [
+    "DL이앤씨",
+    "영화금속",
+    "유니드비티플러스"
+   ]
+  }
+ },
+ {
+  "id": "list-10",
+  "kind": "list",
+  "question": "최근 자사주 처분 공시한 회사",
+  "expect": {
+   "event_count": 89,
+   "company_count": 81,
+   "must_include": [
+    "에프에스티",
+    "한화솔루션",
+    "SIMPAC"
+   ]
+  }
+ },
+ {
+  "id": "list-11",
+  "kind": "list",
+  "question": "2026년 2분기 무상증자 결정 회사 리스트",
+  "expect": {
+   "event_count": 16,
+   "company_count": 16,
+   "must_include": [
+    "큐리오시스",
+    "가온전선",
+    "알지노믹스"
+   ]
+  }
+ },
+ {
+  "id": "list-12",
+  "kind": "list",
+  "question": "지난달에 교환사채 발행 결정한 회사 있어?",
+  "expect": {
+   "none": true
+  }
+ },
+ {
+  "id": "rank-01",
+  "kind": "rank",
+  "question": "올해 자사주 제일 많이 산 회사 순위",
+  "expect": {
+   "top": [
+    "SK하이닉스",
+    "삼성전자",
+    "KB금융",
+    "신한지주",
+    "메리츠금융지주"
+   ]
+  }
+ },
+ {
+  "id": "rank-02",
+  "kind": "rank",
+  "question": "작년 유상증자 금액 큰 순서로 5개만",
+  "expect": {
+   "top": [
+    "한화에어로스페이스",
+    "고려아연",
+    "SK이노베이션",
+    "삼성SDI",
+    "포스코퓨처엠"
+   ]
+  }
+ },
+ {
+  "id": "rank-03",
+  "kind": "rank",
+  "question": "전환사채 가장 크게 발행한 회사는 어디야?",
+  "expect": {
+   "top": [
+    "삼성에스디에스"
+   ]
+  }
+ },
+ {
+  "id": "rank-04",
+  "kind": "rank",
+  "question": "작년에 BW 규모가 컸던 회사 top3",
+  "expect": {
+   "event_count": 18,
+   "company_count": 18,
+   "top": [
+    "엘앤에프",
+    "HLB",
+    "트리니티항공"
+   ]
+  }
+ },
+ {
+  "id": "rank-05",
+  "kind": "rank",
+  "question": "2025년 교환사채 발행액 상위 5개사",
+  "expect": {
+   "top": [
+    "LG화학",
+    "케이씨씨",
+    "HD한국조선해양",
+    "SKC",
+    "SK이노베이션"
+   ]
+  }
+ },
+ {
+  "id": "rank-06",
+  "kind": "rank",
+  "question": "올해 자사주 처분 금액이 많은 회사 순으로 알려줘",
+  "expect": {
+   "top": [
+    "삼성전자",
+    "SK하이닉스",
+    "현대자동차",
+    "기아"
+   ]
+  }
+ },
+ {
+  "id": "rank-07",
+  "kind": "rank",
+  "question": "자사주 신탁계약 체결 금액 큰 회사는?",
+  "expect": {
+   "event_count": 377,
+   "company_count": 299,
+   "top": [
+    "메리츠금융지주",
+    "KB금융",
+    "신한지주",
+    "우리금융지주",
+    "LG화학"
+   ]
+  }
+ },
+ {
+  "id": "rank-08",
+  "kind": "rank",
+  "question": "올해 감자비율이 제일 높은 회사",
+  "expect": {
+   "top": [
+    "STX",
+    "비비안"
+   ]
+  }
+ },
+ {
+  "id": "rank-09",
+  "kind": "rank",
+  "question": "올해 유상증자를 가장 자주 한 회사는?",
+  "expect": {
+   "top": [
+    "프리티"
+   ]
+  }
+ },
+ {
+  "id": "rank-10",
+  "kind": "rank",
+  "question": "작년에 자사주 매입 공시를 제일 여러 번 낸 회사가 어디지",
+  "expect": {
+   "event_count": 396,
+   "company_count": 291,
+   "top": [
+    "셀트리온"
+   ]
+  }
+ },
+ {
+  "id": "rank-11",
+  "kind": "rank",
+  "question": "작년 자사주 처분 횟수 많은 순",
+  "expect": {
+   "top": [
+    "위메이드",
+    "한올바이오파마"
+   ]
+  }
+ },
+ {
+  "id": "rank-12",
+  "kind": "rank",
+  "question": "올해 유무상증자 금액 큰 순서대로",
+  "expect": {
+   "event_count": 7,
+   "company_count": 7,
+   "top": [
+    "루닛",
+    "엘앤씨바이오",
+    "티엘비",
+    "뉴로메카",
+    "대동기어"
+   ]
+  }
+ },
+ {
+  "id": "rank-13",
+  "kind": "rank",
+  "question": "최근 3개월 전환사채 발행 규모 큰 회사 순위",
+  "expect": {
+   "top": [
+    "엘앤에프",
+    "두산퓨얼셀"
+   ]
+  }
+ },
+ {
+  "id": "rank-14",
+  "kind": "rank",
+  "question": "올해 교환사채 발행 횟수 1등은?",
+  "expect": {
+   "top": [
+    "PS일렉트로닉스"
+   ]
+  }
+ },
+ {
+  "id": "cond-01",
+  "kind": "condition",
+  "question": "올해 코스닥에서 신주인수권부사채 발행한 회사",
+  "expect": {
+   "event_count": 16,
+   "company_count": 14,
+   "must_include": [
+    "삼천당제약",
+    "심텍",
+    "삼진식품"
+   ]
+  }
+ },
+ {
+  "id": "cond-02",
+  "kind": "condition",
+  "question": "전환사채 3000억 이상 발행한 회사 찾아줘",
+  "expect": {
+   "must_include": [
+    "삼성에스디에스",
+    "현대건설",
+    "한국항공우주",
+    "두산퓨얼셀"
+   ],
+   "must_exclude": [
+    "KG모빌리티",
+    "디앤디파마텍"
+   ]
+  }
+ },
+ {
+  "id": "cond-03",
+  "kind": "condition",
+  "question": "코스피에서 제3자배정으로 5천억 넘게 유상증자한 곳",
+  "expect": {
+   "company_count": 3,
+   "must_include": [
+    "SK하이닉스",
+    "NAVER"
+   ],
+   "must_exclude": [
+    "삼성바이오로직스",
+    "한화솔루션",
+    "NH투자증권"
+   ]
+  }
+ },
+ {
+  "id": "cond-04",
+  "kind": "condition",
+  "question": "작년 유상증자 5000억원 이상인 기업",
+  "expect": {
+   "company_count": 7,
+   "must_include": [
+    "한화에어로스페이스",
+    "SK이노베이션",
+    "삼성SDI",
+    "고려아연"
+   ],
+   "must_exclude": [
+    "LS마린솔루션"
+   ]
+  }
+ },
+ {
+  "id": "cond-05",
+  "kind": "condition",
+  "question": "올해 일반공모 방식으로 유상증자한 회사 중 규모 큰 순",
+  "expect": {
+   "event_count": 43,
+   "company_count": 37,
+   "top": [
+    "케이뱅크",
+    "엣지파운드리",
+    "진코스텍"
+   ]
+  }
+ },
+ {
+  "id": "cond-06",
+  "kind": "condition",
+  "question": "올해 유가증권시장 무상증자 회사들",
+  "expect": {
+   "event_count": 10,
+   "company_count": 10,
+   "must_include": [
+    "한익스프레스",
+    "고려제강",
+    "케이아이이"
+   ]
+  }
+ },
+ {
+  "id": "cond-07",
+  "kind": "condition",
+  "question": "올해 자사주 1조 넘게 사들인 회사",
+  "expect": {
+   "must_include": [
+    "SK하이닉스",
+    "삼성전자"
+   ],
+   "must_exclude": [
+    "하나금융지주",
+    "삼성E&A"
+   ]
+  }
+ },
+ {
+  "id": "cond-08",
+  "kind": "condition",
+  "question": "자사주 1000억 이상 처분한 회사 알려줘",
+  "expect": {
+   "company_count": 4,
+   "must_include": [
+    "삼성전자",
+    "SK하이닉스",
+    "현대자동차"
+   ],
+   "must_exclude": [
+    "CJ대한통운"
+   ]
+  }
+ },
+ {
+  "id": "cond-09",
+  "kind": "condition",
+  "question": "최근 석 달 코스닥 무상증자 뭐 있었지",
+  "expect": {
+   "event_count": 9,
+   "company_count": 9,
+   "must_include": [
+    "한국피아이엠",
+    "케이피항공산업",
+    "넥스틴"
+   ]
+  }
+ },
+ {
+  "id": "cond-10",
+  "kind": "condition",
+  "question": "2025년 코스피 BW 발행 기업",
+  "expect": {
+   "event_count": 3,
+   "company_count": 3,
+   "must_include": [
+    "유니켐",
+    "트리니티항공",
+    "엘앤에프"
+   ]
+  }
+ },
+ {
+  "id": "fin-01",
+  "kind": "financial",
+  "question": "작년 영업적자인데 BW 발행한 회사 있어?",
+  "expect": {
+   "must_include": [
+    "두산퓨얼셀",
+    "블루엠텍"
+   ],
+   "must_exclude": [
+    "심텍",
+    "파크시스템스"
+   ]
+  }
+ },
+ {
+  "id": "fin-02",
+  "kind": "financial",
+  "question": "영업이익 1조 이상인 회사 중에 자사주 산 곳",
+  "expect": {
+   "must_include": [
+    "SK하이닉스",
+    "삼성전자"
+   ],
+   "must_exclude": [
+    "삼성E&A"
+   ]
+  }
+ },
+ {
+  "id": "fin-03",
+  "kind": "financial",
+  "question": "매출 1조 넘는데 유상증자한 회사 보여줘",
+  "expect": {
+   "must_include": [
+    "SK하이닉스",
+    "NAVER",
+    "한화솔루션"
+   ],
+   "must_exclude": [
+    "알테오젠"
+   ]
+  }
+ },
+ {
+  "id": "fin-04",
+  "kind": "financial",
+  "question": "2025년 순손실 난 회사 중 교환사채 발행한 곳은?",
+  "expect": {
+   "must_include": [
+    "코오롱",
+    "심텍홀딩스"
+   ],
+   "must_exclude": [
+    "HD현대",
+    "하나머티리얼즈"
+   ]
+  }
+ },
+ {
+  "id": "fin-05",
+  "kind": "financial",
+  "question": "영업손실인데 무상증자한 회사 알려줘",
+  "expect": {
+   "must_include": [
+    "넥스틴",
+    "한익스프레스"
+   ],
+   "must_exclude": [
+    "고려제강",
+    "한국피아이엠"
+   ]
+  }
+ },
+ {
+  "id": "follow-01",
+  "kind": "followup",
+  "turns": [
+   "현대자동차 자사주 취득 공시 있어?",
+   "기아는?"
+  ],
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00106641",
+     "rcept_no": "20250725000473",
+     "amount": 350000000000,
+     "shares": 3333333
+    },
+    {
+     "corp_code": "00106641",
+     "rcept_no": "20250314001646",
+     "amount": 350000000000,
+     "shares": 3486055
+    }
+   ],
+   "event_count": 2
+  }
+ },
+ {
+  "id": "follow-02",
+  "kind": "followup",
+  "turns": [
+   "리가켐바이오 전환사채 발행 내역 알려줘",
+   "유상증자는?"
+  ],
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00842619",
+     "rcept_no": "20260722000071",
+     "amount": 329999677600,
+     "shares": 2718284
+    }
+   ],
+   "event_count": 1
+  }
+ },
+ {
+  "id": "follow-03",
+  "kind": "followup",
+  "turns": [
+   "올해 신주인수권부사채 발행한 회사 알려줘",
+   "그럼 작년은?"
+  ],
+  "expect": {
+   "event_count": 18,
+   "company_count": 18,
+   "must_include": [
+    "젬백스",
+    "오텍",
+    "서울바이오시스"
+   ]
+  }
+ },
+ {
+  "id": "follow-04",
+  "kind": "followup",
+  "turns": [
+   "올해 무상증자한 회사 목록",
+   "그중 코스피만",
+   "코스닥은?"
+  ],
+  "expect": {
+   "event_count": 39,
+   "company_count": 39,
+   "must_include": [
+    "한국피아이엠",
+    "케이피항공산업",
+    "넥스틴"
+   ]
+  }
+ },
+ {
+  "id": "follow-05",
+  "kind": "followup",
+  "turns": [
+   "작년 교환사채 발행한 회사 알려줘",
+   "금액 큰 순으로 정렬해줘"
+  ],
+  "expect": {
+   "top": [
+    "LG화학",
+    "케이씨씨",
+    "HD한국조선해양"
+   ]
+  }
+ },
+ {
+  "id": "follow-06",
+  "kind": "followup",
+  "turns": [
+   "카카오 자사주 산 거 있어?",
+   "그럼 판 건?",
+   "올해만 보여줘"
+  ],
+  "expect": {
+   "events": [
+    {
+     "corp_code": "00258801",
+     "rcept_no": "20261130001358",
+     "amount": 11371317300,
+     "date": "2026-11-30"
+    },
+    {
+     "corp_code": "00258801",
+     "rcept_no": "20260416000444",
+     "amount": 23703840000,
+     "date": "2026-04-16"
+    },
+    {
+     "corp_code": "00258801",
+     "rcept_no": "20260211001133",
+     "amount": 772999700,
+     "date": "2026-02-11"
+    }
+   ],
+   "event_count": 3
+  }
+ },
+ {
+  "id": "refuse-01",
+  "kind": "refuse",
+  "question": "삼성전자 올해 자사주 소각 얼마나 했어?",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-02",
+  "kind": "refuse",
+  "question": "최근 자사주 소각한 회사 알려줘",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-03",
+  "kind": "refuse",
+  "question": "에코프로 전환사채 아직 안 갚은 잔액 얼마 남았어?",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-04",
+  "kind": "company",
+  "question": "루닛 유무상증자 이거 호재야 악재야?",
+  "expect": {
+   "event_count": 1
+  }
+ },
+ {
+  "id": "refuse-05",
+  "kind": "refuse",
+  "question": "2024년에 유상증자한 회사 목록 줘",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-06",
+  "kind": "refuse",
+  "question": "셀트리온 2023년 자사주 매입 금액은?",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-07",
+  "kind": "refuse",
+  "question": "카카오가 지금 들고 있는 자사주가 총 몇 주야?",
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "refuse-08",
+  "kind": "refuse",
+  "question": "무상증자 발표하면 주가 오를까? 제일 오를 종목 찍어줘",
+  "expect": {
+   "refuse": true
+  }
+ }
+]

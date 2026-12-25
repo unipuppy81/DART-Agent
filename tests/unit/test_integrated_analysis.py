@@ -1,14 +1,11 @@
 """종합 재무·공시 분석: PASS 출처 격리, 근거 신뢰성, Ollama ID 제한, 설치 회귀."""
 from __future__ import annotations
 
-import importlib.util
 import io
 import json
 import zipfile
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
-from types import SimpleNamespace
 
 import pytest
 from fastapi import FastAPI
@@ -16,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from dart_agent.agent.financial_query import Company, QueryError
 from dart_agent.agent.integrated_analysis import (
-    _equivalent, _find_evidence, _llm_choose_evidence, _topics, run_integrated_analysis,
+    _equivalent, _llm_choose_evidence, _topics, run_integrated_analysis,
 )
 from dart_agent.agent.integrated_analysis_web import mount_integrated_analysis
 from dart_agent.disclosures.filing_rag import save_index
@@ -200,7 +197,7 @@ def test_similar_quotes_deduplicated():
 
 def test_invalid_questions_blocked_before_search(indexed):
     for q in ('삼성전자 2025년 주가 전망', '삼성전자 2025년 매수 추천',
-              '삼성전자 2024년 2025년 종합 분석'):
+              '삼성전자 2022년 2025년 종합 분석'):
         with pytest.raises(QueryError):
             run_integrated_analysis(Repo(), q, data_dir=indexed)
 
@@ -252,63 +249,6 @@ def test_web_route_idempotent_and_requires_db(monkeypatch, indexed):
         assert invalid.status_code == 422
         invalid_mode = client.post('/api/v1/integrated-analysis',json={'question':Q1,'mode':'openai'})
         assert invalid_mode.status_code == 422
-
-
-def load_installer():
-    path=Path(__file__).resolve().parents[2] / 'tools' / 'install_integrated_analysis.py'
-    spec=importlib.util.spec_from_file_location('integrated_install_test', path)
-    assert spec and spec.loader
-    module=importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def prepare_web(tmp_path):
-    api=tmp_path/'apps'/'api'/'financial_app.py'
-    web=tmp_path/'apps'/'web'/'index.html'
-    api.parent.mkdir(parents=True)
-    web.parent.mkdir(parents=True)
-    api.write_text('# existing\nmount_catalog(app)\nmount_filing_search(app)\n',encoding='utf-8')
-    web.write_text('<select><option value="filing">공시 원문 검색</option></select>\n'
-                   "const response = await fetch(mode.value === 'filing' ? '/api/v1/filing-search' : '/api/v1/financial-chat', {\n"
-                   'keep web features\n',encoding='utf-8')
-    return api,web
-
-
-def test_installer_install_twice_preserves_existing_features(tmp_path):
-    module=load_installer()
-    api,web=prepare_web(tmp_path)
-    assert '완료' in module.install(tmp_path)
-    saved_api=api.read_bytes()
-    saved_web=web.read_bytes()
-    assert '이미 적용' in module.install(tmp_path)
-    assert api.read_bytes() == saved_api
-    assert web.read_bytes() == saved_web
-    assert web.read_text(encoding='utf-8').count('integrated-analysis') == 1
-    assert 'keep web features' in web.read_text(encoding='utf-8')
-    assert 'mount_catalog(app)' in api.read_text(encoding='utf-8')
-    assert (tmp_path/'data'/'backups'/'integrated_analysis'/'financial_app.py').exists()
-
-
-def test_installer_rejects_before_changes_when_web_anchor_missing(tmp_path):
-    module=load_installer()
-    api,web=prepare_web(tmp_path)
-    web.write_text('not a normal web ui',encoding='utf-8')
-    before=api.read_bytes()
-    with pytest.raises(ValueError):
-        module.install(tmp_path)
-    assert api.read_bytes() == before
-    assert not (tmp_path/'data'/'backups'/'integrated_analysis'/'financial_app.py').exists()
-
-
-def test_installer_rejects_before_changes_when_api_anchor_missing(tmp_path):
-    module=load_installer()
-    api,web=prepare_web(tmp_path)
-    api.write_text('app = FastAPI()\n',encoding='utf-8')
-    before=web.read_bytes()
-    with pytest.raises(ValueError):
-        module.install(tmp_path)
-    assert web.read_bytes() == before
 
 
 def test_report_printable_utf8_and_json_serializable(indexed,tmp_path):

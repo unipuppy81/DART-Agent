@@ -14,6 +14,8 @@ from dart_agent.agent.financial_query import (
     _select_metrics, _YEAR, answer_question, answer_cross_basis_question, has_both_financial_bases,
     has_metric_alias, reject_unsupported_scope,
 )
+from dart_agent.agent.quarterly import answer_quarter, detect_quarter
+from dart_agent.agent.yearly_comparison import answer_period, detect_period
 
 
 class LLMServiceError(RuntimeError):
@@ -23,9 +25,8 @@ class LLMServiceError(RuntimeError):
 MODEL_DEFAULT = "gpt-6-luna"
 API_URL = "https://api.openai.com/v1/responses"
 UNSUPPORTED = re.compile(
-    r"주가|매수|매도|종목\s*추천|투자\s*추천|예측|전망|"
-    r"분기|반기|실시간|공시\s*요약|사업보고서\s*요약|"
-    r"전년|작년|재작년|증가율|성장률|내년"
+    r"(?<!주)주가|매수|매도|종목\s*추천|투자\s*추천|예측|전망|"
+    r"분기|반기|실시간|공시\s*요약|사업보고서\s*요약|내년"
 )
 
 # 재무지표가 명시되지 않은 포괄적 수익·실적 질문은 LLM의 임의 해석을 차단한다.
@@ -208,7 +209,8 @@ def validate_plan(question: str, plan: dict[str, Any], roster: list[Company], *,
         notices.append("재무기준이 없어 연결(CFS)을 기본값으로 사용했습니다. 별도 재무제표는 '별도'를 입력하세요.")
     dependencies = {dep for metric in metrics for dep in DERIVED_DEPS.get(metric, ())}
     db_metrics = tuple(code for code in METRIC_NAMES if code in (set(metrics) | dependencies) and code in DB_METRICS)
-    return Request(base, year, basis, tuple(selected), tuple(metrics), db_metrics, tuple(notices))
+    return Request(base, year, basis, tuple(selected), tuple(metrics), db_metrics, tuple(notices),
+                   not cfs and not ofs)
 
 
 def answer_with_llm(repository: FinancialRepository, question: str, *,
@@ -219,12 +221,23 @@ def answer_with_llm(repository: FinancialRepository, question: str, *,
 
     if not 3 <= len(question.strip()) <= 300:
         raise QueryError("질문은 3~300자 사이여야 합니다.")
+    quarter = detect_quarter(question)
+    if quarter:
+        reject_ambiguous_metric_question(question)
+        result = answer_quarter(repository, question, quarter, as_of=as_of)
+        result["interpreter"] = "deterministic_quarter"
+        return result
     if UNSUPPORTED.search(question):
         raise QueryError("지원 범위 밖의 질문입니다.")
     reject_ambiguous_metric_question(question)
-    if has_both_financial_bases(question):
+    if has_both_financial_bases(question) and not detect_period(question, default_year):
         result = answer_cross_basis_question(repository, question, as_of=as_of, default_year=default_year)
         result["interpreter"] = "deterministic_cross_basis"
+        return result
+    period = detect_period(question, default_year)
+    if period:
+        result = answer_period(repository, question, period, as_of=as_of, default_year=default_year)
+        result["interpreter"] = "deterministic_period"
         return result
     try:
         base = datetime.strptime(as_of, "%Y%m%d").date()

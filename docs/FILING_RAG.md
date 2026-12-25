@@ -11,29 +11,21 @@
 - 문단마다 접수번호, 출처 URL, 원본/색인 해시, 파일명, 섹션 제목, 문단 번호를 기록한다.
 - 원문 재배포·공개 서비스로 확장하기 전에 제공사 이용 조건을 검토한다. 현재 로컬 개발 전용.
 
-## 적용
+## 실행
 
-1. ZIP의 모든 경로를 프로젝트 루트 `C:\Projects\DART-Agent`에 복사한다. `README` 등의 루트 파일 덮어쓰기는 없다.
-2. 실행 중인 웹 서버를 `Ctrl+C`로 종료하고 **기존 VS Code PowerShell 터미널 하나에서** 순서대로 실행한다.
-
-```powershell
-python tools/install_filing_rag.py
-python -m pytest -q tests/unit
-```
-
-3. API 연결 없이 확인할 대상 접수번호를 먼저 출력한다.
+1. API 연결 없이 확인할 대상 접수번호를 먼저 출력한다.
 
 ```powershell
 python scripts/ingestion/collect_filing_documents.py --stock-codes 005930 000660 --year 2025 --dry-run
 ```
 
-4. `.env` 또는 현재 터미널의 `OPENDART_API_KEY`가 있으면 **두 기업의 원문만 수집**한다.
+2. `.env` 또는 현재 터미널의 `OPENDART_API_KEY`가 있으면 **두 기업의 원문만 수집**한다.
 
 ```powershell
 python scripts/ingestion/collect_filing_documents.py --stock-codes 005930 000660 --year 2025
 ```
 
-5. 원문 근거 검색 (DB/API 연결 없이 로컬 색인 검색):
+3. 원문 근거 검색 (DB/API 연결 없이 로컬 색인 검색):
 
 ```powershell
 python scripts/agent/search_filing_documents.py "삼성전자 2025년 주요 제품과 사업 내용은?" --top-k 3
@@ -53,4 +45,3 @@ python scripts/agent/serve_financial_chat.py
 - 원문 ZIP이 과도하게 크거나 표 중심이면 제한에 따라 수집 실패할 수 있다. 이것은 정량 DB 품질 실패가 아니다.
 - 공시 원문에는 재무 수치가 포함될 수 있지만 **표 데이터는 색인에서 제외**하며 수치 계산의 근거로 사용하지 않는다.
 - 원문 문단은 자동 선별된 참고 근거이며, 실질적인 위험 판단/사업 분석은 향후 검증된 요약 단계에서 다룬다.
-- 설치 실패 시 `apps/api/financial_app.py.bak_filing_rag`와 `apps/web/index.html.bak_filing_rag`를 사용해 복원할 수 있다.

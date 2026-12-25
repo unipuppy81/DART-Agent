@@ -4,24 +4,45 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from dart_agent.agent.company_discovery import _reject_advice, parse_theme
 from dart_agent.agent.financial_query import QueryError, reject_unsupported_scope
 from dart_agent.agent.llm_financial import UNSUPPORTED
 from dart_agent.agent.postgres_financial import PostgresFinancialRepository
+from dart_agent.agent.quarterly import detect_quarter
 from dart_agent.agent.question_router import names_company, reject_advice, route_question
+from dart_agent.agent.company_overview import plan_overview
+from dart_agent.agent.event_search import plan_events
+from dart_agent.agent.screening import company_ratios, plan_screen
+from dart_agent.storage.postgres_events import Coverage
+
+
+# 분기만 확인하므로 자료 기간은 고정
+COVERAGE = Coverage(date(2025, 1, 1), date(2026, 12, 25))
 
 
 def decide(question: str, roster: list) -> str:
     try:
-        if parse_theme(question, roster) is not None:
+        if plan_events(question, roster, COVERAGE) is not None:
+            reject_advice(question)
+            return "event"
+        if plan_screen(question, roster) is not None:
+            reject_advice(question)
+            return "screen"
+        if plan_overview(question, roster) is None and parse_theme(question, roster) is not None:
             _reject_advice(question, 2025)
             return "discovery"
         reject_advice(question)
-        if not names_company(question, roster) or UNSUPPORTED.search(question):
+        if detect_quarter(question) is None and UNSUPPORTED.search(question):
             return "refuse"
+        if not names_company(question, roster):
+            return "refuse"
+        if plan_overview(question, roster):
+            return "overview"
+        if company_ratios(question):
+            return "financial"
         route = route_question(question, roster)
         if route == "financial":
             reject_unsupported_scope(question)

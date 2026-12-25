@@ -8,7 +8,9 @@ from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 
-from dart_agent.agent.financial_query import FinancialRepository, QueryError, answer_question
+from dart_agent.agent.financial_query import (
+    NO_REVENUE, FinancialRepository, QueryError, answer_question, lacks_revenue,
+)
 
 _METRICS = (
     ("revenue", "매출액"),
@@ -20,6 +22,9 @@ _METRICS = (
     ("operating_cash_flow", "영업활동현금흐름"),
 )
 _LABELS = dict(_METRICS)
+REVENUE_RATIOS = ("operating_margin_pct", "net_margin_pct")
+DEBT_NOTE = "은행·보험·증권은 업종 특성상 부채비율이 높아 일반 기업과 비교하지 않습니다."
+CASH_NOTE = "금융회사의 영업활동현금흐름에는 예금과 대출의 증감이 들어 있어 일반 기업과 비교하지 않습니다."
 
 
 @dataclass(frozen=True)
@@ -60,10 +65,13 @@ def _percent(numer: dict[str, Any] | None, denom: dict[str, Any] | None) -> str 
 
 
 def analyze_financials(repository: FinancialRepository, companies: list[str] | tuple[str, ...],
-                       *, year: int = 2025, basis: str = "CFS", as_of: str = "20261221") -> dict[str, Any]:
+                       *, year: int = 2025, basis: str = "CFS", as_of: str = "20261221",
+                       basis_default: bool = False) -> dict[str, Any]:
     """단일 DB 질의를 실행하고 출처가 검증된 PASS fact만 보고서에 채택."""
     plan = make_plan(companies, year=year, basis=basis)
-    question = " ".join(plan.companies) + f" {plan.year}년 " + ("연결" if basis == "CFS" else "별도")
+    # 기준을 말하지 않은 질문은 연결이 없을 때 별도를 조회
+    word = "" if basis_default and basis == "CFS" else "연결" if basis == "CFS" else "별도"
+    question = " ".join(plan.companies) + f" {plan.year}년 {word}"
     question += " " + " ".join(label for _, label in _METRICS)
     result = answer_question(repository, question, as_of=as_of, default_year=year)
     found = result["companies"]
@@ -71,6 +79,7 @@ def analyze_financials(repository: FinancialRepository, companies: list[str] | t
         raise QueryError("분석 기업 식별이 일치하지 않습니다.")
     by_corp: dict[str, dict[str, dict[str, Any]]] = {c["corp_code"]: {} for c in found}
     exclusions: list[dict[str, str]] = []
+    lacking = {f["corp_code"] for f in result["facts"] if lacks_revenue(f)}
     for fact in result["facts"]:
         corp, metric = fact["corp_code"], fact["metric_code"]
         if metric not in plan.metrics or corp not in by_corp:
@@ -94,7 +103,9 @@ def analyze_financials(repository: FinancialRepository, companies: list[str] | t
             "debt_to_equity_pct": _percent(facts.get("total_liabilities"), facts.get("total_equity")),
             "operating_cash_flow_to_net_income_pct": _percent(facts.get("operating_cash_flow"), facts.get("net_income")),
         }
+        own = next((f["financial_basis"] for f in facts.values() if f.get("financial_basis")), basis)
         output.append({
+            "basis": own,
             "corp_code": company["corp_code"], "corp_name": company["corp_name"],
             "stock_code": company["stock_code"],
             "metrics": {key: {"label": _LABELS[key], "amount_krw": str(fact["value"]),
@@ -102,9 +113,13 @@ def analyze_financials(repository: FinancialRepository, companies: list[str] | t
                               "source_sha256": fact["source_sha256"], "row_sha256": fact["row_sha256"]}
                         for key, fact in facts.items()},
             "ratios": ratios,
-            "missing_metrics": [m for m in plan.metrics if m not in facts],
+            "no_revenue": company["corp_code"] in lacking,
+            "missing_metrics": [m for m in plan.metrics if m not in facts
+                                and not (m == "revenue" and company["corp_code"] in lacking)],
         })
-    return {"plan": {"companies": list(plan.companies), "year": year, "basis": basis,
+    used = {c["basis"] for c in output}
+    shown = "MIXED" if len(used) > 1 else next(iter(used), basis)
+    return {"plan": {"companies": list(plan.companies), "year": year, "basis": shown,
                      "steps": list(plan.steps), "metrics": list(plan.metrics)},
             "companies": output, "exclusions": exclusions, "tool_calls": 1,
             "limitations": ["PASS 외 데이터는 분석에서 제외", "결측 지표 및 서로 다른 원본의 비율 계산 불가",
@@ -122,10 +137,16 @@ def format_analysis(report: dict[str, Any]) -> str:
         lines.append(f"\n{c['corp_name']}({c['stock_code']})")
         for key, item in c["metrics"].items():
             lines.append(f"- {item['label']}: {Decimal(item['amount_krw']):,.0f}원")
+        if c["no_revenue"]:
+            lines.append(f"- 매출액·영업이익률·순이익률: 해당 없음 ({NO_REVENUE})")
         for key, value in c["ratios"].items():
+            if c["no_revenue"] and key in REVENUE_RATIOS:
+                continue
             lines.append(f"- {names[key]}: {value + '%' if value is not None else '계산 불가 (결측·출처 불일치·분모 0)'}")
         if c["missing_metrics"]:
             lines.append("- 누락 지표: " + ", ".join(_LABELS[x] for x in c["missing_metrics"]))
+        if c["no_revenue"]:
+            lines += [f"- 주의: {DEBT_NOTE}", f"- 주의: {CASH_NOTE}"]
         citations = sorted({v["source"] for v in c["metrics"].values()})
         for source in citations:
             lines.append("- 출처: " + source)

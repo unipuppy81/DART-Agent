@@ -8,12 +8,14 @@ import json
 import re
 from dataclasses import dataclass
 from datetime import datetime
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
+from pathlib import Path
 from typing import Any, Callable
 
-from dart_agent.agent.financial_analysis import analyze_financials
-from dart_agent.agent.financial_query import FinancialRepository, QueryError, _select_companies
+from dart_agent.agent.financial_analysis import CASH_NOTE, DEBT_NOTE, REVENUE_RATIOS, analyze_financials
+from dart_agent.agent.financial_query import NO_REVENUE, FinancialRepository, QueryError, _select_companies
 from dart_agent.agent.llm_financial import UNSUPPORTED
+from dart_agent.agent.yearly_comparison import describe_change, detect_period, history_of, strip_period
 
 DIMENSIONS = ("profitability", "solvency", "cash_flow")
 DIMENSION_NAMES = {
@@ -29,13 +31,21 @@ DIMENSION_RATIOS = {
     "solvency": (("debt_to_equity_pct", "부채비율"),),
     "cash_flow": (("operating_cash_flow_to_net_income_pct", "영업현금흐름/순이익"),),
 }
+# 비율의 (분자, 분모)
+RATIO_PARTS = {
+    "operating_margin_pct": ("operating_profit", "revenue"),
+    "net_margin_pct": ("net_income", "revenue"),
+    "debt_to_equity_pct": ("total_liabilities", "total_equity"),
+    "operating_cash_flow_to_net_income_pct": ("operating_cash_flow", "net_income"),
+}
+_BASIS_NAMES = {"CFS": "연결(CFS)", "OFS": "별도(OFS)", "MIXED": "연결·별도 혼합"}
 _DIMENSION_PHRASES = {
     "profitability": ("수익성", "이익률", "마진", "영업이익", "순이익"),
     "solvency": ("재무건전", "재무 안정", "안정성", "부채", "자본"),
     "cash_flow": ("현금흐름", "현금창출", "현금 창출"),
 }
 _YEAR = re.compile(r"(?<!\d)(20\d{2})(?:년)?(?!\d)")
-_FORBIDDEN = re.compile(r"예측|전망|매수|매도|추천|주가|내년|분기|반기|전년|작년|성장률|증가율|공시\s*본문")
+_FORBIDDEN = re.compile(r"예측|전망|매수|매도|추천|(?<!주)주가|내년|분기|반기|공시\s*본문")
 _SCHEMA = {
     "type": "object",
     "properties": {"dimensions": {"type": "array", "minItems": 1, "maxItems": 3,
@@ -57,6 +67,8 @@ class AgentPlan:
     basis: str
     dimensions: tuple[str, ...]
     planner: str
+    years: tuple[int, ...] = ()
+    basis_default: bool = False
 
 
 def _select_dimensions(question: str) -> tuple[str, ...]:
@@ -113,6 +125,9 @@ def make_agent_plan(repository: FinancialRepository, question: str, *, as_of: st
         raise QueryError("기준일이 올바르지 않습니다.") from exc
     if base.strftime("%Y%m%d") != as_of:
         raise QueryError("기준일이 올바르지 않습니다.")
+    period = detect_period(question, default_year)
+    if period:
+        question = strip_period(question)
     years = {int(y) for y in _YEAR.findall(question)}
     if len(years) > 1:
         raise QueryError("서로 다른 사업연도를 동시에 분석할 수 없습니다.")
@@ -136,7 +151,40 @@ def make_agent_plan(repository: FinancialRepository, question: str, *, as_of: st
     else:
         dimensions, planner = DIMENSIONS, "deterministic_default"
     ordered = sorted(companies, key=lambda c: min((p for p in (question.find(c.corp_name), question.find(c.stock_code)) if p >= 0), default=len(question)))
-    return AgentPlan(tuple(c.stock_code for c in ordered), year, basis, dimensions, planner)
+    return AgentPlan(tuple(c.stock_code for c in ordered), year, basis, dimensions, planner,
+                     period.years if period else (), not cfs and not ofs)
+
+
+def _apply_years(report: dict[str, Any], plan: AgentPlan, data_dir: Path) -> None:
+    """이전 연도 값을 붙이고 대표 값과 비율을 마지막 연도로 변경."""
+    last = str(plan.years[-1])
+    for company in report["companies"]:
+        history: dict[str, dict[str, str]] = {}
+        for metric, raw in company["metrics"].items():
+            fact = {"corp_code": company["corp_code"], "metric_code": metric,
+                    "evidence": [{"metric_code": metric, "amount": raw["amount_krw"],
+                                  "row_sha256": raw["row_sha256"], "source_sha256": raw["source_sha256"]}]}
+            found = history_of(fact, company["basis"], plan.year, data_dir)
+            history[metric] = {str(y): str(found[y]) for y in plan.years if y in found}
+        ratio_history: dict[str, dict[str, str]] = {}
+        for ratio, (top, bottom) in RATIO_PARTS.items():
+            values = {}
+            for year in map(str, plan.years):
+                numer, denom = history.get(top, {}).get(year), history.get(bottom, {}).get(year)
+                if numer is not None and denom is not None and Decimal(denom) != 0:
+                    values[year] = str((Decimal(numer) / Decimal(denom) * 100).quantize(
+                        Decimal("0.01"), rounding=ROUND_HALF_UP))
+            ratio_history[ratio] = values
+        company["history"], company["ratio_history"] = history, ratio_history
+        company["ratios"] = {ratio: values.get(last) for ratio, values in ratio_history.items()}
+        company["metrics"] = {m: {**raw, "amount_krw": history[m][last]}
+                              for m, raw in company["metrics"].items() if last in history[m]}
+
+
+def _series(values: dict[str, str], years: list[int], unit: str) -> str:
+    return " → ".join(
+        f"{y}년 " + (f"{Decimal(values[str(y)]):,.0f}원" if unit == "원" else f"{values[str(y)]}%")
+        if str(y) in values else f"{y}년 확인 불가" for y in years)
 
 
 def _safe_number(value: str | None) -> Decimal | None:
@@ -149,8 +197,15 @@ def _comparisons(report: dict[str, Any], dimensions: tuple[str, ...]) -> list[di
         return []
     output: list[dict[str, str]] = []
     a, b = companies
+    lacking = [c["corp_name"] for c in companies if c["no_revenue"]]
     for dimension in dimensions:
         for code, title in DIMENSION_RATIOS[dimension]:
+            # 금융회사는 매출액 기준 비율이 없고, 나머지 비율도 다른 업종과 견주지 않음
+            if lacking and (code in REVENUE_RATIOS or len(lacking) == 1):
+                kind = NO_REVENUE if code in REVENUE_RATIOS else "업종 특성이 다른 금융회사"
+                output.append({"dimension": dimension, "metric": title, "status": "unavailable",
+                               "reason": f"{kind}({', '.join(lacking)})가 있어 비교하지 않음"})
+                continue
             va, vb = _safe_number(a["ratios"].get(code)), _safe_number(b["ratios"].get(code))
             if va is None or vb is None:
                 output.append({"dimension": dimension, "metric": title, "status": "unavailable"})
@@ -167,20 +222,42 @@ def render_agent_report(result: dict[str, Any]) -> str:
     """LLM이 아닌 코드에서 검증된 수치만 출력하며 가치판단을 만들지 않는다."""
     report = result["report"]
     p = result["plan"]
-    lines = [f"{p['year']}년 {'연결(CFS)' if p['basis'] == 'CFS' else '별도(OFS)'} 기업 재무분석",
+    years = p.get("years") or [p["year"]]
+    lines = [" → ".join(f"{y}년" for y in years)
+             + f" {_BASIS_NAMES[p['basis']]} 기업 재무분석",
              "분석 관점: " + ", ".join(DIMENSION_NAMES[d] for d in p["dimensions"]),
              "조회 기준: PASS 데이터만 사용"]
     for company in report["companies"]:
-        lines.append(f"\n{company['corp_name']}({company['stock_code']})")
+        tag = f" · {_BASIS_NAMES[company['basis']]}" if p["basis"] == "MIXED" else ""
+        lines.append(f"\n{company['corp_name']}({company['stock_code']}){tag}")
         for dimension in p["dimensions"]:
             lines.append("[" + DIMENSION_NAMES[dimension] + "]")
             for metric in DIMENSION_RAW[dimension]:
                 raw = company["metrics"].get(metric)
-                if raw is not None:
+                if raw is not None and len(years) > 1:
+                    values = company["history"][metric]
+                    lines.append(f"- {raw['label']}: {_series(values, years, '원')}")
+                    if str(years[0]) in values and str(years[-1]) in values:
+                        lines.append("  · " + describe_change(
+                            metric, Decimal(values[str(years[0])]), Decimal(values[str(years[-1])])))
+                elif raw is not None:
                     lines.append(f"- {raw['label']}: {Decimal(raw['amount_krw']):,.0f}원")
+            if company["no_revenue"] and dimension == "profitability":
+                lines.append(f"- 매출액·영업이익률·순이익률: 해당 없음 ({NO_REVENUE})")
             for ratio, title in DIMENSION_RATIOS[dimension]:
+                if company["no_revenue"] and ratio in REVENUE_RATIOS:
+                    continue
                 amount = company["ratios"].get(ratio)
+                if len(years) > 1:
+                    values = company["ratio_history"][ratio]
+                    lines.append(f"- {title}: {_series(values, years, '%')}")
+                    if str(years[0]) in values and str(years[-1]) in values:
+                        gap = Decimal(values[str(years[-1])]) - Decimal(values[str(years[0])])
+                        lines.append(f"  · {gap:+,.2f}%p")
+                    continue
                 lines.append(f"- {title}: {amount}%" if amount is not None else f"- {title}: 계산 불가 (결측·출처 불일치·분모 0)")
+            if company["no_revenue"] and dimension != "profitability":
+                lines.append(f"  ※ {DEBT_NOTE if dimension == 'solvency' else CASH_NOTE}")
         links = sorted({m["source"] for m in company["metrics"].values()})
         for link in links:
             lines.append("- 공시 출처: " + link)
@@ -190,33 +267,47 @@ def render_agent_report(result: dict[str, Any]) -> str:
         lines.append("\n동일 연도·재무기준 비교 (단위 %p):")
         for c in result["comparisons"]:
             if c["status"] == "unavailable":
-                lines.append(f"- {c['metric']}: 한쪽 이상 계산 불가")
+                lines.append(f"- {c['metric']}: {c.get('reason', '한쪽 이상 계산 불가')}")
             else:
                 lines.append(f"- {c['metric']}: {c['higher']} 수치가 더 높음, 차이 {abs(Decimal(c['difference_pct_points'])):.2f}%p")
-    lines.append("\n제한: 단일 연도 정량 비교이며 기업가치·위험등급·투자 판단은 생성하지 않습니다.")
+    separate = [c["corp_name"] for c in report["companies"] if c["basis"] == "OFS"]
+    if separate and report["basis_default"]:
+        lines.append(f"\n연결 재무제표가 없는 회사({', '.join(separate)})는 별도(OFS) 재무제표를 사용했습니다.")
+    if p["basis"] == "MIXED":
+        lines.append("연결과 별도가 섞여 있어 회사끼리 비교하지 않습니다.")
+    if years[0] < p["year"]:
+        lines.append(f"\n{p['year']}년 이전 금액은 {p['year']}년 사업보고서에 함께 실린 값입니다.")
+    lines.append("\n제한: 사업보고서 수치 비교이며 기업가치·위험등급·투자 판단은 생성하지 않습니다.")
     return "\n".join(lines)
 
 
 def run_analysis_agent(repository: FinancialRepository, question: str, *, as_of: str = "20261221",
                        default_year: int = 2025, use_llm: bool = True,
                        transport_get: Callable[..., Any] | None = None,
-                       transport_post: Callable[..., Any] | None = None) -> dict[str, Any]:
+                       transport_post: Callable[..., Any] | None = None,
+                       data_dir: Path = Path("data")) -> dict[str, Any]:
     """허용 도구 호출 상한: 목록 조회 1, 재무 분석 1, 선택적 모델 계획 1."""
     plan = make_agent_plan(repository, question, as_of=as_of, default_year=default_year,
                            use_llm=use_llm, transport_get=transport_get, transport_post=transport_post)
     report = analyze_financials(repository, list(plan.companies), year=plan.year,
-                                basis=plan.basis, as_of=as_of)
+                                basis=plan.basis, as_of=as_of, basis_default=plan.basis_default)
     # 원칙적으로 PASS 아닌 값은 차단하고 누락 사실만 표시한다.
     order = {code: n for n, code in enumerate(plan.companies)}
     report["companies"].sort(key=lambda c: order.get(c["stock_code"], len(order)))
-    comparisons = _comparisons(report, plan.dimensions)
+    if plan.years:
+        _apply_years(report, plan, data_dir)
+    basis = report["plan"]["basis"]
+    # 연결과 별도가 섞이면 회사끼리 비교하지 않음
+    comparisons = [] if basis == "MIXED" else _comparisons(report, plan.dimensions)
     result: dict[str, Any] = {
         "question": question,
-        "plan": {"year": plan.year, "basis": plan.basis, "dimensions": list(plan.dimensions),
-                 "companies": list(plan.companies), "planner": plan.planner},
+        "plan": {"year": plan.year, "basis": basis, "dimensions": list(plan.dimensions),
+                 "companies": list(plan.companies), "planner": plan.planner,
+                 "years": list(plan.years)},
         "report": report, "comparisons": comparisons,
         "execution": ["공식 기업 식별", "분석 관점 결정", "PASS 재무지표 1회 조회", "결정적 비율 계산", "수치·근거 보고서 작성"],
         "tool_calls": {"financial_analysis": 1, "llm_plan": int(plan.planner.startswith("ollama"))},
     }
+    report["basis_default"] = plan.basis_default
     result["answer"] = render_agent_report(result)
     return result

@@ -15,6 +15,25 @@ web = importlib.import_module("apps.api.financial_app")
 ROSTER = [Company("00000001", "가나전자", "000001")]
 
 
+@pytest.fixture(autouse=True)
+def _no_table_item(monkeypatch):
+    monkeypatch.setattr(question_router, "spoken_item", lambda question: None)
+
+
+def test_spoken_table_question_goes_to_table(monkeypatch):
+    monkeypatch.setattr(question_router, "_request_json", lambda *a: {"kind": "other"})
+    monkeypatch.setattr(question_router, "spoken_item", lambda question: "직원 평균 급여")
+    assert route_question("가나전자 들어가면 보통 얼마 받아?", ROSTER) == "table"
+
+
+@pytest.mark.parametrize("item, route", [("배당성향", "financial"), ("수주잔고", "financial"),
+                                         ("소액주주 비율", "table")])
+def test_amount_question_is_not_read_as_dividend(monkeypatch, item, route):
+    monkeypatch.setattr(question_router, "_request_json", lambda *a: {"kind": "number"})
+    monkeypatch.setattr(question_router, "spoken_item", lambda question: item)
+    assert route_question("가나전자 마지막에 남은 이익은?", ROSTER) == route
+
+
 @pytest.mark.parametrize("question, route", [
     ("가나전자 2025년 매출액은?", "financial"),
     ("가나전자 매출원가는?", "financial"),

@@ -9,19 +9,13 @@
 5. PASS 사실만 계산·비교한다. 결측·출처 불일치·분모 0은 계산하지 않는다.
 6. 계산된 수치와 공시 URL만으로 정량 보고서를 만든다. 모델이 금액·결론을 직접 생성하지 않는다.
 
-## 적용
-
-1. ZIP 전체를 `C:\Projects\DART-Agent`에 압축 해제한다.
-2. 기존 웹 서버를 종료한다.
-3. 단일 VS Code PowerShell 터미널에서 아래를 실행한다.
+## 실행
 
 ```powershell
-python tools/install_analysis_agent.py
-python -m pytest -q tests/unit
 python scripts/agent/serve_financial_chat.py
 ```
 
-웹 화면의 질문 해석 드롭다운에서 **재무분석 Agent**를 선택한다.
+웹 채팅에서 `기아 2025년 수익성과 안정성을 분석해줘`처럼 물으면 자동으로 선택된다.
 
 별도 CLI 확인:
 

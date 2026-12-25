@@ -8,21 +8,13 @@
 
 기존 확인치: 1,954 / 458 / 148종목, 총 2,560종목. 화면은 이 숫자를 코드에 고정하지 않고 데이터베이스에서 조회합니다.
 
-## 설치
+## 실행
 
-1. ZIP 내부의 폴더를 `C:\Projects\DART-Agent`로 복사합니다.
-2. 웹 서버 종료(`Ctrl+C`).
-3. 동일한 VS Code PowerShell 터미널에서 실행:
+이미 웹 화면에 들어 있습니다. 서버를 켜고 `http://127.0.0.1:8000`에서 **종목 검색** 버튼을 누릅니다.
 
 ```powershell
-python tools/install_company_catalog.py
-python -m pytest -q tests/unit
 python scripts/agent/serve_financial_chat.py
 ```
-
-4. 브라우저에서 `http://127.0.0.1:8000` 새로고침.
-
-`apps/api/financial_app.py`만 **추가 코드 형태로** 수정하며, 백업 `financial_app.py.bak_company_catalog`를 남깁니다. 기존 채팅 기능을 삭제하지 않습니다. 재실행해도 중복 설치되지 않습니다.
 
 ## 화면
 

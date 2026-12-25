@@ -1,6 +1,6 @@
 import csv
 from pathlib import Path
-from tools.evaluate_human_search import evaluate, load_labels, markdown
+from tools.evaluate_human_search import evaluate, load_labels
 
 
 def test_human_labels_complete():

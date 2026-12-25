@@ -18,6 +18,9 @@ logger = logging.getLogger(__name__)
 PROMPTS = {"embeddinggemma": ("task: search result | query: {text}", "title: {title} | text: {text}")}
 DEFAULT_PROMPT = ("{text}", "{title}\n{text}")
 BATCH_SIZE = 32
+# 모델 서버가 멈춰도 질문 하나에 오래 기다리지 않음
+QUERY_TIMEOUT = 30
+BATCH_TIMEOUT = 300
 RRF_K = 60
 
 # 튜닝 문항으로 고른 결합 설정
@@ -60,7 +63,8 @@ class Embedder:
     def _request(self, texts: list[str]) -> list[array]:
         try:
             response = self._post(f"{self.endpoint}/api/embed",
-                                  json={"model": self.model, "input": texts}, timeout=(3, 300))
+                                  json={"model": self.model, "input": texts},
+                                  timeout=(3, QUERY_TIMEOUT if len(texts) == 1 else BATCH_TIMEOUT))
             response.raise_for_status()
             vectors = response.json()["embeddings"]
         except Exception as exc:
