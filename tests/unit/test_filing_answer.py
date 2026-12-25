@@ -51,3 +51,16 @@ def test_seller_is_not_given_for_supplier_question(monkeypatch):
     _model(monkeypatch, passages=[1], answer="상해 법인과 심양 법인에 공급하고 있습니다.")
     assert generate_answer("원재료를 어디서 사 와?", passages) is None
     assert generate_answer("제품을 어디에 공급해?", passages)
+
+
+@pytest.mark.parametrize("sentence, answered", [
+    ("시장의 대부분은 가나전자, 다라전자 같은 글로벌 기업들이 차지하고 있습니다.", False),
+    ("당사의 고객은 가나전자, 다라전자 같은 글로벌 기업들입니다.", True),
+    ("국내 시장은 가나전자, 다라전자 같은 글로벌 기업들입니다.", True),
+])
+def test_market_description_is_not_the_companys_own(monkeypatch, sentence, answered):
+    from dart_agent.disclosures import filing_answer as module
+    monkeypatch.setattr(module, "_request_json", lambda *a, **k: {
+        "passages": [1], "answerable": True, "answer": "가나전자, 다라전자 같은 글로벌 기업들입니다."})
+    made = module.generate_answer("마바반도체 주요 고객은?", [{"text": sentence}], company="마바반도체")
+    assert bool(made) is answered

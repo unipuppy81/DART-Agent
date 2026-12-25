@@ -35,7 +35,9 @@ XML = '''<?xml version="1.0" encoding="UTF-8"?><DOCUMENT><BODY>
 def _zip() -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.writestr('main.xml', XML.encode('utf-8'))
+        # 만든 시각이 달라도 같은 파일이 되게 고정
+        entry = zipfile.ZipInfo('main.xml', date_time=(2026, 1, 1, 0, 0, 0))
+        z.writestr(entry, XML.encode('utf-8'), compress_type=zipfile.ZIP_DEFLATED)
     return buf.getvalue()
 
 

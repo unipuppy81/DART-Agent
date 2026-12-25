@@ -130,6 +130,9 @@ def read_company(rows: list[dict[str, Any]], facts: Iterable[dict[str, Any]], ye
     for metric in ("current_assets", "current_liabilities"):
         columns[metric] = _raw_values(rows, metric)
     columns["eps"], columns["capex"] = _eps(rows), _capex(rows)
+    # 합계가 없는 해에 안내할 계속영업 값
+    columns["eps_continuing"] = [part if whole is None else None
+                                 for whole, part in zip(columns["eps"], _raw_values(rows, "eps_continuing"))]
     return {metric: {year - i: str(v) for i, v in enumerate(values) if v is not None}
             for metric, values in columns.items() if any(v is not None for v in values)}
 

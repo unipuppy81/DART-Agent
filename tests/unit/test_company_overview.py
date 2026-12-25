@@ -255,3 +255,33 @@ def test_model_can_choose_overview(monkeypatch):
     result = web._answer_auto(Repo(), web.ChatBody(question="가나전자 별도 자료가 궁금한데", mode="auto"), None)
     assert result["route"] == "overview"
     assert router.route_question("가나전자랑 다라은행이 궁금해", ROSTER) == "analysis"
+
+
+def test_see_also_clause_is_cut_from_quote():
+    text = ("당사와 연결종속회사는 자동차의 제조 및 판매 사업을 운영하는 차량부문으로 구성되어 있으며, "
+            "자세한 내용은 「Ⅱ. 사업의 내용」을 참조하시기 바랍니다.")
+    assert intro_sentences([_chunk(text, "I. 회사의 개요 / 1. 회사의 개요")], "가나전자")[0][0].endswith("구성되어 있으며…")
+
+
+def test_eps_without_total_shows_continuing_value(monkeypatch):
+    entry = _entry(1, "가나전자", revenue=(100, 200, 300), **COMMON)
+    entry.values["eps"] = {2025: Decimal(3000)}
+    entry.values["eps_continuing"] = {2023: Decimal(100), 2024: Decimal(200)}
+    monkeypatch.setattr(overview, "load_index", lambda data_dir: {("00000001", "CFS"): entry})
+    assert "2023년 합계 없음(계속영업 100원) → 2024년 합계 없음(계속영업 200원) → 2025년 3,000원" in _ask("가나전자")["answer"]
+
+
+def test_company_is_remembered_after_refusal():
+    with pytest.raises(QueryError) as refused:
+        web._answer_auto(Repo(), web.ChatBody(question="가나전자 지금 사도 돼?", mode="auto"), None)
+    result = web._answer_auto(Repo(), web.ChatBody(question="한눈에 보여줘", mode="auto"), refused.value.session_id)
+    assert result["resolved_question"] == "가나전자 한눈에 보여줘"
+
+
+def test_misspelled_company_is_not_replaced_by_previous_one():
+    first = web._answer_auto(Repo(), web.ChatBody(question="마바화학 한눈에", mode="auto"), None)
+    roster = [*ROSTER, Company("00000005", "삼성전자", "000005")]
+    repository = Repo()
+    repository.list_companies = lambda as_of: roster
+    with pytest.raises(QueryError, match="비슷한 이름: 삼성전자"):
+        web._answer_auto(repository, web.ChatBody(question="삼성전사 매출액", mode="auto"), first["session_id"])

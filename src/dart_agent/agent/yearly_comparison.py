@@ -28,7 +28,10 @@ _TREND = re.compile(r"(?<!\d)(?:3|세)\s*(?:개\s*년|개년|년\s*(?:간|치|�
 _CHANGE = (r"(?:증감|증가|감소|성장)(?:률|율|폭|액)?|늘(?:었|어)\S*|줄(?:었|어)\S*|"
            r"(?:올랐|내렸|떨어졌|성장했|증가했|감소했)\S*")
 _THAN = r"(?:보다|대비|에\s*비(?:해|하면)(?:서)?|이?랑\s*비교\S*|과\s*비교\S*|와\s*비교\S*)"
-_COMPARE = re.compile(rf"(?:작년|전년|지난\s*해|재작년|20\d\d\s*년)\s*{_THAN}|{_CHANGE}")
+_COMPARE = re.compile(rf"(?:작년|전년|지난\s*해|재작년|그\s*전\s*해|20\d\d\s*년)\s*{_THAN}|{_CHANGE}")
+# 두 해를 견줘야 답할 수 있는 말
+_TURNED = re.compile(r"(?:흑자|적자)\s*(?:로\s*)?(?:전환|돌아)")
+_BOTH = re.compile(r"(?=.*(?<!재)작년)(?=.*(?:재작년|전년))")
 _PAST = re.compile(r"재작년|전년")
 # 주제어와 섞이지 않는 시점 표현
 _WHEN = re.compile(
@@ -53,7 +56,8 @@ def detect_period(question: str, latest: int = 2025) -> Period | None:
     """이전 연도나 증감을 묻는 질문의 연도. 최신 연도만 묻는 질문은 None."""
     oldest = latest - 2
     years = sorted({int(y) for y in _YEAR.findall(question)})
-    compare = bool(_COMPARE.search(question))
+    both = not years and bool(_BOTH.search(question))
+    compare = bool(_COMPARE.search(question) or _TURNED.search(question)) or both
     trend = bool(_TREND.search(question))
     if not (compare or trend):
         if len(years) > 1:
@@ -69,7 +73,7 @@ def detect_period(question: str, latest: int = 2025) -> Period | None:
         return Period(tuple(range(oldest, latest + 1)))
     if len(years) > 1:
         return Period(tuple(years))
-    if "재작년" in question:
+    if "재작년" in question and not both:
         return Period((oldest, latest))
     if years:
         year = years[0]

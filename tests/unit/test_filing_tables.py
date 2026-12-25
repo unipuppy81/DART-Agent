@@ -148,3 +148,21 @@ def test_shareholder_count_is_not_stock_price():
     assert not UNSUPPORTED.search("삼성전자 주주가 몇 명이야?")
     assert UNSUPPORTED.search("삼성전자 주가 알려줘")
     assert route_by_rule("삼성전자 주주가 몇 명이야?") == "table"
+
+
+@pytest.mark.parametrize("question, item, answered, shown", [
+    ("가나전자 매출은 유럽에서 얼마나 나와?", "지역별 매출 비중", False, ""),
+    ("가나전자 매출은 어느 나라에서 나와?", "지역별 매출 비중", True, "수 출"),
+    ("가나전자 매출에서 냉장고가 얼마나 돼?", "제품별 매출 비중", True, "냉장고"),
+    ("가나전자 매출에서 원전이 얼마나 돼?", "제품별 매출 비중", True, "세탁기"),
+])
+def test_sales_breakdown_uses_a_table_that_has_the_answer(monkeypatch, tmp_path, question, item, answered, shown):
+    from dart_agent.disclosures import table_search as module
+    tables = [_table(1, "매출실적", ("구분", "매출액"), (("내 수", "10"), ("수 출", "20")), "II. 사업의 내용 / 4. 매출 및 수주상황"),
+              _table(2, "주요 제품 매출", ("매출유형", "품목", "매출액", "비율"),
+                     (("제품", "냉장고", "20", "67%"), ("상품", "세탁기", "10", "33%")), "II. 사업의 내용 / 2. 주요 제품 및 서비스")]
+    monkeypatch.setattr(module, "load_manifests", lambda path: [])
+    monkeypatch.setattr(module, "_company", lambda *a: {"corp_name": "가나전자", "rcept_no": "20260301000001"})
+    monkeypatch.setattr(module, "load_tables", lambda *a: tables)
+    result = module.answer_from_tables(tmp_path, question, item=item)
+    assert result["answered"] is answered and shown in result["answer"]

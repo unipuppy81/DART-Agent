@@ -11,9 +11,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable
 
-from dart_agent.agent.company_discovery import Found, is_list_followup
+from dart_agent.agent.company_discovery import Found, is_list_followup, parse_theme
 from dart_agent.agent.financial_query import (
-    METRIC_NAMES, Company, QueryError, _select_companies, has_metric_alias,
+    _ALIAS_PATTERN, METRIC_NAMES, Company, QueryError, _select_companies, has_metric_alias,
 )
 from dart_agent.agent.free_cash_flow import mentions_fcf
 from dart_agent.agent.quarterly import mentions_quarter, quarter_phrase
@@ -21,6 +21,8 @@ from dart_agent.agent.yearly_comparison import detect_period
 
 MAX_TURNS = 10
 MAX_ATTACHED = 5
+# 답하지 못한 질문
+REFUSED = "refused"
 _PLURAL = re.compile(r"얘네(?:들)?|걔네(?:들)?|쟤네(?:들)?|(?:이|그|저|위)\s*(?:회사|기업|업체|종목)들|이것들|그것들|이들|둘\s*다|모두|전부")
 _SINGULAR = re.compile(r"(?:이|그|저|해당|방금)\s*(?:회사|기업|업체|곳)(?!들)|거기|여기|얘(?!네)|걔(?!네)")
 _FILLER = re.compile(r"^(?:그럼|그러면|그리고|또|그런데|근데|이번에는|아까)\s+")
@@ -126,7 +128,9 @@ def replace_aliases(question: str, roster: list[Company], aliases: dict[str, str
     official = {c.corp_name for c in roster}
     for alias in sorted(aliases, key=len, reverse=True):
         name = aliases[alias]
-        if name not in official or alias not in question or name in question:
+        # '기아자동차'처럼 별칭에 회사명이 들어 있으면 별칭을 뺀 나머지에서 확인
+        rest = question.replace(alias, " ") if name in alias else question
+        if name not in official or alias not in question or name in rest:
             continue
         # 별칭으로 시작하는 다른 회사명(현대차증권 등)은 그대로 둠
         if any(alias in other and other in question for other in official):
@@ -158,6 +162,108 @@ def reject_unknown_company(question: str, roster: list[Company], aliases: dict[s
                 hint = (f" 이 회사가 속한 {parent}의 자료는 있습니다. 예: {parent} 순이익은?" if parent in known
                         else " 수집한 상장사 목록에 없습니다.")
                 raise QueryError(f"'{item}'의 자료가 없어 답하지 않았습니다.{hint}")
+
+
+_WORD_END = re.compile(r"(?<=[가-힣A-Za-z]{3})(?:은|는|이|가|을|를|의|도|와|과|랑|이랑|하고)$")
+MIN_TYPO = 4
+
+
+def _one_apart(left: str, right: str) -> bool:
+    """한 글자만 바뀌거나 빠진 이름인지 확인."""
+    if abs(len(left) - len(right)) > 1 or left == right:
+        return False
+    if len(left) == len(right):
+        return sum(a != b for a, b in zip(left, right)) == 1
+    short, long = sorted((left, right), key=len)
+    return any(long[:i] + long[i + 1:] == short for i in range(len(long)))
+
+
+def _part_missing(short: str, full: str) -> bool:
+    """이름의 가운데나 끝 한 군데가 빠졌는지 확인. 'HD일렉트릭'과 'HD현대일렉트릭'."""
+    lost = len(full) - len(short)
+    if not 2 <= lost <= 4 or lost > len(short) // 2:
+        return False
+    return any(full[:i] + full[i + lost:] == short for i in range(1, len(short) + 1))
+
+
+def _near_names(word: str, names: set[str]) -> list[str]:
+    """한 글자가 다르거나 일부가 빠진 회사명."""
+    for same in (_one_apart, _part_missing, lambda short, full: full.startswith(short) and full != short):
+        if found := [n for n in names if same(word, n)]:
+            return sorted(found, key=lambda n: (abs(len(n) - len(word)), n))[:3]
+    return []
+
+
+def _suggest(word: str, near: list[str]) -> QueryError:
+    hint = f" 비슷한 이름: {', '.join(near)}" if near else ""
+    return QueryError(f"'{word}'라는 회사를 찾지 못했습니다.{hint}\n회사명을 확인해 다시 물어보세요.")
+
+
+_PARTICLES = re.compile(r"(?:은|는|이|가|을|를|의|도|만|와|과|랑|이랑|하고|에|에서|에게|한테|보다|부터|까지|처럼|이나|나|란|이란|및)+")
+# 회사명에 붙여 써도 그 회사를 가리키는 말
+_JOINED = re.compile(r"자동차|그룹|본사|회사|기업|주식|주가|관련|같은|(?:총|한번에)?\s*정리|현황|소개|설명|\S*(?:줘|줄래|주세요|알려|보여|어때|뭐해|[가-힣]+해)$")
+
+
+def reject_partial_name(question: str, asked: str, roster: list[Company], aliases: dict[str, str]) -> None:
+    """'SK바이오팜'처럼 앞부분만 맞는 이름을 그 앞부분의 회사(SK)로 답하지 않음. asked는 별칭을 바꾼 질문."""
+    official = {c.corp_name for c in roster}
+    chosen = {c.corp_name for c in _named(asked, roster)}
+    heads = chosen | {alias for alias, name in aliases.items() if name in chosen}
+    for word in re.findall(r"[가-힣A-Za-z0-9&]+", question):
+        item = _WORD_END.sub("", word)
+        head = max((h for h in heads if word.startswith(h)), key=len, default="")
+        rest = word[len(head):]
+        if not head or not rest or {word, item} & (official | set(aliases)) or _PARTICLES.fullmatch(rest):
+            continue
+        near = _near_names(item, {n for n in official if len(n) > len(head)})
+        if chosen & set(near):
+            continue
+        if near and not has_metric_alias(item):
+            raise _suggest(item, near)
+        if not (_VALUE_WORD.match(rest) or _LEAD_WORD.fullmatch(rest) or _JOINED.match(rest) or _named(rest, roster)):
+            raise _suggest(item, near)
+
+
+# 수치나 표를 답하게 되는 낱말
+_VALUE_WORD = re.compile(
+    rf"{_ALIAS_PATTERN.pattern}|영업익|순익|이익|비율|률|빚|자산|부채|자본|실적|재무|배당|직원|연봉|급여|근속|주주|지분|가동|수주|"
+    r"증자|감자|사채|자사주|자기주식|현금|흑자|적자|주당|한눈|요약|분석|(?<![A-Za-z])(?:CB|BW|EB|FCF|ROE|ROA|EPS)(?![A-Za-z])", re.I)
+# 회사명 자리에 올 수 있는 그 밖의 말
+_LEAD_WORD = re.compile(
+    r"(?:그럼|그러면|그리고|또|그런데|근데|아니|그래서|반면|혹시|그냥|좀|다시|한번|이번|지난|직전|최근|올해|작년|재작년|전년|당기|"
+    r"연간|분기|상반기|하반기|누적|연결|별도|개별|기준|총|전체|모든|모두|전부|둘|셋|다|중|그중|이중|해당|방금|거긴|거기|여긴|여기|"
+    r"얘|걔|이|그|저|위|비교|대비|보다|동기|동분기|같은|기간|추이|변화|증감|연속|상위|하위|톱|순위|가장|제일|더|많은|적은|"
+    r"큰|작은|높은|낮은|얼마|왜|어떻게|뭐|몇|20\d\d|\d+|년|개년|년간|년치|월|원|조|억|에|의|은|는|을|를|가|도|과|와|랑|이랑|"
+    r"으로|로|까지|부터|해서|하면|서)+", re.I)
+# 회사를 새로 찾는 질문
+_MANY = re.compile(r"회사|기업|업체|종목|곳|데(?![가-힣])|코스피|코스닥|상장|관련")
+
+
+def reject_unnamed_company(question: str, memory: Conversation, roster: list[Company]) -> None:
+    """수치 앞에 모르는 이름이 있으면 앞에서 물은 회사의 값으로 답하지 않음."""
+    if memory.last is None or _named(question, roster) or _MANY.search(question) or parse_theme(question, roster):
+        return
+    # 앞 대화를 가리키는 말은 제외
+    words = re.findall(r"[가-힣A-Za-z0-9&]+", _strip(_ORDINAL.sub(" ", question)))
+    first = next((i for i, word in enumerate(words) if _VALUE_WORD.search(word)), None)
+    for word in words[:first or 0]:
+        if not _LEAD_WORD.fullmatch(word):
+            reject_misspelled_company(question, roster)
+            raise QueryError(f"'{word}'을(를) 회사명으로 확인하지 못해 앞에서 물은 회사로 바꿔 답하지 않았습니다.\n"
+                             "정식 회사명이나 '그 회사'를 넣어 다시 물어보세요.")
+
+
+def reject_misspelled_company(question: str, roster: list[Company]) -> None:
+    """회사명 오타를 앞에서 물은 회사로 바꿔 답하지 않고 비슷한 이름을 안내."""
+    names = {c.corp_name for c in roster if len(c.corp_name) >= MIN_TYPO}
+    if _named(question, roster):
+        return
+    for word in re.findall(r"[가-힣A-Za-z0-9&]+", question):
+        for item in dict.fromkeys((word, _WORD_END.sub("", word))):
+            if len(item) < MIN_TYPO or has_metric_alias(item):
+                continue
+            if near := _near_names(item, names):
+                raise _suggest(item, near)
 
 
 def _named(question: str, roster: list[Company]) -> tuple[Company, ...]:
@@ -193,7 +299,7 @@ def resolve(question: str, memory: Conversation, roster: list[Company],
     last = memory.last
     named = _named(question, roster)
     if named:
-        if last and _only_company(question, named):
+        if last and last.route != REFUSED and _only_company(question, named):
             if memory.on_list:
                 if without_revenue and without_revenue(named):
                     return Resolved(_join(named, "영업이익, 당기순이익, 자산총계는?"))
@@ -271,6 +377,17 @@ def resolve(question: str, memory: Conversation, roster: list[Company],
     if quarter and (has_metric_alias(rest) or mentions_fcf(rest)):
         rest = f"{quarter} {rest}"
     return Resolved(_join(companies, rest))
+
+
+def remember_refused(memory: Conversation, question: str, roster: list[Company]) -> None:
+    """답하지 못한 질문에서도 회사는 기억. '매출액'처럼 이어서 답할 수 있게 함."""
+    try:
+        companies = _named(question, roster)
+    except QueryError:
+        return
+    if companies:
+        memory.on_list = False
+        memory.add(Turn(question, REFUSED, companies))
 
 
 def remember(memory: Conversation, question: str, route: str, result: dict[str, Any],

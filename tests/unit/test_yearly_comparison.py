@@ -287,3 +287,17 @@ def test_analysis_keeps_explicit_consolidated(tmp_path):
 def test_dictated_number_is_refused(tmp_path, question):
     with pytest.raises(QueryError, match="정해 준 숫자"):
         ask(tmp_path, question)
+
+
+@pytest.mark.parametrize("question,years", [
+    ("삼성전자 영업이익 재작년이랑 작년 비교하면?", (2024, 2025)),
+    ("삼성전자 작년에 흑자로 돌아선 거 맞아? 전년 숫자도", (2024, 2025)),
+    ("삼성전자 매출 그 전 해랑 비교하면?", (2024, 2025)),
+    ("삼성전자 적자 전환했어?", (2024, 2025)),
+])
+def test_both_years_are_answered(question, years):
+    assert detect_period(question).years == years
+
+
+def test_convertible_bond_is_not_a_turnaround():
+    assert detect_period("삼성전자 전환사채 발행 금액") is None

@@ -3,7 +3,7 @@ import pytest
 
 from dart_agent.agent.company_discovery import Found
 from dart_agent.agent.conversation_memory import (
-    Conversation, ConversationStore, Turn, reject_unknown_company, replace_aliases, resolve,
+    Conversation, ConversationStore, Turn, reject_unknown_company, reject_unnamed_company, replace_aliases, resolve,
 )
 from dart_agent.agent.financial_query import Company, QueryError
 
@@ -131,3 +131,52 @@ def test_two_companies_asked_one_by_one_are_compared():
                                  Turn("KB금융 순이익은?", "financial", (LISTED[0],), ("net_income",))])
     question = resolve("둘이 순이익 비교해줘", memory, LISTED).question
     assert "신한지주" in question and "KB금융" in question
+
+
+@pytest.mark.parametrize("question", [
+    "하닉 영업이익은?", "현백 작년 영업익", "당근마켓 순이익은?", "작년 당근마켓 직원 수는?", "당근마켓 자사주 샀어?",
+])
+def test_unknown_word_before_value_is_not_the_last_company(question):
+    with pytest.raises(QueryError, match="회사명으로 확인하지 못"):
+        reject_unnamed_company(question, _after("가나전자 매출액"), [A])
+
+
+@pytest.mark.parametrize("question", [
+    "영업이익은?", "그럼 부채비율은?", "올해 3분기 누적 영업이익은?", "별도 기준으로는 매출 얼마야", "그 회사 직원 수는?",
+    "최근 3년 영업이익 추이", "작년이랑 비교하면 순이익 늘었어?", "코스닥 영업이익 상위 10개", "원재료는 뭐야?", "왜?",
+])
+def test_ordinary_followups_are_kept(question):
+    reject_unnamed_company(question, _after("가나전자 매출액"), [A])
+
+
+def test_first_question_has_nothing_to_inherit():
+    reject_unnamed_company("당근마켓 순이익은?", Conversation(), [A])
+
+
+_NAMES = [Company(str(i), name, f"{i:06d}") for i, name in enumerate(
+    ("SK", "SK바이오사이언스", "POSCO홀딩스", "포스코인터내셔널", "HD현대일렉트릭", "삼성전자", "현대자동차", "LG", "LG이노텍", "에코프로", "에코프로비엠"), 1)]
+_SHORT = {"포스코": "POSCO홀딩스", "현대차": "현대자동차"}
+
+
+@pytest.mark.parametrize("question, near", [
+    ("포스코인터 매출액은?", "포스코인터내셔널"), ("SK바이오사 매출은?", "SK바이오사이언스"), ("LG이노 영업이익은?", "LG이노텍"),
+    ("에코프로비 매출액은?", "에코프로비엠"), ("SK없는회사이름은 매출이 얼마야?", ""),
+])
+def test_partial_name_is_not_answered_as_another_company(question, near):
+    from dart_agent.agent.conversation_memory import reject_partial_name
+    with pytest.raises(QueryError, match="찾지 못했습니다") as refused:
+        reject_partial_name(question, replace_aliases(question, _NAMES, _SHORT), _NAMES, _SHORT)
+    assert near in str(refused.value)
+
+
+@pytest.mark.parametrize("question", ["삼성전자매출액", "삼성전자가 번 돈", "현대차그룹 매출은?", "현대차랑 삼성전자 비교", "SK 매출액은?", "삼성전자총정리해줘",
+                                      "LG이노텍은 매출이 얼마야?", "포스코 매출액은?"])
+def test_full_names_pass(question):
+    from dart_agent.agent.conversation_memory import reject_partial_name
+    reject_partial_name(question, replace_aliases(question, _NAMES, _SHORT), _NAMES, _SHORT)
+
+
+def test_missing_middle_of_a_name_is_suggested():
+    from dart_agent.agent.conversation_memory import reject_misspelled_company
+    with pytest.raises(QueryError, match="HD현대일렉트릭"):
+        reject_misspelled_company("HD일렉트릭 매출액은?", _NAMES)

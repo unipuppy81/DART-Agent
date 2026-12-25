@@ -202,3 +202,48 @@ def test_broad_keywords_are_dropped(monkeypatch, tmp_path):
     monkeypatch.setattr("dart_agent.agent.company_discovery._request_json", lambda *a, **k: {
         "full_name": "반도체 생산", "other_names": ["공정"], "products": ["메모리", "파운드리"]})
     assert expand_keywords("반도체") == ("메모리", "파운드리")
+
+
+@pytest.mark.parametrize("theme, text, expected", [
+    ("방산", "전방산업인 해운산업의 영향을 받습니다", False), ("방산", "지상방산과 항공우주 사업을 합니다", True),
+    ("메모리", "비메모리 반도체를 검사합니다", False), ("메모리", "비메모리 및 메모리 반도체를 공급합니다", True),
+    ("마트", "스마트폰 부품을 만듭니다", False),
+])
+def test_theme_inside_another_word_is_not_a_mention(theme, text, expected):
+    index = CompanyIndex.__new__(CompanyIndex)
+    index.profiles = []
+    assert index._matcher(theme, ())(text) is expected
+
+
+def test_results_question_names_a_theme():
+    assert parse_theme("메모리 실적은?", []) == "메모리"
+    assert parse_theme("작년 실적은?", []) is None
+
+
+def test_heading_of_own_facilities_is_not_a_supplier(monkeypatch):
+    from dart_agent.agent import company_discovery as module
+    monkeypatch.setattr(module, "_request_json", lambda *a, **k: {"relation": "core", "evidence": 1})
+    own = Candidate(CANDIDATES[0].profile, ("(생산설비) 당사는 전력 공급능력을 확보하고 있습니다.",), (True,), 9)
+    assert module.judge_relation("전력", own)[0] == "core"
+
+
+@pytest.mark.parametrize("mentions, evidence, relation", [
+    (9, "당사는 전력을 구입해 판매합니다.", "core"), (2, "당사는 전력을 구입해 판매합니다.", "supplier"),
+    (9, "당사는 전력 검사 장비와 소켓을 제조합니다.", "supplier")])
+def test_company_mostly_about_the_theme_is_core(mentions, evidence, relation):
+    from dart_agent.agent.company_discovery import _settled
+    assert _settled("supplier", evidence, Candidate(CANDIDATES[0].profile, (evidence,), (True,), mentions)) == relation
+
+
+def test_ranking_leaves_out_companies_that_barely_mention_the_theme(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from dart_agent.agent import company_discovery as module
+    def make(number, mentions):
+        profile = CANDIDATES[0].profile.__class__(str(number), f"회사{number}", "", "사업의 개요", "", "")
+        return Candidate(profile, ("당사는 반도체를 만듭니다.",), (True,), mentions, True)
+    found = [make(n, 1) for n in range(module.BY_RELEVANCE)] + [make(100, 2), make(101, 2)]
+    index = SimpleNamespace(search=lambda *a, **k: found, share=lambda code, mentions: 0.05 if code == "101" else 0.3)
+    monkeypatch.setattr(module, "_load_index", lambda *a: index)
+    monkeypatch.setattr(module, "expand_keywords", lambda theme: ())
+    chosen = module.theme_candidates.__wrapped__("반도체", 2025, tmp_path)
+    assert "100" in chosen and "101" not in chosen and "0" in chosen

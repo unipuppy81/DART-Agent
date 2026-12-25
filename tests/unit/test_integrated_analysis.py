@@ -105,8 +105,8 @@ def test_one_company_integrated_report_uses_real_receipt(indexed):
     assert result['coverage'][0]['status'] == 'indexed'
     assert result['evidence']
     assert all(e['rcept_no'] == RECEIPTS['00126380'] for e in result['evidence'])
-    assert '## 1. 정량 재무분석' in result['answer']
-    assert '## 2. 사업보고서 원문 근거' in result['answer']
+    assert '[1. 정량 재무분석]' in result['answer'] and '#' not in result['answer']
+    assert '[2. 사업보고서 원문 근거]' in result['answer']
     assert '공시: https://dart.fss.or.kr/' in result['answer']
     assert result['generated_qualitative_claims'] is False
 

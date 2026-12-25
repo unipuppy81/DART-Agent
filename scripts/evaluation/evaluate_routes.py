@@ -9,11 +9,12 @@ from pathlib import Path
 
 from dart_agent.agent.company_discovery import _reject_advice, parse_theme
 from dart_agent.agent.financial_query import QueryError, reject_unsupported_scope
-from dart_agent.agent.llm_financial import UNSUPPORTED
+from dart_agent.agent.llm_financial import UNSUPPORTED, reject_ambiguous_metric_question
 from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 from dart_agent.agent.quarterly import detect_quarter
-from dart_agent.agent.question_router import names_company, reject_advice, route_question
+from dart_agent.agent.question_router import names_company, reject_advice, route_question, spell_results
 from dart_agent.agent.company_overview import plan_overview
+from dart_agent.agent.conversation_memory import reject_misspelled_company
 from dart_agent.agent.event_search import plan_events
 from dart_agent.agent.screening import company_ratios, plan_screen
 from dart_agent.storage.postgres_events import Coverage
@@ -35,6 +36,8 @@ def decide(question: str, roster: list) -> str:
             _reject_advice(question, 2025)
             return "discovery"
         reject_advice(question)
+        reject_misspelled_company(question, roster)
+        question = spell_results(question, roster)
         if detect_quarter(question) is None and UNSUPPORTED.search(question):
             return "refuse"
         if not names_company(question, roster):
@@ -46,6 +49,7 @@ def decide(question: str, roster: list) -> str:
         route = route_question(question, roster)
         if route == "financial":
             reject_unsupported_scope(question)
+            reject_ambiguous_metric_question(question)
         return route
     except QueryError:
         return "refuse"

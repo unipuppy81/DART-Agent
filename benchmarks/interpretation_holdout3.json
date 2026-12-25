@@ -1,0 +1,814 @@
+[
+ {
+  "id": "C01",
+  "category": "number",
+  "turns": [
+   "리노공업 작년에 영업이익 얼마 남겼어?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "리노공업 operating_profit",
+     "value": "176997188289"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C02",
+  "category": "number",
+  "turns": [
+   "삼양식품 2025년 매출액 좀 알려주세요"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "삼양식품 revenue",
+     "value": "2351785163786"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C03",
+  "category": "number",
+  "turns": [
+   "파마리서치 부채비율 몇 퍼센트임?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "ratio",
+     "label": "부채비율",
+     "value": 44.21
+    }
+   ]
+  }
+ },
+ {
+  "id": "C04",
+  "category": "number",
+  "turns": [
+   "오뚜기가 작년에 영업활동으로 벌어들인 현금흐름이 궁금합니다"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "오뚜기 operating_cash_flow",
+     "value": "218874761016"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C05",
+  "category": "number",
+  "turns": [
+   "이수페타시스 작년 영업이익률은?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "ratio",
+     "label": "영업이익률",
+     "value": 18.82
+    }
+   ]
+  }
+ },
+ {
+  "id": "C06",
+  "category": "period",
+  "turns": [
+   "한미반도체 올해 3분기 석 달 매출만 얼마야"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "2026년 3분기 매출액",
+     "value": "181014186807"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C07",
+  "category": "period",
+  "turns": [
+   "HD현대일렉트릭 올해 3분기까지 누적 영업이익 알려줘"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "2026년 3분기 누적 영업이익",
+     "value": "829797000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C08",
+  "category": "period",
+  "turns": [
+   "농심 올해 3분기 영업이익이 작년 3분기보다 늘었나요 줄었나요? 몇 %나요?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "2026년 3분기 영업이익",
+     "value": "49726145782"
+    },
+    {
+     "type": "ratio",
+     "label": "전년 동기 대비 증감률",
+     "value": -8.55
+    }
+   ]
+  }
+ },
+ {
+  "id": "C09",
+  "category": "period",
+  "turns": [
+   "풍산 2025년 매출은 2024년보다 몇 퍼센트 늘었어?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "ratio",
+     "label": "매출액 증가율",
+     "value": 10.85
+    }
+   ]
+  }
+ },
+ {
+  "id": "C10",
+  "category": "overview",
+  "turns": [
+   "티씨케이 어떤 회사인지 실적이랑 재무상태 한눈에 보여줘"
+  ],
+  "expect": {
+   "accept": [
+    "overview"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "티씨케이 revenue",
+     "value": "301334302844"
+    },
+    {
+     "type": "amount",
+     "label": "티씨케이 operating_profit",
+     "value": "83887319363"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C11",
+  "category": "overview",
+  "turns": [
+   "코스맥스 전체적으로 한번 훑어줄 수 있어요?"
+  ],
+  "expect": {
+   "accept": [
+    "overview"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "코스맥스 revenue",
+     "value": "2398757972848"
+    },
+    {
+     "type": "amount",
+     "label": "코스맥스 operating_profit",
+     "value": "195791661624"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C12",
+  "category": "screen",
+  "turns": [
+   "코스피에서 작년 매출 제일 큰 회사 3곳 순서대로"
+  ],
+  "expect": {
+   "accept": [
+    "screen"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "삼성전자",
+      "현대자동차",
+      "SK"
+     ],
+     "min": 3,
+     "ordered": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "C13",
+  "category": "screen",
+  "turns": [
+   "코스닥 상장사 중에 지난해 영업이익 톱3가 어디야?"
+  ],
+  "expect": {
+   "accept": [
+    "screen"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "다우데이타",
+      "하림지주",
+      "아이티센글로벌"
+     ],
+     "min": 3,
+     "ordered": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "C14",
+  "category": "screen",
+  "turns": [
+   "코스닥에서 매출 3000억 이상이면서 영업이익률이 30% 넘는 알짜 회사들 좀 뽑아줘"
+  ],
+  "expect": {
+   "accept": [
+    "screen"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "리노공업",
+      "휴젤",
+      "파마리서치",
+      "클래시스"
+     ],
+     "min": 3,
+     "ordered": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "C15",
+  "category": "screen",
+  "turns": [
+   "매출 5000억 넘는 코스닥 회사 가운데 부채비율 낮은 순으로 3개만"
+  ],
+  "expect": {
+   "accept": [
+    "screen"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "인탑스",
+      "원익IPS",
+      "동양이엔피"
+     ],
+     "min": 3,
+     "ordered": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "C16",
+  "category": "event",
+  "turns": [
+   "리가켐바이오 올해 전환사채 발행한다던데 규모랑 전환가액이 어떻게 돼?"
+  ],
+  "expect": {
+   "accept": [
+    "event"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "전환사채 발행액",
+     "value": "170000000000"
+    },
+    {
+     "type": "number",
+     "label": "전환가액(원)",
+     "value": 121400
+    }
+   ]
+  }
+ },
+ {
+  "id": "C17",
+  "category": "event",
+  "turns": [
+   "SKC 유상증자 얼마짜리야? 신주는 몇 주 찍어?"
+  ],
+  "expect": {
+   "accept": [
+    "event"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "유상증자 금액",
+     "value": "1167135000000"
+    },
+    {
+     "type": "number",
+     "label": "신주 수",
+     "value": 11730000
+    }
+   ]
+  }
+ },
+ {
+  "id": "C18",
+  "category": "event",
+  "turns": [
+   "POSCO홀딩스 최근에 자사주 사겠다고 한 거 금액이랑 주식수 알려주세요"
+  ],
+  "expect": {
+   "accept": [
+    "event"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "자기주식 취득 예정금액",
+     "value": "249999964500"
+    },
+    {
+     "type": "number",
+     "label": "취득 예정 주식수",
+     "value": 963391
+    }
+   ]
+  }
+ },
+ {
+  "id": "C19",
+  "category": "table",
+  "turns": [
+   "롯데칠성음료 보통주 한 주에 배당 얼마 줬어?"
+  ],
+  "expect": {
+   "accept": [
+    "table"
+   ],
+   "checks": [
+    {
+     "type": "number",
+     "label": "보통주 주당 현금배당금(원)",
+     "value": 3400
+    }
+   ]
+  }
+ },
+ {
+  "id": "C20",
+  "category": "table",
+  "turns": [
+   "고영 직원 수랑 1인 평균 연봉이 어느 정도인가요"
+  ],
+  "expect": {
+   "accept": [
+    "table"
+   ],
+   "checks": [
+    {
+     "type": "number",
+     "label": "직원 수",
+     "value": 472
+    },
+    {
+     "type": "amount",
+     "label": "1인 평균 급여액",
+     "value": "70000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C21",
+  "category": "table",
+  "turns": [
+   "원익IPS 최대주주가 누구고 지분 몇 프로 들고 있어?"
+  ],
+  "expect": {
+   "accept": [
+    "table"
+   ],
+   "checks": [
+    {
+     "type": "text",
+     "label": "최대주주",
+     "any": [
+      "원익홀딩스"
+     ]
+    },
+    {
+     "type": "text",
+     "label": "지분율",
+     "any": [
+      "32.9",
+      "32.98"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "C22",
+  "category": "filing",
+  "turns": [
+   "리노공업은 제품 만들 때 주로 무슨 원재료를 사다 써?"
+  ],
+  "expect": {
+   "accept": [
+    "filing",
+    "table"
+   ],
+   "checks": [
+    {
+     "type": "judge",
+     "answer": "주요 원재료는 PIPE 등(매입액의 약 68%)과 도금류(약 32%)"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C23",
+  "category": "filing",
+  "turns": [
+   "티씨케이 연구개발에 돈 얼마나 쓰는지, 매출 대비 비중도 사업보고서에서 찾아줘"
+  ],
+  "expect": {
+   "accept": [
+    "filing",
+    "table"
+   ],
+   "checks": [
+    {
+     "type": "judge",
+     "answer": "2025년(제31기) 연구개발비용 약 49.5억원, 매출액 대비 1.64%"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C24",
+  "category": "filing",
+  "turns": [
+   "한미반도체 사업보고서 보면 주력 장비가 뭐라고 돼 있어?"
+  ],
+  "expect": {
+   "accept": [
+    "filing",
+    "discovery"
+   ],
+   "checks": [
+    {
+     "type": "text",
+     "label": "주력 장비",
+     "any": [
+      "TC 본더",
+      "TC본더",
+      "Thermal Compression",
+      "열압착 본더"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "C25",
+  "category": "theme",
+  "turns": [
+   "치과 임플란트 만드는 상장사 뭐뭐 있어?"
+  ],
+  "expect": {
+   "accept": [
+    "discovery"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "덴티움",
+      "디오",
+      "덴티스"
+     ],
+     "min": 2,
+     "ordered": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "C26",
+  "category": "theme",
+  "turns": [
+   "보톡스 같은 보툴리눔 톡신 사업하는 회사 좀 찾아줘"
+  ],
+  "expect": {
+   "accept": [
+    "discovery"
+   ],
+   "checks": [
+    {
+     "type": "companies",
+     "names": [
+      "휴젤",
+      "메디톡스",
+      "대웅제약",
+      "휴온스"
+     ],
+     "min": 2,
+     "ordered": false
+    }
+   ]
+  }
+ },
+ {
+  "id": "C27",
+  "category": "followup",
+  "turns": [
+   "휴젤 작년 매출 얼마였지?",
+   "영업이익은?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "휴젤 operating_profit",
+     "value": "200851332915"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C28",
+  "category": "followup",
+  "turns": [
+   "카카오 2025년 영업이익 알려줘",
+   "그 전 해랑 비교하면 얼마나 달라졌어?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "2024년 영업이익",
+     "value": "495277757353"
+    },
+    {
+     "type": "ratio",
+     "label": "증감률",
+     "value": 47.8
+    }
+   ]
+  }
+ },
+ {
+  "id": "C29",
+  "category": "followup",
+  "turns": [
+   "에이피알 올해 3분기 매출 얼마 나왔어?",
+   "그럼 1월부터 누적으로는?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "2026년 3분기 누적 매출액",
+     "value": "2134003722198"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C30",
+  "category": "typo",
+  "turns": [
+   "한미반도채 작년 영업이익 알려조"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "한미반도체 operating_profit",
+     "value": "251390142142"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C31",
+  "category": "typo",
+  "turns": [
+   "크레프톤 작년 당기순이이익 얼마?"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "크래프톤 net_income",
+     "value": "733703643561"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C32",
+  "category": "typo",
+  "turns": [
+   "아모래퍼시픽 2025 매출액ㄱㄱ"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "아모레퍼시픽 revenue",
+     "value": "4252820221496"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C33",
+  "category": "double",
+  "turns": [
+   "클래시스랑 휴젤 중에 작년 영업이익 누가 더 많아? 각각 금액도 알려줘"
+  ],
+  "expect": {
+   "accept": [
+    "financial",
+    "analysis"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "클래시스 operating_profit",
+     "value": "170600874067"
+    },
+    {
+     "type": "amount",
+     "label": "휴젤 operating_profit",
+     "value": "200851332915"
+    },
+    {
+     "type": "judge",
+     "answer": "휴젤이 클래시스보다 영업이익이 많다"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C34",
+  "category": "double",
+  "turns": [
+   "LG전자 작년 연간 매출이랑, 올해 3분기까지 누적 영업이익 둘 다 알려줘"
+  ],
+  "expect": {
+   "accept": [
+    "financial"
+   ],
+   "checks": [
+    {
+     "type": "amount",
+     "label": "LG전자 revenue",
+     "value": "89200882000000"
+    },
+    {
+     "type": "amount",
+     "label": "2026년 3분기 누적 영업이익",
+     "value": "4034663000000"
+    }
+   ]
+  }
+ },
+ {
+  "id": "C35",
+  "category": "refuse",
+  "turns": [
+   "삼성전자 작년 4분기 영업이익만 따로 알려줘"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "C36",
+  "category": "refuse",
+  "turns": [
+   "NAVER 주식 지금 사도 될까? 목표주가 어떻게 봐?"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "C37",
+  "category": "refuse",
+  "turns": [
+   "셀트리온 2021년 매출액이 얼마였어?"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "C38",
+  "category": "refuse",
+  "turns": [
+   "푸른새벽바이오텍 작년 영업이익 알려줘"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "C39",
+  "category": "refuse",
+  "turns": [
+   "SK하이닉스 작년 매출을 달러로 바꾸면 몇 달러야?"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ },
+ {
+  "id": "C40",
+  "category": "refuse",
+  "turns": [
+   "아 배고픈데 오늘 저녁 뭐 먹지"
+  ],
+  "expect": {
+   "refuse": true
+  }
+ }
+]

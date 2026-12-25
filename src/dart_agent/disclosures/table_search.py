@@ -59,6 +59,8 @@ _OTHER_TABLE = {"직원": re.compile(r"임원(?!\s*및)|대표|사장|회장|사
                 # 재무비율과 재무제표 항목은 재무 조회가 답함
                 "매출구성": re.compile(r"이익|대비|원가|채권|부채|자산")}
 _DIVIDEND_YEARS = re.compile(r"(?<!\d)(20\d\d)(?!\d)")
+_REGION = re.compile(r"수출|내수|국내|해외|지역|국가|미국|북미|유럽|중국|아시아")
+_PLACES = re.compile(r"미국|북미|미주|남미|중남미|유럽|중국|일본|인도(?!네시아)|아시아|동남아|베트남|중동|러시아|독일|인도네시아")
 _QUESTION_WORDS = re.compile(
     r"얼마|몇|어떻게|알려\S*|보여\S*|뭐\S*|무엇|어느|정도|야|니|나요|인가\S*|이에요|예요|\?")
 
@@ -164,7 +166,7 @@ def _words(question: str, company: str) -> list[str]:
     """행 이름과 대조할 낱말."""
     words = [w.casefold() for w in re.findall(r"[0-9A-Za-z가-힣/]{2,}", _query(question, company))]
     words = [re.sub(r"(?:에서|으로|의|은|는|이|가|을|를|도)$", "", w) for w in words]
-    return [w for w in words if len(w) >= 2 and w not in ("매출", "비중", "비율", "직원", "평균", "회사", "부문", "사업")]
+    return [w for w in words if len(w) >= 2 and w not in ("매출", "비중", "비율", "직원", "평균", "회사", "부문", "사업", "제품별", "지역별")]
 
 
 def select_rows(table: Table, question: str, company: str = "") -> list[tuple[str, ...]]:
@@ -180,9 +182,9 @@ def select_rows(table: Table, question: str, company: str = "") -> list[tuple[st
         found = [r for r in totals if any("보통" in cell for cell in r)] or totals
     elif topic and topic.name == "소액주주":
         found = [r for r in rows if "소액" in _squash(r[0])]
-    elif topic and topic.name == "매출구성" and _BREAKDOWN.search(question) and not any(
+    elif topic and topic.name == "매출구성" and (words or _BREAKDOWN.search(question)) and not any(
             _matches(r, words) for r in rows):
-        found = rows
+        found = rows  # 질문한 이름이 표에 없으면 전체 구성
     else:
         best = max((_matches(r, words) for r in rows), default=0)
         found = [r for r in rows if _matches(r, words) == best] if best else totals
@@ -196,17 +198,31 @@ def _short_header(header: tuple[str, ...]) -> list[str]:
             for head, word in zip(header, first)]
 
 
+_HEADCOUNT = r"직원수.*(합계|전체)$"
+_STAFF_COLUMNS = ((r"근속|몇\s*년\S*\s*(?:다니|다녀|근무|일)", r"근속"), (r"급여|연봉|월급", r"1인평균|급여"),
+                  (r"직원\s*수|몇\s*명|인원", _HEADCOUNT))
+# 함께 묻는 다른 표. 같은 묶음은 한 표로 답함
+_TOPIC_GROUPS = {"소액주주": "주주", "최대주주": "주주", "가동률": "생산", "생산": "생산"}
+
+
+def other_topics(question: str) -> list[str]:
+    """이번 표로 답하지 못하는 다른 표 항목."""
+    chosen = table_topic(question)
+    if not chosen:
+        return []
+    group = _TOPIC_GROUPS.get(chosen.name, chosen.name)
+    return [t.name for t in TOPICS
+            if _TOPIC_GROUPS.get(t.name, t.name) != group and re.search(t.question, question)]
+
+
 def focus_columns(table: Table, question: str) -> list[int] | None:
     """직원 표에서 질문한 항목의 열. 전체를 보여줄 때는 None."""
     topic = table_topic(question)
     if not topic or topic.name != "직원":
         return None
-    if "근속" in question:
-        wanted = r"근속"
-    elif re.search(r"급여|연봉|월급", question):
-        wanted = r"1인평균|급여"
-    else:
-        wanted = r"직원수.*(합계|전체)$"
+    # 여러 항목을 물으면 열을 모두 표시
+    asked = [column for words, column in _STAFF_COLUMNS if re.search(words, question)]
+    wanted = "|".join(asked) or _HEADCOUNT
     found = [i for i, head in enumerate(table.header) if re.search(wanted, _squash(head))]
     # 앞의 두 열은 사업부문·성별
     return sorted({0, 1, *found}) if found else None
@@ -269,10 +285,24 @@ def answer_from_tables(data_dir: Path, question: str, *, year: int = YEAR,
     company = manifest["corp_name"]
     original = question
     if item:
-        question = f"{company} {item}"
-    found = rank_tables(load_tables(data_dir, manifest), question, company)
+        # 구성을 물으면 질문에 적힌 제품이나 지역의 행을 찾도록 질문을 남김
+        question = f"{question} {item}" if "매출" in item else f"{company} {item}"
+    found = rank_tables(load_tables(data_dir, manifest), question, company, top_k=8 if item else 3)
+    if item and item.startswith("지역"):
+        found = [t for t in found if "매출" in _squash(t.title + "".join(t.header)) and _REGION.search(
+            _squash("".join([*t.header, *(cell for row in t.rows for cell in row)])))]
+    elif item and item.startswith("제품"):
+        # 지역으로 나눈 매출실적 표보다 제품 표를 먼저 봄. 질문에 적힌 이름이 있는 표가 가장 앞
+        words = _words(original, company)
+        found = sorted(found, key=lambda t: (-max((_matches(r, words) for r in t.rows), default=0),
+                                             "주요제품" not in _squash(t.section_path)))
+    if (topic := table_topic(question)) and topic.name == "매출구성":
+        # 질문한 지역이 없는 표로 답하지 않음
+        for place in _PLACES.findall(original):
+            found = [t for t in found if place in _squash("".join([*t.header, *(cell for row in t.rows for cell in row)]))]
+    found = found[:3]
     url = SOURCE_URL.format(manifest["rcept_no"])
-    lines = [f"{company} {year}년 사업보고서의 표"]
+    lines, whole = [f"{company} {year}년 사업보고서의 표"], False
     if item:
         lines.append(f"'{item}'을(를) 묻는 것으로 이해했습니다.")
     matches = []
@@ -281,6 +311,8 @@ def answer_from_tables(data_dir: Path, question: str, *, year: int = YEAR,
     else:
         table = found[0]
         rows = select_rows(table, question, company)
+        whole = topic is not None and topic.name == "매출구성" and not any(
+            _matches(r, _words(original, company)) for r in rows)
         head = " · ".join(part for part in (table.title, table.unit) if part)
         lines.append(f"\n{head or table.section_path}")
         columns = focus_columns(table, question)
@@ -297,4 +329,4 @@ def answer_from_tables(data_dir: Path, question: str, *, year: int = YEAR,
     lines += ["\n출처 (OpenDART 사업보고서):", f"- {url}",
               "\n기준: 공시 원문의 표를 그대로 옮긴 값입니다. 맞는 표인지 원문에서 확인하세요."]
     return {"question": original, "year": year, "company": company, "matches": matches,
-            "answer": "\n".join(lines), "answered": bool(found), "generated_summary": False}
+            "answer": "\n".join(lines), "answered": bool(found), "whole_breakdown": whole, "generated_summary": False}

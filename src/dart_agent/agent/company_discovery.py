@@ -35,6 +35,10 @@ BY_WIDE = 8
 BY_RELEVANCE = 14
 BY_SIZE = 10
 MIN_MENTIONS = 2
+# 관련 회사로 판정돼도 이만큼 자기 사업으로 언급하면 직접 하는 회사로 봄
+HEAVY_MENTIONS = 5
+# 순위를 매길 때 사업 설명에서 주제를 다루는 비중의 하한. 부업이나 일부 자회사의 사업만인 회사를 뺌
+MIN_SHARE = 0.17
 MAX_RESULTS = 10
 MAX_LIMIT = 24
 MAX_KEYWORDS = 6
@@ -56,6 +60,9 @@ _FIELD = re.compile(
     r"^(?P<theme>.+?)\s*(?:관련(?:된|주)?|업계|업종|산업|분야|섹터|테마)(?=\s|들|는|은|이|가|의|쪽|\?|$)")
 # '방산주', '2차전지 테마주' 같은 표현
 _STOCKS = re.compile(r"^(?P<theme>.+?)\s*(?:관련|테마|대장|수혜)?\s*주(?=들|는|가|를|은|식|\s|\?|$)")
+# '메모리 실적은?'처럼 회사라는 말이 없는 질문
+_RESULTS = re.compile(r"^(?:그럼\s+|그러면\s+)?(?P<theme>\S+(?:\s\S+)?)\s*실적(?:은|이|을|도)?"
+                      r"(?:\s*(?:어때|어떤지|어떤가|알려\S*|보여\S*|좀|궁금\S*))*\s*\??$")
 _NOT_STOCKS = re.compile(r"(?:^|\s)(?:우선|보통|자사|자기|발행|최대|지배|대|소|맥|제|광|전|공|매|금|다음|이번|지난|한|두|몇|격)$|[주지]$")
 _LEADING = re.compile(r"^(?:실적(?:이|도)?\s*좋은|국내|한국|우리나라|상장(?:된|한)?|코스피|코스닥|혹시|그럼|그러면|대표(?:적인)?|주요)\s+")
 _TRAILING = re.compile(r"\s*(?:과|와|이랑|랑)?\s*(?:관련(?:된|\s*있는|\s*있|성\s*있는)?|쪽|업계|분야의?|업종의?|계열의?|대표|주요|의)$")
@@ -206,7 +213,10 @@ def parse_theme(question: str, roster: list[Company]) -> str | None:
         if match and _NOT_STOCKS.search(match["theme"]):
             return None
     if not match:
-        return None
+        match = _RESULTS.match(text)
+        # 업종 이름이 확실할 때만 주제로 봄
+        if not match or match["theme"].replace(" ", "") not in _synonyms(SYNONYM_PATH):
+            return None
     theme = match["theme"].strip()
     while _LEADING.match(theme):
         theme = _LEADING.sub("", theme)
@@ -227,6 +237,11 @@ def parse_theme(question: str, roster: list[Company]) -> str | None:
     return theme
 
 
+def _supplies(evidence: str) -> bool:
+    """장비나 소재를 납품한다는 문장인지 확인. '(생산설비)' 같은 제목은 제외."""
+    return bool(_SUPPLY.search(re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", evidence)))
+
+
 def judge_relation(theme: str, candidate: Candidate, **options: Any) -> tuple[str, str]:
     """로컬 LLM의 관계 판정과 공시 원문 근거 문장."""
     # 주제가 나오는 문장이 없으면 사용자에게 보일 근거가 없음
@@ -244,7 +259,7 @@ def judge_relation(theme: str, candidate: Candidate, **options: Any) -> tuple[st
     if not candidate.matches[index]:
         index = candidate.matches.index(True)
     evidence = candidate.sentences[index]
-    if relation == "core" and _SUPPLY.search(evidence) and not _SUPPLY.search(theme):
+    if relation == "core" and _supplies(evidence) and not _SUPPLY.search(theme):
         relation = "supplier"
     return relation, evidence
 
@@ -479,6 +494,7 @@ def _search_companies(
                    next((s for s, hit in zip(c.sentences, c.matches) if hit), ""), c.profile.source_url) for c in named]
     for position, candidate in enumerate([*candidates[:BY_RELEVANCE], *large]):
         relation, evidence = judge(theme, candidate)
+        relation = _settled(relation, evidence, candidate)
         trusted = position < BY_RELEVANCE or candidate.mentions >= MIN_MENTIONS or candidate.stated
         if relation == "core" or (relation == "supplier" and trusted):
             p = candidate.profile
@@ -495,6 +511,43 @@ def _search_companies(
     size = _size_key(money, by_assets)
     every.sort(key=lambda item: (item.relation != "core", item.corp_code in extra, size(item.corp_code)))
     return every, money
+
+
+@lru_cache(maxsize=32)
+def theme_candidates(theme: str, year: int = 2025, data_dir: Path = Path("data")) -> dict[str, Candidate]:
+    """주제에 가깝거나 사업 설명에서 그 주제를 많이 다룬 회사 전체. 아직 관계를 판정하지 않은 후보."""
+    try:
+        index = _load_index(Path(data_dir), year)
+        found = index.search(theme, keywords=expand_keywords(theme), limit=WIDE)
+    except FilingRagError as exc:
+        raise QueryError(str(exc)) from exc
+    return {c.profile.corp_code: c for position, c in enumerate(found)
+            if position < BY_RELEVANCE or (c.stated or c.mentions >= MIN_MENTIONS)
+            and index.share(c.profile.corp_code, c.mentions) >= MIN_SHARE}
+
+
+# 같은 회사의 판정이 답변마다 달라지지 않게 보관
+_JUDGED: dict[tuple[str, int, str], Found | None] = {}
+
+
+def judge_candidate(theme: str, corp_code: str, year: int = 2025, data_dir: Path = Path("data")) -> Found | None:
+    """후보 하나의 관계 판정. 관련이 없으면 None."""
+    key = (theme, year, corp_code)
+    if key not in _JUDGED:
+        candidate = theme_candidates(theme, year, data_dir)[corp_code]
+        relation, evidence = judge_relation(theme, candidate)
+        p = candidate.profile
+        if len(_JUDGED) > 20_000:
+            _JUDGED.clear()
+        _JUDGED[key] = None if relation == "none" else Found(
+            p.corp_code, p.corp_name, p.stock_code, _settled(relation, evidence, candidate), evidence, p.source_url)
+    return _JUDGED[key]
+
+
+def _settled(relation: str, evidence: str, candidate: Candidate) -> str:
+    """사업 설명 대부분이 그 주제인 회사는 직접 하는 회사로 확정."""
+    heavy = relation == "supplier" and candidate.mentions >= HEAVY_MENTIONS and not _supplies(evidence)
+    return "core" if heavy else relation
 
 
 def _keep_changed(repository: FinancialRepository, question: str, every: list[Found],

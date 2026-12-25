@@ -198,3 +198,7 @@ def test_followup_keeps_quarter():
     assert resolve("영업이익은?", memory, roster).question == "삼성전자 3분기 영업이익은?"
     assert resolve("작년보다는?", memory, roster).question == "삼성전자 3분기 매출액 작년보다는?"
     assert resolve("연간은?", memory, roster).question == "삼성전자 매출액"
+
+
+def test_separate_basis_is_not_read_as_each_quarter():
+    assert detect_quarter("가나전자 3분기 별도 매출액") is not None

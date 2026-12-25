@@ -13,7 +13,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from dart_agent.agent.financial_query import (
@@ -26,11 +26,12 @@ from dart_agent.agent.local_llm_financial import answer_with_local_llm
 from dart_agent.agent.postgres_financial import PostgresFinancialRepository
 from dart_agent.agent.analysis_orchestrator import run_analysis_agent
 from dart_agent.agent.company_discovery import (
-    MARGIN_NOTE, answer_company_discovery, answer_free_cash_flow, answer_list_followup, parse_theme,
-    sector_pattern,
+    MARGIN_NOTE, answer_company_discovery, answer_free_cash_flow, answer_list_followup, judge_candidate, parse_theme,
+    sector_pattern, theme_candidates,
 )
 from dart_agent.agent.conversation_memory import (
-    ConversationStore, load_aliases, reject_unknown_company, remember, replace_aliases, resolve,
+    _ORDINAL, Conversation, ConversationStore, load_aliases, reject_misspelled_company, reject_partial_name, reject_unknown_company, reject_unnamed_company,
+    remember, remember_refused, replace_aliases, resolve,
 )
 from dart_agent.agent.company_overview import Overview, answer_overview, plan_overview, read_basis
 from dart_agent.agent.event_search import (
@@ -40,10 +41,10 @@ from dart_agent.agent.event_search import (
 from dart_agent.agent.free_cash_flow import mentions_fcf
 from dart_agent.agent.integrated_analysis import run_integrated_analysis
 from dart_agent.agent.screening import (
-    Plan, answer_company_ratios, answer_screen, company_ratios, plan_screen,
+    Plan, answer_company_ratios, answer_screen, company_ratios, mixed_metrics, plan_screen,
 )
 from dart_agent.agent.question_router import (
-    GUIDE, ROUTE_NAMES, names_company, reject_advice, route_question, table_item,
+    GUIDE, ROUTE_NAMES, names_company, omitted_note, part_item, reject_advice, route_question, spell_results, table_item,
 )
 from dart_agent.disclosures.filing_answer import answer_from_filing
 from dart_agent.disclosures.filing_rag import FilingRagError
@@ -138,11 +139,25 @@ def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session
     except ValueError as exc:
         raise QueryError("기준일이 올바르지 않습니다.") from exc
     roster = repository.list_companies(base)
-    options = {"as_of": body.as_of, "year": body.default_year}
     session_id, memory = _MEMORY.get(session_id)
     aliases = load_aliases(ALIAS_PATH)
-    reject_unknown_company(question, roster, aliases)
     asked = replace_aliases(question, roster, aliases)
+    try:
+        reject_unknown_company(question, roster, aliases)
+        reject_partial_name(question, asked, roster, aliases)
+        reject_unnamed_company(asked, memory, roster)
+        return _answer_remembered(repository, body, session_id, memory, roster, asked)
+    except QueryError as exc:
+        remember_refused(memory, asked, roster)
+        exc.session_id = session_id
+        raise
+
+
+def _answer_remembered(repository: PassOnlyFinancialRepository, body: AskBody, session_id: str,
+                       memory: Conversation, roster: list, asked: str) -> dict:
+    """별칭을 바꾼 질문에 답하고 대화에 기억."""
+    question = body.question.strip()
+    options = {"as_of": body.as_of, "year": body.default_year}
 
     coverage = repository.event_coverage() if memory.event or read_kinds(asked)[0] else None
     event = plan_events(asked, roster, coverage, memory)
@@ -168,15 +183,20 @@ def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session
     # 증감 표현이 주제어에 섞이지 않게 제거
     compared = has_metric_alias(asked) and mentions_past(asked)
     whole = plan_overview(asked, roster) is not None
-    theme = None if whole else parse_theme(strip_when(asked) if compared else asked, roster)
+    # '1위 회사'는 주제가 아니라 앞에서 보여준 목록의 순서
+    listed = bool(memory.shown and _ORDINAL.search(asked))
+    theme = None if whole or listed else parse_theme(strip_when(asked) if compared else asked, roster)
     if theme is not None:
         result, route, expanded = answer_company_discovery(
             repository, asked, theme, roster, **options), "discovery", asked
     else:
         reject_advice(asked)
+        reject_misspelled_company(asked, roster)
+        asked = spell_results(asked, roster)
         resolved = resolve(asked, memory, roster,
                            lambda companies: companies_without_revenue(repository, companies, **options))
-        expanded = resolved.question
+        # '1위 회사 실적은?'처럼 회사를 채운 뒤에야 알 수 있는 질문
+        expanded = resolved.question if resolved.on_list else spell_results(resolved.question, roster)
         if len(expanded) > 300:
             raise QueryError("앞 대화를 포함한 질문이 300자를 넘었습니다. 질문을 짧게 적어 주세요.")
         if resolved.on_list:
@@ -187,6 +207,9 @@ def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session
             raise QueryError(GUIDE)
         elif overview := plan_overview(expanded, roster):
             result, route = answer_overview(repository, expanded, overview, **options), "overview"
+        elif mixed := mixed_metrics(expanded):
+            result, route = answer_company_ratios(
+                repository, expanded, _select_companies(expanded, roster), mixed, **options), "financial"
         elif mentions_fcf(expanded):
             result, route = answer_free_cash_flow(
                 repository, expanded, _select_companies(expanded, roster), **options), "financial"
@@ -201,8 +224,13 @@ def _answer_auto(repository: PassOnlyFinancialRepository, body: AskBody, session
             else:
                 result = _run_route(repository, body, route, expanded, roster)
                 route = result.pop("route", route)
+                if result.pop("whole_breakdown", False) and expanded != asked:
+                    # 앞 회사에만 있던 제품 이름은 빼고 이해한 질문으로 표시
+                    expanded = f"{result['company']} 제품별 매출 비중은?"
     remember(memory, expanded, route, result, roster)
     result.pop("found", None)
+    if note := omitted_note(expanded, route):
+        result = {**result, "answer": f"{result['answer']}\n\n{note}"}
     return _route_result(result, route, session_id, question, expanded)
 
 
@@ -228,12 +256,17 @@ def _answer_events(repository: PassOnlyFinancialRepository, question: str, plan:
 
 def _answer_plan(repository: PassOnlyFinancialRepository, question: str, plan: Plan, roster: list,
                  options: dict) -> dict:
-    """전체 상장사, 앞의 목록, 주제로 찾은 회사 중 정해진 범위에서 순위·조건 검색."""
+    """전체 상장사, 앞의 목록, 주제와 관련된 회사 중 정해진 범위에서 순위·조건 검색."""
     if not plan.theme:
         return answer_screen(repository, question, plan.screen, roster, within=plan.within, **options)
+    if not sector_pattern(plan.theme):
+        year = options["year"]
+        result = answer_screen(repository, question, plan.screen, roster, theme=plan.theme,
+                               within=tuple(theme_candidates(plan.theme, year)),
+                               pick=lambda code: judge_candidate(plan.theme, code, year), **options)
+        return {**result, "searched_theme": True}
     found = answer_company_discovery(repository, f"{plan.theme} 관련 회사", plan.theme, roster, **options)["found"]
-    if sector_pattern(plan.theme):
-        found = [item for item in found if item.relation == "core"] or found
+    found = [item for item in found if item.relation == "core"] or found
     evidence = {item.corp_code: item for item in found}
     result = answer_screen(repository, question, plan.screen, roster, within=tuple(evidence), theme=plan.theme,
                            evidence=evidence, **options)
@@ -245,8 +278,8 @@ def _answer_document(body: AskBody, route: str, question: str, roster: list) -> 
     options = {"year": body.default_year}
     known = table_topic(question) is not None
     if route == "table":
-        result = answer_from_tables(DATA_DIR, question, item=None if known else table_item(question, roster),
-                                    **options)
+        item = None if known else part_item(question, roster) or table_item(question, roster)
+        result = answer_from_tables(DATA_DIR, question, item=item, **options)
         if result["answered"]:
             return {**result, "route": "table"}
     text = answer_from_filing(DATA_DIR, question, retriever=combined_retriever(DATA_DIR), **options)
@@ -307,7 +340,7 @@ def financial_ask(body: AskBody) -> dict:
 
 
 @app.post("/api/v1/financial-chat")
-def financial_chat(body: ChatBody) -> dict:
+def financial_chat(body: ChatBody):
     """서버가 확정한 이전 질의의 맥락만 상속하며, DB 조회는 매번 재검증한다."""
     load_dotenv(dotenv_path=Path.cwd() / ".env")
     url = os.getenv("DART_DATABASE_URL", "").strip()
@@ -344,7 +377,8 @@ def financial_chat(body: ChatBody) -> dict:
             return {**result, "session_id": session_id, "resolved_question": expanded,
                     "context_applied": expanded != body.question.strip()}
     except (QueryError, FilingRagError) as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
+        # 답하지 못해도 대화는 이어지도록 식별자를 함께 반환
+        return JSONResponse({"detail": str(exc), "session_id": getattr(exc, "session_id", body.session_id)}, status_code=400)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="기준일이 올바르지 않습니다.") from exc
     except LLMServiceError as exc:
@@ -369,3 +403,9 @@ mount_filing_search(app)
 # PASS 재무지표 + 동일 사업보고서 근거 결합 분석
 from dart_agent.agent.integrated_analysis_web import mount_integrated_analysis
 mount_integrated_analysis(app)
+
+# 공개 모드의 접근 제어
+if os.getenv("DART_PUBLIC_MODE"):
+    from apps.api.public_access import install, is_public
+    if is_public():
+        install(app)

@@ -352,6 +352,12 @@ def test_company_ratios():
     assert "검증을 통과한 자료 없음" in missing["answer"]
 
 
+def test_amount_and_ratio_asked_together():
+    question = "가나전자 2025년 영업이익하고 부채비율"
+    result = answer_company_ratios(Repo(), question, (ROSTER[0],), company_ratios(question))
+    assert "영업이익: 2025년" in result["answer"] and "부채비율: 2025년 200.00%" in result["answer"]
+
+
 def _rows():
     def row(statement, account_id, now, before, name="항목"):
         return {"sj_div": statement, "account_id": account_id, "account_nm": name, "account_detail": "-",
@@ -434,3 +440,68 @@ def test_revenue_condition_explains_missing_banks(monkeypatch):
 ])
 def test_sector_wording(question, theme):
     assert plan_screen(question, ROSTER).theme == theme
+
+
+def _pick(related):
+    """정한 회사만 관련 있다고 보고 확인한 순서를 남김."""
+    seen = []
+
+    def pick(code):
+        seen.append(code)
+        company = next(c for c in ROSTER if c.corp_code == code)
+        return Found(code, company.corp_name, company.stock_code, related[code], "근거 문장", "") if code in related else None
+    return seen, pick
+
+
+def test_theme_ranking_checks_companies_in_order_until_full():
+    seen, pick = _pick({"1": "supplier", "2": "core"})
+    result = _ask("영업이익 큰 순으로 1개", within=("1", "2", "3"), theme="반도체", pick=pick)
+    assert _names(result) == ["다라식품"] and seen == ["2"] and result["within"] is None
+    seen, pick = _pick({"1": "supplier"})
+    result = _ask("영업이익 큰 순으로 2개", within=("1", "2", "3"), theme="반도체", pick=pick)
+    assert _names(result) == ["가나전자"] and seen == ["2", "1", "3"]
+    assert "장비·소재 등 관련" in result["answer"] and "3곳 확인해 관련 있는 1곳" in result["answer"]
+
+
+def test_theme_ranking_without_related_company_is_refused():
+    with pytest.raises(QueryError, match="찾지 못했습니다"):
+        _ask("영업이익 큰 순으로 1개", within=("1", "2"), theme="반도체", pick=lambda code: None)
+
+
+def _after(question, *, theme=""):
+    """순위 답변 하나를 마친 대화."""
+    memory = Conversation()
+    result = _ask(question, **({"within": ("1", "2"), "theme": theme, "pick": _pick({"1": "core", "2": "core"})[1]} if theme else {}))
+    remember(memory, question, "screen", {**result, **({"searched_theme": True} if theme else {})}, ROSTER)
+    return memory
+
+
+@pytest.mark.parametrize("question", ["코스피 기준으로 해줘", "코스피로 다시", "코스피에서는?", "코스피 회사로만 부탁해", "코스피만"])
+def test_market_can_be_switched(question):
+    plan = plan_screen(question, ROSTER, _after("영업이익 큰 순으로 2개", theme="반도체"))
+    assert (plan.theme, plan.within, plan.screen.market, plan.screen.sort) == ("반도체", None, "KOSPI", "operating_profit")
+    plan = plan_screen(question, ROSTER, _after("영업이익 상위 2개 회사"))
+    assert (plan.theme, plan.screen.market, plan.screen.sort) == ("", "KOSPI", "operating_profit")
+
+
+def test_sorting_again_searches_the_theme():
+    memory = _after("영업이익 큰 순으로 2개", theme="반도체")
+    plan = plan_screen("매출 큰 순으로", ROSTER, memory)
+    assert (plan.theme, plan.within, plan.screen.sort) == ("반도체", None, "revenue")
+    assert plan_screen("그중 매출 큰 순", ROSTER, memory) is None
+
+
+@pytest.mark.parametrize("question, metrics", [
+    ("가나전자 영업이익, 매출, 잉여현금흐름", ("operating_profit", "revenue", "free_cash_flow")),
+    ("가나전자 잉여현금흐름이랑 부채비율", ("free_cash_flow", "debt_ratio")),
+    ("가나전자 잉여현금흐름은?", ()), ("가나전자 매출은?", ()), ("가나전자 3분기 매출이랑 잉여현금흐름", ()),
+])
+def test_free_cash_flow_with_other_items(question, metrics):
+    assert screening.mixed_metrics(question) == metrics
+
+
+def test_every_asked_item_is_compared():
+    answer = answer_company_ratios(Repo(), "가나전자, 다라식품 매출이랑 영업이익 비교", tuple(ROSTER[:2]),
+                                   ("revenue", "operating_profit"))["answer"]
+    assert "2025년 매출액 큰 순: 다라식품 380억 원, 가나전자 300억 원" in answer
+    assert "2025년 영업이익 큰 순: 다라식품 60억 원, 가나전자 30억 원" in answer

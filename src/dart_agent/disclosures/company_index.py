@@ -29,6 +29,13 @@ _CUT = re.compile(r"[a-z)\],.]|(?:니다|습니다|은|는|을|를|의|에)[\s.]
 OWN_BUSINESS = re.compile(
     r"당사|회사는|회사의|연결회사|연결실체|종속회사|사업부문|영위|주력|주요\s*(?:제품|사업|서비스|매출)|"
     r"(?:생산|제조|판매|공급|개발|서비스)(?:하고|하여|하는|합니다|ㆍ|·|,)")
+# 주제와 글자만 같은 다른 낱말. '전방산업'은 방산이 아님
+_LOOKALIKES = {
+    "방산": r"(?:전후|전|후|소|예|면)방\s*산업|지방산", "마트": r"스마트", "메모리": r"비\s*메모리", "라면": r"이라면",
+    "종이": r"[가-힣]종이", "무기": r"사무기기|의무기록|무기질|무기화학", "전기": r"충전기|발전기|전전기|정전기|무전기|가전기기",
+    "축산": r"건축산업", "학원": r"화학원료|과학원|의학원", "원전": r"의원전용|[가-힣]원전체|기원전", "수소": r"특수소재|탄화수소",
+    "과자": r"결과자료", "치과": r"장치과", "항공": r"포항공장", "선사": r"[전무개특]선사업|특수선사업",
+}
 # 결합할 순위의 깊이
 RANK_DEPTH = 240
 RRF_K = 10
@@ -133,6 +140,10 @@ class CompanyIndex:
         for i, profile in enumerate(self.profiles):
             self._by_company.setdefault(profile.corp_code, []).append(i)
 
+    def share(self, corp_code: str, mentions: int) -> float:
+        """사업 설명 문단 수에 견준 언급 비중."""
+        return mentions / (len(self._by_company[corp_code]) + SHARE_SMOOTHING)
+
     def search(self, theme: str, *, keywords: tuple[str, ...] = (), limit: int = 20,
                names: re.Pattern[str] | None = None) -> list[Candidate]:
         """뜻이 가까운 순위와 자기 사업으로 언급한 횟수·비중 순위를 결합."""
@@ -158,8 +169,7 @@ class CompanyIndex:
             if profile.corp_code not in best or score > best[profile.corp_code][0]:
                 best[profile.corp_code] = (score, i)
         # 설명이 짧은 회사도 드러나도록 문단 수 대비 언급 비중을 함께 사용
-        share = {code: count / (len(self._by_company[code]) + SHARE_SMOOTHING)
-                 for code, count in mentions.items()}
+        share = {code: self.share(code, count) for code, count in mentions.items()}
         rankings = (sorted(best, key=lambda code: (-best[code][0], code)),
                     sorted(mentions, key=lambda code: (-mentions[code], code)),
                     sorted(share, key=lambda code: (-share[code], code)))
@@ -189,7 +199,8 @@ class CompanyIndex:
         # '조선내화'처럼 회사명에 든 주제어는 언급으로 세지 않음
         names = sorted((n for n in {p.corp_name for p in self.profiles}
                         if any(w in n for w in (*words, *similar))), key=len, reverse=True)
-        masked = re.compile("|".join(map(re.escape, names))) if names else None
+        parts = [*map(re.escape, names), *(_LOOKALIKES[w] for w in words if w in _LOOKALIKES)]
+        masked = re.compile("|".join(parts)) if parts else None
 
         def mentioned(text: str) -> bool:
             plain = masked.sub(" ", text) if masked else text

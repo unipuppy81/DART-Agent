@@ -9,17 +9,19 @@ from datetime import datetime
 from decimal import Decimal
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from dart_agent.agent.company_discovery import MARGIN_NOTE, Found, format_won, parse_theme, sector_pattern, split_industry
 from dart_agent.agent.conversation_memory import Conversation
 from dart_agent.agent.financial_query import METRIC_NAMES, Company, QueryError, _receipt_link, _subject_particle
-from dart_agent.agent.free_cash_flow import FORMULA, METRIC as FCF, NAME as FCF_NAME
+from dart_agent.agent.free_cash_flow import FORMULA, METRIC as FCF, NAME as FCF_NAME, mentions_fcf
 from dart_agent.agent.quarterly import mentions_quarter
 from dart_agent.agent.question_router import names_company
 from dart_agent.agent.screening_index import RATIOS, Entry, load_index, select_entries
 
 PERIOD_PATH = Path("configs/fiscal_periods.json")
+# 주제 순위에서 관련 여부를 확인하는 최대 회사 수
+MAX_CHECKS = 60
 DEFAULT_LIMIT = 10
 MAX_LIMIT = 50
 # 매출이 아주 작으면 비율과 증가율이 튀어 순위에서 제외
@@ -163,6 +165,8 @@ class Screen:
     leftover: str = ""
     noun: bool = False
     pointing: bool = False
+    # 증감률이 아닌 늘거나 줄어든 금액 순
+    by_change: bool = False
 
 
 def _metric_of(match: re.Match[str]) -> str:
@@ -691,14 +695,18 @@ def _fact(entry: Entry, metric: str, year: int) -> dict[str, Any]:
 def answer_screen(repository: Any, question: str, screen: Screen, roster: list[Company], *,
                   as_of: str = "20261221", year: int = 2025, data_dir: Path = Path("data"),
                   within: tuple[str, ...] | None = None, theme: str = "",
-                  evidence: dict[str, Found] | None = None, label: str = "") -> dict[str, Any]:
-    """조건에 맞는 회사를 골라 정렬. within을 주면 앞에서 찾은 회사 안에서만 검색."""
+                  evidence: dict[str, Found] | None = None, label: str = "",
+                  pick: Callable[[str], Found | None] | None = None) -> dict[str, Any]:
+    """조건에 맞는 회사를 골라 정렬. within을 주면 앞에서 찾은 회사 안에서만 검색.
+
+    pick을 주면 within은 후보이고, 정렬한 순서대로 관련 여부를 확인해 필요한 수만큼 채움.
+    """
     if mentions_quarter(question):
         raise QueryError("순위와 조건 검색은 연간 자료만 지원합니다. 분기 금액은 회사명을 적어 물어보세요.")
     reject_leftover(screen)
     if not year - 2 <= screen.year <= year:
         raise QueryError(f"순위와 조건 검색은 {year - 2}~{year}년만 지원합니다.")
-    grown = screen.by_growth or any(c.kind != "value" for c in screen.conditions)
+    grown = screen.by_growth or screen.by_change or any(c.kind != "value" for c in screen.conditions)
     needs = max([2 if grown else 1, *(int(c.number) for c in screen.conditions if c.kind.startswith("streak"))])
     if screen.year - needs + 1 < year - 2:
         raise QueryError(f"{year - 2}년보다 이전 자료가 없어 {screen.year}년 증감을 계산할 수 없습니다.")
@@ -738,11 +746,14 @@ def answer_screen(repository: Any, question: str, screen: Screen, roster: list[C
     descending = screen.descending if screen.sort else not (sort not in ("revenue", "total_assets") and screen.conditions[0].op in ("le", "lt"))
 
     def key(entry: Entry) -> Decimal | None:
+        if screen.by_change:
+            before, after = entry.get(sort, screen.year - 1), entry.get(sort, screen.year)
+            return None if before is None or after is None or _short(entry, screen.year - 1, screen.year) else after - before
         return _growth(entry, sort, screen.year) if screen.by_growth else entry.get(sort, screen.year)
 
     ratio = screen.sort and (screen.by_growth or is_percent(sort))
     small = 0
-    if ratio and within is None and not any(c.metric == "revenue" and c.kind == "value" for c in screen.conditions):
+    if ratio and (within is None or pick) and not any(c.metric == "revenue" and c.kind == "value" for c in screen.conditions):
         span = (screen.year - 1, screen.year) if screen.by_growth else (screen.year,)
         large = [e for e in matched if all(_large(e, y) for y in span)]
         small, matched = len(matched) - len(large), large
@@ -759,19 +770,33 @@ def answer_screen(repository: Any, question: str, screen: Screen, roster: list[C
     if not ranked:
         raise QueryError(f"{f'조건({conditions})에 맞는' if conditions else '순위를 매길 수 있는'} 회사가 없습니다.")
     shown = ranked[:screen.limit]
+    evidence, checked = dict(evidence or {}), 0
+    if pick:
+        shown = []
+        for entry in ranked[:MAX_CHECKS]:
+            checked += 1
+            if known := pick(entry.corp_code):
+                evidence[entry.corp_code] = known
+                shown.append(entry)
+                if len(shown) == screen.limit:
+                    break
+        if not shown:
+            raise QueryError(f"'{theme}' 사업을 하면서 조건에 맞는 회사를 찾지 못했습니다. 다른 말로 물어보세요.")
 
     # 순서와 조건에 쓴 지표를 먼저, 매출은 규모 참고용으로 표시
     display = dict.fromkeys([sort, *(c.metric for c in screen.conditions), "revenue"])
-    changing = {c.metric for c in screen.conditions if c.kind != "value"} | ({sort} if screen.by_growth else set())
+    changing = {c.metric for c in screen.conditions if c.kind != "value"} | (
+        {sort} if screen.by_growth or screen.by_change else set())
     size = ("높은", "낮은") if screen.by_growth or is_percent(sort) else ("큰", "작은")
     order = f"{NAMES[sort]}{' 증가율' if screen.by_growth else ''} {size[0] if descending else size[1]} 순"
+    if screen.by_change:
+        order = f"{NAMES[sort]} {'늘어난' if descending else '줄어든'} 금액 큰 순"
     markets = {"KOSPI": "코스피", "KOSDAQ": "코스닥"}
-    scope = (f"{label} {total}곳" if label else f"'{theme}' 관련 회사 {total}곳" if theme else f"앞에서 찾은 {total}곳") if within is not None else (
+    scope = (f"'{theme}' 관련 {markets.get(screen.market, '')}{' ' if screen.market else ''}회사" if pick else f"{label} {total}곳" if label else f"'{theme}' 관련 회사 {total}곳" if theme else f"앞에서 찾은 {total}곳") if within is not None else (
         f"{markets.get(screen.market, '전체')} 상장사")
     lines = [f"{scope} 중 {order} {len(shown)}곳 ({screen.year}년)"]
     if conditions:
-        lines.append(f"조건: {conditions} → 맞는 회사 {len(ranked):,}곳")
-    evidence = evidence or {}
+        lines.append(f"조건: {conditions}" + ("" if pick else f" → 맞는 회사 {len(ranked):,}곳"))
     spans = {c.metric: int(c.number) for c in screen.conditions if c.kind.startswith("streak")}
     facts: list[dict[str, Any]] = []
     found = []
@@ -785,13 +810,14 @@ def answer_screen(repository: Any, question: str, screen: Screen, roster: list[C
         ended = _periods(PERIOD_PATH).get("year_end", {}).get(entry.corp_code)
         if ended:
             tag += f", {screen.year}년은 {int(ended['year_end'][5:])}월 결산"
-        lines += [f"\n{number}. {entry.corp_name}({entry.stock_code}) · {markets.get(entry.market, entry.market)}",
+        known = evidence.get(entry.corp_code)
+        related = " · 장비·소재 등 관련" if pick and known.relation == "supplier" else ""
+        lines += [f"\n{number}. {entry.corp_name}({entry.stock_code}) · {markets.get(entry.market, entry.market)}{related}",
                   f"   {' · '.join(parts)} ({tag})"]
         lines += [f"   ※ {note}" for note in _cautions(entry, sort, screen)]
         margin = entry.get("operating_margin", screen.year) if "operating_margin" in display else None
         if margin is not None and margin > 100:
             lines.append(f"   ※ {MARGIN_NOTE}")
-        known = evidence.get(entry.corp_code)
         if known and known.evidence:
             lines.append(f"   {'공시 내용' if label else '근거'}: {known.evidence[:200]}")
         lines.append(f"   공시: {link}")
@@ -825,9 +851,14 @@ def answer_screen(repository: Any, question: str, screen: Screen, roster: list[C
         reason = {"CFS": "연결 자료가 없거나 검증을", "OFS": "별도 자료가 검증을"}.get(screen.basis, "검증을")
         excluded = f" {reason} 통과하지 못한 {total - pool:,}곳은 빠져 있습니다." if total > pool else ""
         lines.append(f"- 검증을 통과한 {markets.get(screen.market, '')}{' ' if screen.market else ''}{pool:,}곳에서 찾았습니다.{excluded}")
+    elif pick:
+        lines.append(f"- 사업 설명에서 주제를 다루는 회사를 이 순서대로 {checked:,}곳 확인해 관련 있는 {len(shown):,}곳을 골랐습니다. "
+                     "사업 설명에서 이 주제를 조금만 다룬 회사는 뺐습니다.")
+        if len(shown) < screen.limit and len(ranked) > checked:
+            lines.append(f"- 확인하지 않은 회사가 {len(ranked) - checked:,}곳 더 있습니다.")
     elif missing:
         lines.append(f"- 검증된 자료가 없는 {missing:,}곳은 뺐습니다.")
-    if within is not None and screen.market:
+    if within is not None and screen.market and not pick:
         lines.append(f"- {markets[screen.market]} 회사 {pool:,}곳만 찾았습니다.")
     lines.append("- 연결 재무제표를 쓰고, 연결이 없는 회사만 별도를 씁니다." if not screen.basis else
                  f"- {'연결' if screen.basis == 'CFS' else '별도'} 재무제표만 썼습니다.")
@@ -843,9 +874,9 @@ def answer_screen(repository: Any, question: str, screen: Screen, roster: list[C
         "question": question, "as_of": as_of, "year": screen.year, "theme": theme or conditions or order,
         "companies": [vars(item) for item in found], "found": found,
         # 순위만 물었으면 보여준 회사가 다음 질문의 대상
-        "pool": tuple(e.corp_code for e in ranked) if conditions else (
-            within if within is not None and not screen.limited else tuple(e.corp_code for e in shown)), "matched": len(ranked),
-        "facts": facts, "answer": "\n".join(lines), "interpreter": "screening", "screen": screen, "within": within,
+        "pool": tuple(e.corp_code for e in shown) if pick else tuple(e.corp_code for e in ranked) if conditions else (
+            within if within is not None and not screen.limited else tuple(e.corp_code for e in shown)), "matched": len(shown if pick else ranked),
+        "facts": facts, "answer": "\n".join(lines), "interpreter": "screening", "screen": screen, "within": None if pick else within,
     }
 
 
@@ -861,18 +892,29 @@ def company_ratios(question: str) -> tuple[str, ...]:
     return tuple(codes) if _COMPANY_RATIO & set(codes) else ()
 
 
+def mixed_metrics(question: str) -> tuple[str, ...]:
+    """잉여현금흐름과 다른 항목을 함께 물은 연간 질문의 항목. 해당 없으면 빈 값."""
+    if not mentions_fcf(question) or mentions_quarter(question) or _NOT_LOOKUP.search(question):
+        return ()
+    codes = tuple(dict.fromkeys(_metric_of(m) for m in _ONE.finditer(_OTHER.sub(" ", question)) if m.group() != "빚"))
+    return codes if len(codes) > 1 else ()
+
+
 def _blank(entry: Entry, metric: str, year: int) -> str:
     """비율을 보여줄 수 없는 이유."""
     if entry.financial and metric in _REVENUE_BASED:
         return "해당 없음(매출액 항목을 쓰지 않는 금융회사)"
     if metric in ("debt_ratio", "roe") and (entry.get("total_equity", year) or 1) <= 0:
         return "계산 불가(자본총계가 0 이하)"
+    if metric == "eps" and (part := entry.get("eps_continuing", year)) is not None:
+        return f"합계 없음(계속영업 {part:,.0f}원)"
     return "자료 없음"
 
 
 def answer_company_ratios(repository: Any, question: str, companies: tuple[Company, ...], metrics: tuple[str, ...], *,
                           as_of: str = "20261221", year: int = 2025, data_dir: Path = Path("data")) -> dict[str, Any]:
     """회사명이 정해진 비율 질문. 3개 연도 값을 함께 표시."""
+    title = "재무비율" if all(is_percent(m) or m == "eps" for m in metrics) else "재무 수치"
     if mentions_quarter(question):
         raise QueryError("부채비율, 유동비율, ROE, ROA, EPS는 연간만 지원합니다.")
     if scope := re.search(r"자회사|계열사|종속\s*회사|해외|부문", question):
@@ -884,7 +926,7 @@ def answer_company_ratios(repository: Any, question: str, companies: tuple[Compa
     passed = repository.passed_sources(datetime.strptime(as_of, "%Y%m%d").date(), year)
     chosen = {e.corp_code: e for e in select_entries(load_index(data_dir), passed, basis)}
     years = sorted(asked) if asked else list(range(year - 2, year + 1))
-    lines = [f"{years[0]}~{years[-1]}년 재무비율" if len(years) > 1 else f"{years[0]}년 재무비율"]
+    lines = [f"{years[0]}~{years[-1]}년 {title}" if len(years) > 1 else f"{years[0]}년 {title}"]
     facts: list[dict[str, Any]] = []
     links = []
     for company in companies:
@@ -902,21 +944,24 @@ def answer_company_ratios(repository: Any, question: str, companies: tuple[Compa
                          f"{' (연결)' if entry.basis == 'CFS' else ' (별도)'}")
             facts.append(_fact(entry, metric, years[-1]))
         links.append(_receipt_link(entry.rcept_no))
-    known = [(c.corp_name, chosen[c.corp_code].get(metrics[0], years[-1])) for c in companies if c.corp_code in chosen]
     same = len({chosen[c.corp_code].basis for c in companies if c.corp_code in chosen}) == 1
     if len(companies) > 1 and not same:
         lines.append("\n연결과 별도가 섞여 회사끼리 순서를 매기지 않았습니다.")
-    if len(companies) > 1 and same and all(v is not None for _, v in known) and len(known) == len(companies) \
-            and re.search(r"높|낮|크|큰|작|많|적|비교|어디|어느|누가|순위", question):
+    if len(companies) > 1 and same and re.search(r"높|낮|크|큰|작|많|적|비교|어디|어느|누가|순위", question):
         lower = bool(re.search(r"낮|작은|적은|적어|작아", question))
-        known.sort(key=lambda item: item[1], reverse=not lower)
-        lines.append(f"\n{years[-1]}년 {NAMES[metrics[0]]} {'낮은' if lower else '높은'} 순: "
-                     + ", ".join(f"{name} {value_text(metrics[0], v)}" for name, v in known))
+        for number, metric in enumerate(metrics):
+            known = [(c.corp_name, chosen[c.corp_code].get(metric, years[-1])) for c in companies if c.corp_code in chosen]
+            if len(known) < len(companies) or any(v is None for _, v in known):
+                continue
+            known.sort(key=lambda item: item[1], reverse=not lower)
+            size = ("낮은" if lower else "높은") if is_percent(metric) or metric == "eps" else ("작은" if lower else "큰")
+            lines.append(("" if number else "\n") + f"{years[-1]}년 {NAMES[metric]} {size} 순: "
+                         + ", ".join(f"{name} {value_text(metric, v)}" for name, v in known))
     if skipped := list(dict.fromkeys(m.group() for m in _OTHER.finditer(question))):
         lines.append(f"\n{', '.join(skipped)}은(는) 비율과 함께 답하지 못해 뺐습니다. 따로 물어보세요.")
     if links:
         lines += ["\n출처 (OpenDART 사업보고서):", *(f"- {link}" for link in dict.fromkeys(links))]
-    lines.append("\n기준: " + ". ".join(FORMULAS[m] for m in metrics) + ".")
+    lines.append("\n기준: " + ". ".join(FORMULAS[m] for m in metrics if m in FORMULAS) + ".")
     if years[0] < year:
         lines.append(f"{year}년 이전 값은 {year}년 사업보고서에 함께 실린 금액으로 계산했습니다.")
     return {"question": question, "as_of": as_of, "year": years[-1], "financial_basis": basis or "CFS",
@@ -948,6 +993,31 @@ def _theme_of(question: str, screen: Screen, roster: list[Company]) -> str:
             rf"{words}\s*(?:관련|업종|업계|분야|산업|테마|섹터)?\s*(?:상장)?(?:주(?![가-힣])|회사|기업|업체|종목|곳)", question):
         return ""
     return parse_theme(f"{leftover} 회사", roster) or ""
+
+
+# 시장만 바꿔 다시 보여 달라는 말
+_SWITCH = re.compile(r"기준|으로|로|에서|다시|만|쪽|버전|바꿔\S*|바꾸\S*|보여\S*|알려\S*|부탁\S*|골라\S*|뽑아\S*|찾아\S*|해\s*줘\S*|해\s*봐\S*|하면|해|줘|봐|좀|"
+                     r"그럼|그러면|이번엔|이번에는|어때|어떻게|돼|되|는|은|도|요")
+
+
+def _again(memory: Conversation) -> str:
+    """앞 목록이 주제로 찾은 것이면 그 주제. 다시 찾을 때 사용."""
+    return memory.theme if memory.theme and not memory.screened and memory.within is None else ""
+
+
+def _switched(question: str, memory: Conversation | None, year: int) -> Plan | None:
+    """'코스피 기준으로 해줘'처럼 시장만 바꾼 말을 앞 목록에 이어서 해석."""
+    if not (memory and memory.on_list) or memory.event is not None or _ONE.search(question):
+        return None
+    markets = {m.lastgroup for m in _MARKET.finditer(question)}
+    if len(markets) != 1 or _leftover(_SWITCH.sub(" ", _MARKET.sub(" ", _POINTING.sub(" ", question)))):
+        return None
+    base = replace(memory.screen or Screen((), year=year), market=markets.pop())
+    if theme := _again(memory):
+        return Plan(base, theme)
+    if _POINTING.search(question) or re.search(r"만(?=\s|\?|$)", question):
+        return Plan(replace(base, limited=False, limit=DEFAULT_LIMIT), within=memory.pool)
+    return Plan(base, within=memory.within)
 
 
 def _narrowed(question: str, roster: list[Company], memory: Conversation | None, year: int) -> Plan | None:
@@ -990,7 +1060,7 @@ def _continued(question: str, memory: Conversation | None, year: int) -> Plan | 
     changed = replace(past, limit=max(1, min(MAX_LIMIT, limit)), year=int(years[0]) if years else past.year)
     if order and past.sort:
         changed = replace(changed, descending=not order["low"])
-    return Plan(changed, within=memory.within)
+    return Plan(changed, _again(memory), memory.within)
 
 
 def plan_screen(question: str, roster: list[Company], memory: Conversation | None = None, *,
@@ -999,6 +1069,8 @@ def plan_screen(question: str, roster: list[Company], memory: Conversation | Non
     if names_company(question, roster):
         return None
     question = split_industry(question)
+    if switched := _switched(question, memory, year):
+        return switched
     screen = parse_screen(question, year)
     if screen is None and (narrowed := _narrowed(question, roster, memory, year)):
         return narrowed
@@ -1046,6 +1118,11 @@ def plan_screen(question: str, roster: list[Company], memory: Conversation | Non
         return None
     if pool and (added or screen.pointing or not screen.noun or (not memory.screened and not _GLOBAL.search(question))):
         known = screen.sort in METRIC_NAMES or screen.sort in ("", FCF)
+        if memory.screen is not None and not screen.pointing and not screen.conditions and (theme := _again(memory)):
+            # 주제 순위에 이어 정렬만 바꾸면 보여준 회사가 아니라 그 주제에서 다시 찾음
+            past = memory.screen
+            return Plan(replace(screen, conditions=past.conditions, market=screen.market or past.market,
+                                basis=screen.basis or past.basis), theme)
         if not memory.screened and not screen.conditions and known and not screen.market:
             # 주제로 찾은 목록의 정렬은 기존 목록 답변이 처리. 회사 하나를 거쳤으면 여기서 처리
             return Plan(screen, within=pool) if back and not memory.on_list else None

@@ -15,14 +15,19 @@
     .reset { border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:9px;padding:8px 10px;cursor:pointer;font-size:12px; }
     .pill { border:1px solid #c6e4d4; background:#f0faf4; color:#176b46; border-radius:99px; padding:7px 10px; font-size:12px; white-space:nowrap; }
     .conversation { flex:1; overflow-y:auto; padding:26px; display:flex; flex-direction:column; gap:17px; }
-    .intro { max-width:610px; margin:8vh auto 0; text-align:center; }
+    .intro { max-width:700px; margin:3vh auto 0; text-align:center; word-break:keep-all; }
     .intro h2 { font-size:24px; margin:0 0 12px; }
     .intro p { color:#64748b; line-height:1.7; }
-    .examples { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:24px; }
-    .example { border:1px solid #d4deeb; border-radius:20px; padding:10px 14px; background:#fff; cursor:pointer; color:#294261; }
+    .examples { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:22px; }
+    .example { border:1px solid #d4deeb; border-radius:12px; padding:11px 14px; background:#fff; cursor:pointer; color:#52637b; font:inherit; font-size:13px; line-height:1.5; text-align:left; }
+    .example b { display:block; color:#1b58bf; font-size:12px; }
     .example:hover { background:#eff5ff; }
+    .guide { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; text-align:left; }
+    .guide > div { background:#f5f8fc; border-radius:12px; padding:13px 16px; }
+    .guide h3 { margin:0 0 6px; font-size:13px; }
+    .guide ul { margin:0; padding-left:17px; font-size:12px; line-height:1.7; color:#52637b; }
     .message { max-width:min(92%,730px); padding:15px 18px; border-radius:17px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; font-size:15px; }
-    .user { align-self:flex-end; background:#1b58bf; color:#fff; border-bottom-right-radius:5px; }
+    .user { scroll-margin-top:12px; align-self:flex-end; background:#1b58bf; color:#fff; border-bottom-right-radius:5px; }
     .assistant { align-self:flex-start; background:#f2f5f9; border:1px solid #e3eaf2; border-bottom-left-radius:5px; }
     .answer-text { white-space:pre-wrap; }
     .route { margin-bottom: 8px; font-size: 12px; opacity: .7; }
@@ -38,9 +43,10 @@
     .send { border:0; border-radius:10px; padding:12px 20px; color:white; background:#1b58bf; cursor:pointer; min-width:68px; }
     .send:disabled { opacity:.45; cursor:default; }
     .note { color:#7b8798; font-size:11px; margin:10px 2px 0; line-height:1.5; }
+    .note a { color:inherit; }
     /* 오른쪽 위에 고정된 종목 검색 버튼 자리 */
     @media (max-width:1220px) { header { padding-right:150px; } }
-    @media (max-width:580px) { header { flex-wrap:wrap; } header,.conversation { padding:16px; } header { padding-right:125px; } .message { max-width:98%; } .intro { margin-top:4vh; } .pill { font-size:10px; } }
+    @media (max-width:580px) { header { flex-wrap:wrap; } header,.conversation { padding:16px; } header { padding-right:125px; } .message { max-width:98%; } .intro { margin-top:1vh; } .intro h2 { font-size:20px; } .examples,.guide { grid-template-columns:1fr; } .pill { font-size:10px; } }
   </style>
 
 <style id="dart-company-catalog-css">
@@ -113,18 +119,34 @@
   <main class="conversation" id="conversation" aria-live="polite">
     <section class="intro" id="intro">
       <h2>상장기업의 재무와 공시를 질문하세요</h2>
-      <p>수치는 검증된 DB에서, 공시 내용은 사업보고서 원문에서 찾습니다. 실제 공시 링크가 함께 제공됩니다.</p>
+      <p>수치는 검증을 통과한 자료에서, 공시 내용은 사업보고서 원문에서 찾아 공시 링크와 함께 보여줍니다.<br>아래 예시를 누르거나 직접 입력하세요.</p>
       <div class="examples">
-        <button class="example" type="button" data-question="삼성전자 한눈에 보여줘">종목 한눈에 보기</button>
-        <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 영업이익은?">삼성전자 실적</button>
-        <button class="example" type="button" data-question="삼성전자와 SK하이닉스의 2025년 연결 영업이익률을 비교해줘">기업 비교</button>
-        <button class="example" type="button" data-question="삼성전자 2025년 연결 매출액과 별도 매출액의 차이는?">연결·별도 차이</button>
-        <button class="example" type="button" data-question="삼성전자, SK하이닉스, LG전자 2025년 연결 매출 순위를 알려줘">기업 순위</button>
-        <button class="example" type="button" data-question="부채비율 100% 이하이고 매출 늘어난 회사를 영업이익 큰 순으로 10개">조건으로 회사 찾기</button>
-        <button class="example" type="button" data-question="올해 자사주 많이 산 회사 10곳">증자·사채·자사주</button>
-        <button class="example" type="button" data-question="방산 관련 회사 대표 5개 매출은?">주제로 회사 찾기</button>
-        <button class="example" type="button" data-question="대성에너지 가스 요금은 왜 바뀌어?">공시 내용</button>
-        <button class="example" type="button" data-question="기아 2025년 수익성과 안정성을 분석해줘">재무 분석</button>
+        <button class="example" type="button" data-question="삼성전자 한눈에 보여줘"><b>종목 한눈에 보기</b>삼성전자 한눈에 보여줘</button>
+        <button class="example" type="button" data-question="삼성전자와 SK하이닉스의 2025년 연결 영업이익률을 비교해줘"><b>기업 비교</b>삼성전자와 SK하이닉스의 2025년 연결 영업이익률을 비교해줘</button>
+        <button class="example" type="button" data-question="삼성전자 3분기 매출이 작년보다 늘었어?"><b>3분기 실적 비교</b>삼성전자 3분기 매출이 작년보다 늘었어?</button>
+        <button class="example" type="button" data-question="부채비율 100% 이하이고 매출 늘어난 회사를 영업이익 큰 순으로 10개"><b>조건으로 회사 찾기</b>부채비율 100% 이하이고 매출 늘어난 회사를 영업이익 큰 순으로 10개</button>
+        <button class="example" type="button" data-question="올해 자사주 많이 산 회사 10곳"><b>증자·사채·자사주</b>올해 자사주 많이 산 회사 10곳</button>
+        <button class="example" type="button" data-question="대성에너지 가스 요금은 왜 바뀌어?"><b>공시 내용</b>대성에너지 가스 요금은 왜 바뀌어?</button>
+        <button class="example" type="button" data-question="기아 2025년 수익성과 안정성을 분석해줘"><b>재무 분석</b>기아 2025년 수익성과 안정성을 분석해줘</button>
+        <button class="example" type="button" data-question="방산 관련 회사 대표 5개 매출은?"><b>주제로 회사 찾기</b>방산 관련 회사 대표 5개 매출은?</button>
+      </div>
+      <div class="guide">
+        <div>
+          <h3>확인하고 쓰세요</h3>
+          <ul>
+            <li>2025년 사업보고서와 2026년 3분기보고서 자료입니다. 기업 목록은 2026-12-21 기준입니다.</li>
+            <li>투자 추천이 아닙니다.</li>
+            <li>답이 틀릴 수 있습니다. 함께 나오는 공시 원문에서 확인하세요.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>답하지 못하는 질문</h3>
+          <ul>
+            <li>주가, 실적 전망, 매수·매도 추천</li>
+            <li>1분기·반기·4분기 실적, 2022년 이전 금액</li>
+            <li>조건으로 회사를 찾고 그 이유까지 한 번에 묻는 질문</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
@@ -136,7 +158,8 @@
       <textarea id="question" rows="1" maxlength="300" minlength="3" required placeholder="예: 삼성전자 2025년 연결 영업이익은?" aria-label="재무 질문"></textarea>
       <button class="send" id="send" type="submit">전송</button>
     </form>
-    <p class="note">미승인 경고·실패·자료 없음은 제외됩니다. 앞에서 답한 회사·지표·찾은 목록을 기억해 '영업이익은?', '얘네 매출 순서로', '1위 회사는 뭐 하는 곳이야?'처럼 이어서 물을 수 있습니다. 새 대화, 새로고침, 서버 재시작 때 초기화됩니다. 입력 내용은 로컬 API로 전송됩니다.</p>
+    <p class="note">투자 추천이 아니며 답이 틀릴 수 있습니다. '영업이익은?', '얘네 매출 순서로'처럼 이어서 물을 수 있습니다. 대화는 서버 메모리에만 잠시 두고, 질문 글은 파일로 저장하지 않습니다.</p>
+    <p class="note">출처: 금융감독원 <a href="https://opendart.fss.or.kr/" target="_blank" rel="noopener noreferrer">OpenDART</a>, 금융위원회 <a href="https://www.data.go.kr/data/15094775/openapi.do" target="_blank" rel="noopener noreferrer">KRX상장종목정보</a>(공공데이터포털, 공공누리 제1유형)를 가공했습니다. 개인이 만든 서비스이며 금융감독원·금융위원회·한국거래소의 공식 서비스가 아닙니다.</p>
   </footer>
 </div>
 <script>
@@ -156,7 +179,6 @@
     content.textContent = text; // LLM 출력에 HTML 삽입 금지
     item.appendChild(content);
     conversation.appendChild(item);
-    conversation.scrollTop = conversation.scrollHeight;
     return {item, content};
   }
   function addSources(item, answer) {
@@ -182,9 +204,10 @@
     busy = true;
     send.disabled = true;
     if (intro) intro.hidden = true;
-    addMessage(text, 'user');
+    const asked = addMessage(text, 'user');
     question.value = '';
-    const pending = addMessage('조회 중… (회사 찾기는 15초쯤 걸립니다)', 'assistant waiting');
+    const pending = addMessage('조회 중… (주제로 회사를 찾으면 30초쯤 걸릴 수 있습니다)', 'assistant waiting');
+    asked.item.scrollIntoView({block:'start'});
     try {
       const response = await fetch('/api/v1/financial-chat', {
         method:'POST', headers:{'Content-Type':'application/json'},
@@ -193,6 +216,7 @@
       const data = await response.json();
       pending.item.classList.remove('waiting');
       if (!response.ok) {
+        if (typeof data.session_id === 'string') sessionId = data.session_id;
         pending.item.classList.add('error');
         pending.content.textContent = typeof data.detail === 'string' ? data.detail : '질의 실패';
       } else {
@@ -215,8 +239,8 @@
     } finally {
       busy = false;
       send.disabled = false;
-      question.focus();
-      conversation.scrollTop = conversation.scrollHeight;
+      question.focus({preventScroll:true});
+      asked.item.scrollIntoView({block:'start'}); // 질문과 답의 첫 줄이 보이게
     }
   }
   document.getElementById('reset').addEventListener('click', () => {
@@ -225,7 +249,8 @@
     conversation.querySelectorAll('.message').forEach(el => el.remove());
     if (intro) intro.hidden = false;
     question.value = '';
-    question.focus();
+    question.focus({preventScroll:true});
+    window.scrollTo(0, 0);
   });
   form.addEventListener('submit', event => { event.preventDefault(); submit(question.value); });
   question.addEventListener('keydown', event => {

@@ -25,10 +25,10 @@ _LATEST = r"(?:이번|최근|지난|직전)\s*분기"
 _NINE_MONTHS = r"1\s*(?:월\s*부터|월?\s*[~∼-])\s*9\s*월|9\s*개월"
 _OTHER = re.compile(
     r"(?<!\d)[124]\s*(?:/\s*4\s*)?분기|(?<![A-Za-z0-9])(?:[124]Q|Q[124])(?![A-Za-z0-9])|"
-    r"[상하]?반기|분기\s*별|전\s*분기|(?:직전|지난)\s*분기\s*(?:보다|대비)", re.I)
+    r"[상하]?반기|분기\s*별(?!도)|전\s*분기|(?:직전|지난)\s*분기\s*(?:보다|대비)", re.I)
 _MENTION = re.compile(rf"{_THIRD}|{_NINE_MONTHS}|분기(?!점)|반기|(?<![A-Za-z0-9])(?:[1-4]Q|Q[1-4])(?![A-Za-z0-9])",
                       re.I)
-_CUMULATIVE = re.compile(rf"누적|분기\s*까지|{_NINE_MONTHS}")
+_CUMULATIVE = re.compile(rf"(?:누적|분기\s*까지|{_NINE_MONTHS})(?!\s*(?:액|치)?\s*(?:은|는)?\s*(?:말고|아니|아닌|빼고|제외))")
 _WORDS = re.compile(
     rf"(?:{_THIRD})(?:\s*(?:까지|말))?|{_LATEST}|{_NINE_MONTHS}|분기(?!점)(?:\s*(?:까지|말))?|"
     r"누적(?:\s*기준)?|3\s*개월(?:\s*치)?|동\s*분기|동기", re.I)

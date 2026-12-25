@@ -232,10 +232,10 @@ def test_integrated_report_has_verified_claims_and_side_by_side_mentions(indexes
     assert len(result['claims']) >= 2
     assert result['qualitative_comparisons']
     assert result['generated_qualitative_claims'] is False
-    assert '## 3. 근거에 연결된 정성 확인 사항' in result['answer']
-    assert '## 4. 기업 간 공시 표현 비교' in result['answer']
-    assert '## 5. 출처·주장 검증' in result['answer']
-    assert '## 6. 분석 제한' in result['answer']
+    assert '[3. 근거에 연결된 정성 확인 사항]' in result['answer']
+    assert '[4. 기업 간 공시 표현 비교]' in result['answer']
+    assert '[5. 출처·주장 검증]' in result['answer']
+    assert '[6. 분석 제한]' in result['answer']
     assert all(c['quote'] in next(e['excerpt'] for e in result['evidence'] if e['evidence_id'] == c['evidence_id'])
                for c in result['claims'])
 

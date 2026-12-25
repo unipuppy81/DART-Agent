@@ -107,7 +107,7 @@ def read_basis(question: str) -> str:
 
 
 # 사업 소개 문장
-_KIND = re.compile(r"영위|주요\s*사업|주된\s*사업|주력|목적\s*사업|사업\s*목적으로|주요\s*제품|전문\s*(?:기업|회사|업체|제조)|"
+_KIND = re.compile(r"영위|주요\s*사업|주된\s*사업|주력|목적\s*사업|사업\s*목적으로|주요\s*제품|사업을\s*(?:운영|전개)하|전문\s*(?:기업|회사|업체|제조)|"
                    r"(?:기업|회사|업체|제조사|지주사|은행)(?:입니다|이다|으로서|로서|로써|으로)")
 _MAIN = re.compile(r"영위|(?:기업|회사)입니다|(?:주요|주된|목적)\s*사업")
 _MAKES = re.compile(r"제조|생산|판매|서비스|개발|공급|운영|제공")
@@ -124,6 +124,10 @@ _CUT = re.compile(r"[a-z)\],.]|(?:니다|습니다|은|는|을|를|의|에|로|�
 _LINKING = re.compile(r"^(?:또한|한편|이에|따라서|그러나|이를|이러한|그리고|특히|이와|아울러|더불어|이후|앞으로도?)")
 _NUMBERED = re.compile(r"^(?:[가-하]\.|\(?\d{1,2}\)|\d{1,2}\.|\[|<|【|■|○|●|□)")
 _SECTIONS = ("사업의 개요", "주요 제품", "회사의 개요")
+
+
+# 소개 뒤에 붙은 '자세한 내용은 ~을 참조' 안내
+_SEE_ALSO = re.compile(r"(?<=며),?\s*(?:보다\s*)?(?:자세한|상세한|세부).*(?:참조|참고).*$")
 
 
 def intro_sentences(chunks: list[dict[str, Any]], name: str) -> list[tuple[str, dict[str, Any]]]:
@@ -146,9 +150,10 @@ def intro_sentences(chunks: list[dict[str, Any]], name: str) -> list[tuple[str, 
                 if found and _NUMBERED.match(text):
                     # 문장 앞에 붙은 소제목 제외
                     text, found = text[found.start():], own.search(text[found.start():])
+                text = _SEE_ALSO.sub("…", text)
                 if (not found or not 20 <= len(text) <= 260 or _CUT.match(text) or _LINKING.match(text) or _NOT_INTRO.search(text)
                         or _POINTS_BELOW.search(text) or _SUBSIDIARY.search(text[:found.start()] + text[found.end():])
-                        or not re.search(r"[다음임]\.?$", text)):
+                        or not re.search(r"(?:[다음임]\.?|…)$", text)):
                     continue
                 kind = bool(_KIND.search(text))
                 score = (4 * kind + bool(_MAKES.search(text)) + 2 * (found.start() < 25) + bool(_MAIN.search(text))
@@ -256,8 +261,9 @@ def _short_years(corp_code: str) -> dict[str, str]:
 
 def _series(entry: Entry, metric: str, years: range) -> str:
     values = {y: entry.get(metric, y) for y in years}
-    if all(v is None for v in values.values()):
-        return _blank(entry, metric, years[-1])
+    reasons = {_blank(entry, metric, y) for y in years}
+    if all(v is None for v in values.values()) and len(reasons) == 1:
+        return reasons.pop()
     return " → ".join(f"{y}년 {_blank(entry, metric, y) if v is None else value_text(metric, v)}" for y, v in values.items())
 
 

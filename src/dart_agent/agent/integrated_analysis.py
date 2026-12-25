@@ -192,11 +192,11 @@ def _llm_choose_evidence(candidates: list[dict[str, Any]], *,
 
 def render_integrated_report(result: dict[str, Any]) -> str:
     """정량 답변과 실제 색인에서 검증한 발췌문만 출력한다."""
-    lines = ["# DART 기업 종합 분석", "", "## 1. 정량 재무분석", "", result["financial"]["answer"],
-             "", "## 2. 사업보고서 원문 근거", "",
+    lines = ["DART 기업 종합 분석", "", "[1. 정량 재무분석]", "", result["financial"]["answer"],
+             "", "[2. 사업보고서 원문 근거]", "",
              "아래 내용은 사업보고서에서 추출한 원문 발췌이며, 위험도 평가나 투자 판단이 아닙니다."]
     for company in result["coverage"]:
-        lines.extend(["", f"### {company['corp_name']}({company['stock_code']})"])
+        lines.extend(["", f"■ {company['corp_name']}({company['stock_code']})"])
         if company["status"] != "indexed":
             lines.append("- 원문 근거 조회 불가: " + company["reason"])
             continue
@@ -209,16 +209,16 @@ def render_integrated_report(result: dict[str, Any]) -> str:
                 continue
             for row in matching:
                 lines.append(f"  - [근거 {row['evidence_id']}] {row['excerpt']}")
-                lines.append(f"    - 위치: {row['section_path']} / {row['file_name']} 문단 {row['paragraph_no']}")
+                lines.append(f"    - 위치: {row['section_path']} · 문단 {row['paragraph_no']}")
                 lines.append("    - 공시: " + row["source_url"])
-    lines += ["", "## 3. 근거에 연결된 정성 확인 사항", "",
+    lines += ["", "[3. 근거에 연결된 정성 확인 사항]", "",
               "아래 확인 문장은 공시 원문에서 실제로 발견된 구절만 인용합니다. AI가 새 사실을 작성하지 않습니다."]
     if not result["claims"]:
         lines.append("- 인용 가능한 근거 없음")
     for item in result["claims"]:
         lines.append(f"- [검증 {item['claim_id']}] {item['statement']} [근거 {item['evidence_id']}]")
         lines.append(f"  - 공시: {item['source_url']}")
-    lines += ["", "## 4. 기업 간 공시 표현 비교", "",
+    lines += ["", "[4. 기업 간 공시 표현 비교]", "",
               "선택된 공시 발췌에 실제로 등장하는 표현만 비교합니다. 문단에 없는 내용은 기업에 없다는 의미가 아닙니다."]
     if not result["qualitative_comparisons"]:
         lines.append("- 두 기업 간 정성 비교 대상이 없습니다.")
@@ -233,18 +233,18 @@ def render_integrated_report(result: dict[str, Any]) -> str:
         lines.append(f"  - {item['second_company']}: {b} (근거: {', '.join(item['second_evidence_ids'])})")
         if item["shared_mentions"]:
             lines.append("  - 두 기업의 선택 문단에 공통으로 등장: " + ", ".join(item["shared_mentions"]))
-    lines += ["", "## 5. 출처·주장 검증", "",
+    lines += ["", "[5. 출처·주장 검증]", "",
               f"- 실제 인용구 검증: {result['audit']['checked_claims']}건 / 미지원 {result['audit']['unsupported_claims']}건",
               f"- 정성 인용 방식: {result['quote_mode']}",
               "- 주제별 문단은 관련 공시 섹션만 선별하고 유사 중복을 제거했습니다.",
-              "", "## 6. 분석 제한", "",
+              "", "[6. 분석 제한]", "",
               "- 재무 수치·재무비율은 PASS 데이터만 사용하며 Python으로 계산했습니다.",
               "- 공시 문단은 재무 수치에 사용된 접수번호와 일치하는 사업보고서에서만 검색했습니다.",
               "- 공시 발췌는 해당 기업의 위험 수준, 인과관계 또는 향후 실적을 확정하지 않습니다.",
               "- 문단 검색은 전문 의미 이해를 보장하지 않으며 정정공시·최신성은 별도 확인이 필요합니다.",
               "- 사업보고서가 색인되지 않았거나 출처가 일치하지 않으면 정성 근거를 생략합니다.",
               "- 선택된 문단의 특정 표현을 위험도 우열·경쟁력 우위·사업 전체의 사실로 일반화하지 않습니다."]
-    lines += ["", "## 7. 검증 사실 요약", "", "이 항목은 검증된 재무비율·원문 근거 개수만 기술하며, 위험 등급·사업 경쟁력·인과관계는 판단하지 않습니다."]
+    lines += ["", "[7. 검증 사실 요약]", "", "이 항목은 검증된 재무비율·원문 근거 개수만 기술하며, 위험 등급·사업 경쟁력·인과관계는 판단하지 않습니다."]
     lines += ["- " + entry for entry in result.get("verified_summary", [])] or ["- 요약할 사실 없음"]
     return "\n".join(lines) + "\n"
 
